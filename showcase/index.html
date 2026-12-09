@@ -299,6 +299,9 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-seg.has-thumb button[aria-pressed='true'] { background: none; box-shadow: none; }
 .w-seg.is-settling .w-seg-thumb { transition: none; }
 @media (prefers-reduced-motion: reduce) { .w-seg-thumb { transition: none; } }
+/* 트랙 없는 모양: 회색 바탕 위. 알약이 미끄러지지 않고 바로 바뀐다 */
+.w-seg.is-plain { background: none; padding: 0; gap: 2px; }
+.w-seg.is-plain button { transition: none; }
 .w-tabs { display: flex; gap: var(--space-5); border-bottom: 1px solid var(--border); }
 .w-tab { position: relative; height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-body); font-weight: var(--weight-medium); color: var(--muted-foreground); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .w-tab:hover { color: var(--foreground); }
@@ -1018,11 +1021,11 @@ body{margin:0;background:var(--surface-page);color:var(--foreground);font-family
 <div class="w-slider" data-w-slider style="max-width:420px"><span class="w-field-label">마케팅비율(%)</span><div class="w-row" style="gap:16px"><div class="w-col" style="flex:1;gap:4px"><input type="range" min="0" max="50" value="26" aria-label="마케팅비율"><div class="w-slider-ends"><span>0</span><span>50</span></div></div><input class="w-input w-num" value="26" style="width:80px;text-align:right" inputmode="decimal" aria-label="마케팅비율 값"></div><span class="w-label">예상 영업이익 <b class="w-slider-out">75</b>억</span></div>
 </div></div></article></section><section id="g-3" class="sc-sec"><h2 class="sc-h2">선택 <span class="w-count tone-neutral">6</span></h2><article class="sc-comp" id="c-SegmentedControl"><header class="sc-comp-head"><h3>SegmentedControl</h3><span class="w-muted">보기 전환</span></header><div class="sc-demo"><div class="w-stage is-gray" style="position:relative" style="position:relative">
 <div class="w-ref">참고 shadcn/ui Tabs(회색 트랙) · Apple HIG Segmented controls · BM 월드맵 권역 선택</div>
-<div class="w-card" style="max-width:720px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
+<div class="w-card" style="max-width:560px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
 <div class="w-seg" data-w-single data-w-out="#SegmentedControl-seg-out"><button aria-pressed="false">연간</button><button aria-pressed="true">월별</button></div></div>
-<div class="w-label">지금 보기: <b id="SegmentedControl-seg-out" style="color:var(--foreground)">월별</b></div>
-<div class="w-row"><span class="w-label">권역 8칸</span><div class="w-seg" data-w-single><button aria-pressed="false">전체</button><button aria-pressed="false">국내</button><button aria-pressed="false">일본</button><button aria-pressed="false">중화권</button><button aria-pressed="true">앵글로</button><button aria-pressed="false">동남아</button><button aria-pressed="false">EU</button><button aria-pressed="false">ROW</button></div></div>
-<div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div></div>
+<div class="w-label">지금 보기: <b id="SegmentedControl-seg-out" style="color:var(--foreground)">월별</b></div></div>
+<div class="w-row"><span class="w-label">트랙 없는 모양 · 권역 8칸</span><div class="w-seg is-plain" data-w-single><button aria-pressed="false">전체</button><button aria-pressed="false">국내</button><button aria-pressed="false">일본</button><button aria-pressed="false">중화권</button><button aria-pressed="true">앵글로</button><button aria-pressed="false">동남아</button><button aria-pressed="false">EU</button><button aria-pressed="false">ROW</button></div></div>
+<div class="w-row"><span class="w-label">트랙 없는 모양 · 도구 줄 28</span><div class="w-seg is-plain size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div>
 </div></div></article><article class="sc-comp" id="c-Tabs"><header class="sc-comp-head"><h3>Tabs</h3><span class="w-muted">하위 화면 이동(밑줄 탭)</span></header><div class="sc-demo"><div class="w-stage" style="position:relative" style="position:relative">
 <div class="w-ref">참고 Primer UnderlineNav · shadcn/ui Tabs · WOS 선택 컨트롤 2026-10-25</div>
 <div><div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true" aria-controls="Tabs-t1">목록</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="Tabs-t2" tabindex="-1">완료</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="Tabs-t3" tabindex="-1">승인 대기 <span class="w-count tone-neutral">3</span></button></div>
@@ -1489,7 +1492,7 @@ body{margin:0;background:var(--surface-page);color:var(--foreground);font-family
   /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
   function segs(root) {
     all(root, '.w-seg').forEach(function (g) {
-      if (g.querySelector('.w-seg-thumb')) return;
+      if (g.classList.contains('is-plain') || g.querySelector('.w-seg-thumb')) return;
       var thumb = document.createElement('span'); thumb.className = 'w-seg-thumb'; thumb.setAttribute('aria-hidden', 'true');
       g.insertBefore(thumb, g.firstChild); g.classList.add('has-thumb');
       function place(still) {

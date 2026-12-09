@@ -168,7 +168,7 @@
   /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
   function segs(root) {
     all(root, '.w-seg').forEach(function (g) {
-      if (g.querySelector('.w-seg-thumb')) return;
+      if (g.classList.contains('is-plain') || g.querySelector('.w-seg-thumb')) return;
       var thumb = document.createElement('span'); thumb.className = 'w-seg-thumb'; thumb.setAttribute('aria-hidden', 'true');
       g.insertBefore(thumb, g.firstChild); g.classList.add('has-thumb');
       function place(still) {

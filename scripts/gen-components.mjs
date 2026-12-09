@@ -197,17 +197,17 @@ add('SegmentedControl', '선택', 278, '보기 전환', ['shadcn/ui Tabs(회색 
 - 모양(2026-12-09 결정): **회색 트랙(\`muted\`) 안의 흰 알약**. 고른 칸만 흰 바탕 + 옅은 그림자 + 전경색 글자, 나머지는 흐린 글자. 칸 사이 선은 없다.
 - 움직임: 다른 칸을 누르면 흰 알약이 그 칸으로 **미끄러져 간다**(위치 · 폭 200ms, \`ease-enter\`). 글자색은 150ms. 동작 줄이기면 바로 옮긴다. 알약은 부품이 그린다(\`w-seg-thumb\`, 화면이 따로 그리지 않음).
 - 칸이 많아도(권역 8개 등) 한 줄. 넘치면 Select 로 바꾼다.
-- **흰 바탕 위에만 둔다**(카드 · 흰 머리 띠 · 패널 안). 회색 트랙(\`muted\`)이 회색 페이지 바탕(\`surface-page\`) 위에서는 보이지 않아 흰 알약만 떠 보인다(2026-12-09). 회색 바탕에 꼭 둬야 하면 Tabs 나 FilterChips 로 바꾼다.
+- **트랙 없는 모양**(\`is-plain\`, 2026-12-09): 회색 페이지 바탕(\`surface-page\`) 위에서는 회색 트랙이 바탕에 묻히므로 트랙을 그리지 않고 고른 칸만 흰 알약으로 둔다. 이 모양은 알약이 **미끄러지지 않고 바로 바뀐다**(움직임 없음). 미끄러지는 움직임은 트랙이 보이는 흰 바탕(카드 · 흰 머리 띠) 위 기본 모양에만.
 - 높이는 같은 줄 컨트롤과 같다: 카드 머리 32 · 도구 줄 28.
 - **다른 내용**으로 옮겨 가면 Tabs, **걸러 내면** FilterChips.
 - 선택 상태는 \`aria-pressed\` 로 표시한다.
 
 ${refLine(['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'])}`,
-`<div class="w-card" style="max-width:720px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
+`<div class="w-card" style="max-width:560px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
 <div class="w-seg" data-w-single data-w-out="#seg-out"><button aria-pressed="false">연간</button><button aria-pressed="true">월별</button></div></div>
-<div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div>
-<div class="w-row"><span class="w-label">권역 8칸</span><div class="w-seg" data-w-single>${['전체', '국내', '일본', '중화권', '앵글로', '동남아', 'EU', 'ROW'].map((n, i) => `<button aria-pressed="${i === 4}">${n}</button>`).join('')}</div></div>
-<div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div></div>`, { gray: true })
+<div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div></div>
+<div class="w-row"><span class="w-label">트랙 없는 모양 · 권역 8칸</span><div class="w-seg is-plain" data-w-single>${['전체', '국내', '일본', '중화권', '앵글로', '동남아', 'EU', 'ROW'].map((n, i) => `<button aria-pressed="${i === 4}">${n}</button>`).join('')}</div></div>
+<div class="w-row"><span class="w-label">트랙 없는 모양 · 도구 줄 28</span><div class="w-seg is-plain size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div>`, { gray: true })
 
 add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'],
 `같은 화면 안에서 **다른 내용**(하위 화면 · 목록)으로 옮겨 가는 밑줄 탭. 한 가지 모양만 쓴다.
