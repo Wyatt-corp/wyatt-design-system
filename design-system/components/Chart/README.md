@@ -13,4 +13,40 @@
 - 범례는 차트 위 왼쪽, 계열 켜고 끄기는 Checkbox.
 - 차트 위에 제목을 다시 쓰지 않는다(카드 제목이 한다). 단위는 카드 제목 옆 흐린 글자.
 
-**참고한 디자인** `Astryx 데이터 분류색` · `WOS chart-colors` · `Okabe–Ito 명도 차 원칙`
+**라이브러리(2026-12-09 결정)**
+
+| 차트 | 라이브러리 | 테마 |
+|---|---|---|
+| 화면에 만들어 두는 차트(대시보드 · 사업계획 · HR · 글로벌 비즈니스) | **Recharts**(shadcn/ui Chart) | `rechartsTheme` · `chartColors` |
+| AI · 사용자가 그때 만드는 차트(OS Chat 답변 · 맞춤 대시보드) | **Vega-Lite**(vega-embed) | `vegaLiteConfig` 를 `config` 로 |
+
+- 둘 다 `@wyattcorp/design-system/chart-theme` 한 파일에서 가져온다. 이 파일은 `tokens.json` 에서 만들어져 색 · 글자 · 축 모양이 같다.
+- 그 밖의 라이브러리(ECharts · Chart.js · Nivo · 직접 그리는 canvas)를 새로 들이지 않는다. 지금 canvas 로 그린 차트는 손댈 때 Recharts 로 옮긴다.
+
+**축 · 격자 · 막대 · 선**
+- x 축은 1px `border` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 12 흐림, y 축 눈금 4 ~ 6개, 막대는 0 부터.
+- 격자는 가로선만 `chart-grid` 1px 실선.
+- 막대: 위 두 모서리만 4 라운드, 최대 폭 48, 막대 사이 = 폭의 40%. 선: 2px, 점은 마우스를 올린 곳에만 반지름 4.
+- **그려지는 애니메이션 없음**(`isAnimationActive={false}`, Motion 규칙). 데이터가 바뀌어도 바로 바꾼다.
+- 높이: 카드 안 기본 240, 작은 카드 160. 폭은 카드에 맞춘다.
+
+**툴팁**
+- 흰 카드(`border` · `shadow-md` · 모서리 8), 머리 = x 값 굵게, 줄마다 색 점 8 · 계열 이름 · 값(오른쪽 정렬, `tabular-nums`, 단위). 증감이 있으면 마지막 줄에 DeltaNumber.
+- 마우스 위치 표시: 막대 차트는 그 묶음 뒤 `muted` 띠, 선 차트는 세로 1px `border` 선.
+
+```tsx
+import { chartColors, rechartsTheme as t } from '@wyattcorp/design-system/chart-theme'
+
+<BarChart data={rows}>
+  <CartesianGrid {...t.grid} />
+  <XAxis dataKey="year" {...t.xAxis} />
+  <YAxis {...t.yAxis} />
+  <Tooltip {...t.tooltip} />
+  <Bar dataKey="sales" fill={chartColors.series[0]} {...t.bar} />
+</BarChart>
+
+// Vega-Lite
+vegaEmbed(el, spec, { config: vegaLiteConfig, actions: false })
+```
+
+**참고한 디자인** `Recharts · shadcn/ui Chart` · `Vega-Lite config` · `Astryx 데이터 분류색` · `Okabe–Ito 명도 차 원칙`

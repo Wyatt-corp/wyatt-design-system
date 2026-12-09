@@ -534,3 +534,10 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--foreground)
 .w-file-errs { margin: 6px 0 8px; padding-left: 18px; font-size: var(--text-body-sm); line-height: var(--leading-body-sm); color: var(--secondary-foreground); }
 .w-file-errs b { color: var(--foreground); font-variant-numeric: tabular-nums; }
 .w-err-desc, .w-empty-desc, .w-drop, .w-file-errs { word-break: keep-all; overflow-wrap: anywhere; }
+/* 차트 툴팁 */
+.w-chart-tip { display: flex; flex-direction: column; gap: 4px; min-width: 200px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); box-shadow: var(--shadow-md); font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
+.w-chart-tip > b { font-weight: var(--weight-bold); margin-bottom: 2px; }
+.w-chart-tip > span { display: flex; align-items: center; gap: 6px; color: var(--secondary-foreground); }
+.w-chart-tip > span > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.w-chart-tip em { margin-left: auto; font-style: normal; color: var(--foreground); font-variant-numeric: tabular-nums; font-weight: var(--weight-medium); }
+.w-chart-tip .is-sum { margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--border); color: var(--foreground); font-weight: var(--weight-medium); }

@@ -79,6 +79,10 @@ Wyatt 의 모든 업무 화면(OS · BM · 사업계획 · SCM · 글로벌 비�
 - 셸 · 페이지 머리는 움직이지 않고 바뀌는 본문만 움직인다. 다시 불러오기 · 필터 변경에는 진입 움직임을 틀지 않는다.
 - 옆으로 미는 전환 · spring · 숫자 굴리기 · 차트 그려지기는 쓰지 않는다. "동작 줄이기" 설정이면 모두 끈다.
 
+## 차트 라이브러리
+
+화면 차트는 **Recharts**(shadcn/ui Chart), AI · 사용자가 그때 만드는 차트(OS Chat · 맞춤 대시보드)는 **Vega-Lite**. 둘 다 `chart-theme`(토큰에서 만든 한 파일)로 색 · 축 · 툴팁을 맞춘다. 그 밖의 차트 라이브러리는 들이지 않는다. 그려지는 애니메이션 없음. 자세한 규칙은 Chart 부품.
+
 ## 지도
 
 세계 · 나라 지도는 **[topojson/world-atlas](https://github.com/topojson/world-atlas)**(Natural Earth 1:110m, v2.0.2 `countries-110m.json`) 하나를 원천으로 쓴다. BM 회사 화면 월드맵과 글로벌 비즈니스 진출 현황 지도가 이미 이것을 쓴다.

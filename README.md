@@ -26,7 +26,7 @@ Wyatt 업무 앱(OS · BM · 사업계획 · SCM · 글로벌 비즈니스 · HR
 | `design-system/migration.md` | 앱별 이전 목록 |
 | `design-system/components/<부품>/` | 부품별 쓰는 기준(README.md)과 미리보기(preview.html) |
 | `design-system/assets/Logos/` | 로고 원본 |
-| `dist/` | 앱이 쓰는 빌드 결과(직접 고치지 않음) |
+| `dist/` | 앱이 쓰는 빌드 결과(직접 고치지 않음): tokens.css · theme.css · wyatt.css · wyatt.js · chart-theme.js · fonts |
 | `showcase/index.html` | 모든 부품 한 장 보기(빌드 결과) |
 | `scripts/` | 빌드 스크립트 |
 
@@ -46,6 +46,14 @@ Tailwind v4 앱(shadcn):
 ```
 
 이렇게 하면 `bg-brand-soft` · `text-brand-strong` · `text-up` · `bg-app-sidebar` · `text-heading-lg` · `text-body-sm` · `font-bold`(653) · `rounded-lg` 같은 유틸리티가 토큰 값으로 잡힌다. shadcn 부품은 그대로 쓰고, 모양 규칙(soft 기본 버튼 · 무채색 선택 · 칸 높이 24 / 28 / 32 / 36)은 각 부품 README 를 따른다.
+
+차트(화면은 Recharts, AI · 사용자 차트는 Vega-Lite):
+
+```ts
+import { chartColors, rechartsTheme, chartConfig, vegaLiteConfig } from '@wyattcorp/design-system/chart-theme'
+```
+
+지도 데이터: `@wyattcorp/design-system/map/world-110m.json`
 
 Tailwind 를 쓰지 않는 앱:
 
