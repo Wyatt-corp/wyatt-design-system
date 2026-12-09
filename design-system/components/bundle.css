@@ -687,3 +687,8 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--foreground)
 .w-table .is-quarter svg { width: 14px; height: 14px; transition: transform var(--duration-fast); }
 .w-table .is-quarter[aria-expanded='true'] svg { transform: rotate(90deg); }
 .w-table .is-quarter:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); border-radius: var(--radius-sm); }
+
+/* 좌우 여백: 화면 폭에 따라 16 · 24 · 32, 보고서형 내용은 최대 1440 가운데(2026-12-09) */
+@media (max-width: 767px) { .w-shell-main, .w-doc-scroll { --page-pad-x: var(--page-pad-x-sm); } }
+@media (min-width: 1440px) { .w-shell-main, .w-doc-scroll { --page-pad-x: var(--page-pad-x-lg); } }
+.w-doc, .w-doc-head > * { max-width: var(--report-max-width); margin-inline: auto; }
