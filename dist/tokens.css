@@ -42,6 +42,8 @@
   
 --control-on:var(--brand-mid);
   
+--control-on-strong:var(--brand-strong);
+  
 --brand-strong:#007a41;
   
 --brand-soft:#e6f9ef;
@@ -88,13 +90,13 @@
   
 --chart-1:#81988a;
   
---chart-2:#3f78e6;
+--chart-2:#eba366;
   
---chart-3:#eba366;
+--chart-3:#a690e3;
   
---chart-4:#8aaee6;
+--chart-4:#c9a23f;
   
---chart-5:#a690e3;
+--chart-5:#3fa3a0;
   
 --chart-6:#e597b8;
   
@@ -190,10 +192,6 @@
   
 --leading-heading-sm:26px;
   
---text-heading-xs:16px;
-  
---leading-heading-xs:24px;
-  
 --text-heading-2xs:14px;
   
 --leading-heading-2xs:20px;
@@ -211,8 +209,6 @@
 --text-metric-lg:30px;
   
 --text-metric-md:26px;
-  
---text-metric-sm:18px;
   
 --text-code:15px;
   

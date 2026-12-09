@@ -36,10 +36,10 @@ export const chartColors = {
 /** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
 export const chartValues = {
   "chart-1": "#81988a",
-  "chart-2": "#3f78e6",
-  "chart-3": "#eba366",
-  "chart-4": "#8aaee6",
-  "chart-5": "#a690e3",
+  "chart-2": "#eba366",
+  "chart-3": "#a690e3",
+  "chart-4": "#c9a23f",
+  "chart-5": "#3fa3a0",
   "chart-6": "#e597b8",
   "chart-share-1": "#4f6858",
   "chart-share-2": "#66806f",
@@ -144,10 +144,10 @@ export const vegaLiteConfig = {
   "range": {
     "category": [
       "#81988a",
-      "#3f78e6",
       "#eba366",
-      "#8aaee6",
       "#a690e3",
+      "#c9a23f",
+      "#3fa3a0",
       "#e597b8"
     ],
     "ordinal": [

@@ -21,6 +21,7 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-mid: var(--brand-mid);
   --color-control-on: var(--control-on);
+  --color-control-on-strong: var(--control-on-strong);
   --color-brand-strong: var(--brand-strong);
   --color-brand-soft: var(--brand-soft);
   --color-primary-foreground: var(--primary-foreground);
@@ -106,9 +107,6 @@
   --text-heading-sm: 18px;
   --text-heading-sm--line-height: 26px;
   --text-heading-sm--font-weight: 653;
-  --text-heading-xs: 16px;
-  --text-heading-xs--line-height: 24px;
-  --text-heading-xs--font-weight: 653;
   --text-heading-2xs: 14px;
   --text-heading-2xs--line-height: 20px;
   --text-heading-2xs--font-weight: 653;
@@ -133,9 +131,6 @@
   --text-metric-md: 26px;
   --text-metric-md--line-height: 32px;
   --text-metric-md--font-weight: 653;
-  --text-metric-sm: 18px;
-  --text-metric-sm--line-height: 26px;
-  --text-metric-sm--font-weight: 653;
   --text-code: 15px;
   --text-code--line-height: 22px;
   --text-code--font-weight: 400;
