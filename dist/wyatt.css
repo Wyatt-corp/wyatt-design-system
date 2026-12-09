@@ -529,11 +529,12 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-shell:has(.w-shell-side.is-collapsed) { grid-template-columns: var(--sidebar-collapsed) auto 1fr; }
 /* 표: 도구 줄, 정렬, 고정 */
 .w-table-tools { display: flex; align-items: center; gap: var(--inline-gap); }
-/* 검색 칸: 어디서나 하나(2026-12-09) — 높이 32, 글자 14, 아이콘 16, 폭 240, 패널, 사이드바 안은 꽉 채움 */
+/* 검색 칸: 높이는 같은 줄의 다른 컨트롤과 같다(2026-12-09) — 폼 안 36(기본), 도구 줄, 사이드바, 패널 32(size-sm). 아이콘 16, 폭 240, 패널, 사이드바 안은 꽉 채움 */
 .w-search { position: relative; display: inline-flex; align-items: center; width: 240px; flex: none; }
 .w-search.is-block { display: flex; width: 100%; }
 .w-search > .w-ico { position: absolute; left: 10px; color: var(--muted-foreground); pointer-events: none; }
-.w-search > .w-input { width: 100%; height: var(--control-sm); padding-left: 34px; font-size: var(--text-body); }
+.w-search > .w-input { width: 100%; height: var(--control-md); padding-left: 34px; font-size: var(--text-body); }
+.w-search.size-sm > .w-input { height: var(--control-sm); }
 .w-link { display: inline-flex; align-items: center; gap: 4px; color: var(--primary-strong); text-decoration: none; font-weight: var(--weight-medium); cursor: pointer; }
 .w-link:hover { text-decoration: underline; }
 .w-link .w-ico { width: 14px; height: 14px; }
