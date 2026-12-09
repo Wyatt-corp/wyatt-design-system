@@ -7,6 +7,7 @@
 | 결정 | 지금 | 바꿀 앱 |
 |---|---|---|
 | 증감 늘면 빨강 · 줄면 파랑 | OS 사업계획 + 파랑/− 빨강, BM 대시보드 DeltaText 초록/빨강 | OS(AGENTS.md 색 규칙, `DeltaText` · `SignedText`) |
+| 체크박스 · 라디오 · 켜진 스위치 = 초록 `#00a055` + 흰 체크 | OS 셸은 체크박스 전경색(검정, AGENTS.md 선택 표시 규칙), 스위치는 primary | OS(`wos-shadcn` Checkbox · RadioGroup · Switch, AGENTS.md 색 규칙의 체크박스 문장) |
 | SegmentedControl 회색 트랙 + 미끄러지는 흰 알약 | OS shadcn 규칙은 "회색 트랙 세그먼트 금지"(테두리 칸), BM(Astryx)은 회색 트랙 | OS(`apps/wos/AGENTS.md` 탭 · 칩 절 · 세그먼트 부품), HR · 글로벌 비즈니스 세그먼트 |
 | 포커스 링 진하게 | OS `--ring` oklch(0.708) 흰 바탕 2.59(3:1 미달) | OS(`colors.css` `--ring` → oklch(0.556)), HR · RA · 글로벌 비즈니스 링 색 |
 | 기본 글자 15 · 작은 글 13 · 제목 26 / 22 / 17(2026-12-09, 14 가 작아 한 단계 키움) | OS 본문 14 · 작은 글 12, Astryx 테마 본문 14 · 작은 글 12 | 모든 앱(역할 토큰 값만 바꾸면 따라온다) |
@@ -19,7 +20,6 @@
 ## 앱별 변경
 
 ### 사업계획(OS `/wos/bm/plan`)
-- 차트 범례 체크박스가 초록 채움 → 전경색(Checkbox).
 - "’27년 수치 기준" 안내 상자가 진한 파랑 바탕 → 회색 Notice.
 - 목차가 왼쪽 범위 트리 아래 → PageHeader 아래 가로 목차(TableOfContents).
 - 제목 아래 설명 줄 삭제.

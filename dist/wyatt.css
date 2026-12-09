@@ -94,15 +94,15 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-check, .w-radio { appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; flex: none; border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent); background: var(--background); display: inline-grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-xs); }
 .w-check { border-radius: 4px; }
 .w-radio { border-radius: 50%; }
-.w-check:checked, .w-check:indeterminate { background: var(--foreground); border-color: var(--foreground); }
-.w-check:checked::after { content: ''; width: 9px; height: 5px; border: 2px solid var(--background); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
-.w-check:indeterminate::after { content: ''; width: 8px; height: 2px; background: var(--background); }
-.w-radio:checked { border-color: var(--foreground); }
-.w-radio:checked::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--foreground); }
+.w-check:checked, .w-check:indeterminate { background: var(--control-on); border-color: var(--control-on); }
+.w-check:checked::after { content: ''; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.w-check:indeterminate::after { content: ''; width: 8px; height: 2px; background: #fff; }
+.w-radio:checked { border-color: var(--control-on); }
+.w-radio:checked::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--control-on); }
 .w-check:disabled, .w-radio:disabled { opacity: .45; cursor: not-allowed; }
 .w-switch { position: relative; width: 36px; height: 20px; flex: none; border: 0; border-radius: var(--radius-full); background: var(--input); cursor: pointer; transition: background .15s ease; padding: 0; }
 .w-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--background); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .15s ease; }
-.w-switch[aria-checked='true'] { background: var(--brand); }
+.w-switch[aria-checked='true'] { background: var(--control-on); }
 .w-switch[aria-checked='true']::after { transform: translateX(16px); }
 .w-switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
 .w-switch-row:last-child { border-bottom: 0; }

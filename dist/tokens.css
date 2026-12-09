@@ -40,6 +40,8 @@
   
 --brand-mid:#00a055;
   
+--control-on:var(--brand-mid);
+  
 --brand-strong:#007a41;
   
 --brand-soft:#e6f9ef;
