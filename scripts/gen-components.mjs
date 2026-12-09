@@ -197,16 +197,17 @@ add('SegmentedControl', '선택', 278, '보기 전환', ['shadcn/ui Tabs(회색 
 - 모양(2026-12-09 결정): **회색 트랙(\`muted\`) 안의 흰 알약**. 고른 칸만 흰 바탕 + 옅은 그림자 + 전경색 글자, 나머지는 흐린 글자. 칸 사이 선은 없다.
 - 움직임: 다른 칸을 누르면 흰 알약이 그 칸으로 **미끄러져 간다**(위치 · 폭 200ms, \`ease-enter\`). 글자색은 150ms. 동작 줄이기면 바로 옮긴다. 알약은 부품이 그린다(\`w-seg-thumb\`, 화면이 따로 그리지 않음).
 - 칸이 많아도(권역 8개 등) 한 줄. 넘치면 Select 로 바꾼다.
+- **흰 바탕 위에만 둔다**(카드 · 흰 머리 띠 · 패널 안). 회색 트랙(\`muted\`)이 회색 페이지 바탕(\`surface-page\`) 위에서는 보이지 않아 흰 알약만 떠 보인다(2026-12-09). 회색 바탕에 꼭 둬야 하면 Tabs 나 FilterChips 로 바꾼다.
 - 높이는 같은 줄 컨트롤과 같다: 카드 머리 32 · 도구 줄 28.
 - **다른 내용**으로 옮겨 가면 Tabs, **걸러 내면** FilterChips.
 - 선택 상태는 \`aria-pressed\` 로 표시한다.
 
 ${refLine(['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'])}`,
-`<div class="w-card" style="max-width:560px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
+`<div class="w-card" style="max-width:720px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
 <div class="w-seg" data-w-single data-w-out="#seg-out"><button aria-pressed="false">연간</button><button aria-pressed="true">월별</button></div></div>
-<div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div></div>
+<div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div>
 <div class="w-row"><span class="w-label">권역 8칸</span><div class="w-seg" data-w-single>${['전체', '국내', '일본', '중화권', '앵글로', '동남아', 'EU', 'ROW'].map((n, i) => `<button aria-pressed="${i === 4}">${n}</button>`).join('')}</div></div>
-<div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div>`, { gray: true })
+<div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div></div>`, { gray: true })
 
 add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'],
 `같은 화면 안에서 **다른 내용**(하위 화면 · 목록)으로 옮겨 가는 밑줄 탭. 한 가지 모양만 쓴다.
@@ -259,6 +260,7 @@ add('Collapsible', '선택', 340, '토글 · 접기 펼치기', ['Notion 토글 
 - 제목 줄 44(묶음) · 32(토글 줄), 글자 16 medium. 오른쪽에 개수 · 기준을 흐린 14px 로.
 - 펼친 내용은 제목 글자 선에 맞춰 들여 쓴다. 펼친 상태 바탕을 칠하지 않는다(선택이 아니다).
 - 핵심 숫자 · 오류는 접어 두지 않는다. 처음부터 펼쳐 둘 것은 \`open\`.
+- **보고서형에서 처음 접어 두는 것**(2026-12-09): 차트 계열 고르기 목록(매출 · 손익 트렌드), 구성 목록의 하위 단계(국가 › 채널), 긴 설명 카드(주요 전략). 화면은 요약 → 숫자가 먼저 보이게 한다.
 - 묶음은 여러 개를 함께 펼칠 수 있게 둔다(하나만 펼치기는 비교가 어려울 때만).
 - 켜고 끄는 설정은 Switch, 도구 켜고 끄기는 ToggleButton — 이름이 같아도 다른 부품이다.
 - 마크업은 \`<details>/<summary>\` 로 두면 키보드 · 화면 낭독기가 그대로 된다.
@@ -349,7 +351,7 @@ add('Motion', '피드백', 446, '화면 전환 · 진입 움직임', ['글로벌
 ${refLine(['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'])}`,
 `<div class="w-row" style="gap:8px"><button class="w-btn is-outline size-sm" data-w-replay="#mo-page">${I('refresh')}다시 재생</button></div>
 <div class="w-motion-stage"><div id="mo-page" class="w-enter"><div class="w-page-head" style="background:var(--background);margin:-16px -16px 16px;padding:16px;border-bottom:1px solid var(--border)"><div><h1 class="w-page-title">’27년 사업계획</h1></div></div>
-<div id="mo-sec" class="w-enter-sections w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>
+<div id="mo-sec" class="w-enter-sections w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>
 <div class="w-card"><span class="w-skel" style="height:40px" aria-hidden="true"></span></div></div></div></div>
 <div class="w-motion-curve"><span><b>150ms</b> hover · 화살표 · 스위치</span><span><b>200ms</b> 메뉴 · 툴팁 · 다이얼로그 · 탭 내용</span><span><b>360ms</b> 페이지 진입 · 스켈레톤 → 내용</span><span><b>420ms + 60ms</b> 섹션 차례 진입(최대 4단계)</span><span><b>ease-enter</b> cubic-bezier(.22, .61, .36, 1)</span><span><b>8px</b> 아래에서 올라오는 거리</span></div>`)
 
@@ -452,26 +454,35 @@ ${refLine(['국내 증권 관례', 'global-market numeric-colors'])}`,
 <div class="w-row" style="gap:28px"><span class="w-delta is-up"><span class="w-arrow">▲</span>12.4%</span><span class="w-delta is-down"><span class="w-arrow">▼</span>4.1%</span><span class="w-delta is-chip is-up">+41%</span><span class="w-delta is-chip is-down">−22%</span><span class="w-delta is-chip is-flat">0%</span></div>
 <div class="w-kpi" style="max-width:280px"><span class="w-kpi-name">’27년 마케팅비</span><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">투입률 26.0% <span class="w-delta is-up">증감 +1.0%p</span></span></div>`)
 
-add('MetricCard', '데이터 표시', 200, 'KPI 요약 줄', ['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'],
+add('MetricCard', '데이터 표시', 342, 'KPI 요약 줄', ['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'],
 `화면 맨 위의 핵심 숫자 줄. **숫자마다 따로 카드**를 같은 폭으로 3 ~ 6개 나란히 둔다(사이 16 = \`block-gap\`, 좁으면 줄바꿈). 한 상자 안에 칸을 세로 선으로 나누는 모양은 쓰지 않는다(2026-12-09 결정: 숫자 하나하나가 따로 읽히고, 카드 · 차트 카드와 같은 모양으로 맞는다).
 
 - 칸: 이름(14 흐림) → 값(metric-md 26 굵게 + 단위 14 흐림) → 아래 설명 한 줄(14, 증감은 DeltaNumber).
+- **설명 줄 모양은 \`비율 · 증감 값\`**(2026-12-09): \`공헌이익률 53.5% · 증감 −0.6%p\`. 비율과 증감을 한 줄에, 가운데 점으로 잇는다.
+- **한 줄의 칸은 높이가 같다**: 어떤 칸만 설명이 두 줄이면 설명을 큰 숫자 **옆**(\`w-kpi-line\`, 큰 숫자 밑선에 맞춤)으로 옮겨 줄 수를 맞춘다. 예: 마케팅 비용 칸은 \`390억\` 옆에 \`전년비 +12% · ’26년 비율 25.0% · 증감 +1.0%p\`.
 - 숫자는 \`tabular-nums\`, 천 단위 쉼표, 단위는 값 뒤 작게(\`1,500억\`).
 - 화면 대표 숫자가 하나면 metric-lg 30.
 - 값을 아직 못 받았으면 Skeleton, 비교 못 하면 \`—\`.
 
 ${refLine(['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'])}`,
 `<div class="w-kpis">
-<div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div>
-<div class="w-kpi"><span class="w-kpi-name">’27년 성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">Incremental <span class="w-delta is-up">+300억</span></span></div>
-<div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0% <span class="w-delta is-up">+2.0%p</span></span></div>
-<div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">영업이익률 5.0% <span class="w-delta is-down">−2.0%p</span></span></div>
+<div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div>
+<div class="w-kpi"><span class="w-kpi-name">’27년 성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">늘어난 매출 <span class="w-delta is-up">+300억</span></span></div>
+<div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0% · 증감 <span class="w-delta is-up">+2.0%p</span></span></div>
+<div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">영업이익률 5.0% · 증감 <span class="w-delta is-down">−2.0%p</span></span></div>
+</div>
+<div class="w-kpis" style="margin-top:16px">
+<div class="w-kpi"><span class="w-kpi-name">’27년 마케팅비</span><div class="w-kpi-line"><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">전년비 <span class="w-delta is-up">+12%</span> · ’26년 비율 25.0% · 증감 <span class="w-delta is-up">+1.0%p</span></span></div></div>
+<div class="w-kpi"><span class="w-kpi-name">퍼포먼스</span><div class="w-kpi-line"><span class="w-kpi-value">240<small>억</small></span><span class="w-kpi-sub">비중 61.5%</span></div></div>
 </div>`, { gray: true })
 
 add('Card', '데이터 표시', 230, '내용 묶음 상자', ['shadcn/ui Card', 'WOS 한 변 테두리 금지'],
 `차트 · 표 · 목록 하나를 담는 상자. 네 변 1px **\`card-border\`**(\`border\` 보다 한 단계 진한 회색, 2026-12-09) · radius-lg · 안쪽 20 · 회색 페이지 바탕(surface-page) 위 흰 바탕.
 
-- 머리: 제목(heading-sm 18) + 옆 흐린 설명(단위 · 기준) + 오른쪽 동작(SegmentedControl · 더 보기).
+- 머리: 제목(heading-sm 18) + 옆 흐린 설명(단위 · 기준) + 오른쪽 동작(SegmentedControl \`연간 | 월별\` · 펼치기 · 더 보기).
+- **제목 줄 높이는 제목 글자 줄(26)로 고정**(2026-12-09): 오른쪽 동작이 줄 높이를 키우지 않는다(sm 이하 컨트롤, 넘치는 높이는 위아래로 겹쳐 둔다). 그래서 나란한 카드끼리 제목 · 첫 내용 높이가 같다.
+- **제목 → 첫 내용 12**(\`card-head-gap\`): 그래프 · 범례 · 구성 막대 · 표 어느 것이 와도 같다.
+- 긴 설명 카드(주요 전략 등)는 처음 **접힌** 채로 두고 제목 줄 오른쪽 펼치기(▸)로 연다(Collapsible).
 - 강조는 아이콘 · 배지 · 제목 · 상자 전체의 옅은 상태 바탕으로. **한 변만 다른 테두리**(왼쪽 색 막대 · 위쪽 두꺼운 선)는 쓰지 않는다.
 - 카드 안에 카드를 겹치지 않는다(구분은 1px 선 · 여백).
 
@@ -503,6 +514,7 @@ add('Table', '데이터 표시', 1437, '데이터 표', ['shadcn/ui Table', 'Tan
 
 **기간 열: 분기로 접고 월로 펼친다(2026-12-09)**
 - 12개월이 넘는 기간 표는 처음에 **분기 열**(1Q ~ 4Q + 연간)로 보인다. 분기 머리 앞 ▸ 를 누르면 그 분기의 3개월 열이 분기 열 왼쪽에 펼쳐지고(흐린 글자), 다시 누르면 접힌다. 여러 분기를 함께 펼칠 수 있다.
+- **범위가 넓은 화면(회사 · 여러 브랜드)은 분기로, 한 브랜드 화면은 월로** 처음 연다(2026-12-09 W-BMS). 같은 표라도 범위에 따라 처음 모양만 다르다.
 - 펼친 분기는 주소에 남긴다(\`?open=1,3\`). 엑셀 내보내기는 펼침과 관계없이 월 · 분기를 모두 담는다.
 - 같은 데이터를 차트로 볼 때는 카드 오른쪽 SegmentedControl \`월별 | 분기별\` 로 바꾼다.
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
@@ -546,16 +558,16 @@ ${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B �
 
 const bars = [['’23', 500, 'rest'], ['’24', 700, 'rest'], ['’25', 900, 'rest'], ['’26(E)', 1200, '3'], ['’27(T)', 1500, '1'], ['’28(T)', 1900, '2']]
 const barSvg = (() => {
-  const W = 520, H = 200, top = 24, base = 170, max = 4000, bw = 44, gap = (W - 40 - bars.length * bw) / bars.length
+  const W = 520, H = 200, top = 24, base = 170, max = 2000, L = 52, bw = 44, gap = (W - L - bars.length * bw) / bars.length
   let s = `<svg class="w-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 매출 막대 차트">`
-  for (const v of [0, 2000, 4000]) { const y = base - (v / max) * (base - top); s += `<line class="grid" x1="40" x2="${W}" y1="${y}" y2="${y}"/><text x="32" y="${y + 4}" text-anchor="end">${v.toLocaleString()}</text>` }
-  bars.forEach(([l, v, k], i) => { const x = 40 + gap / 2 + i * (bw + gap), h = (v / max) * (base - top); if (k === '1') s += `<rect x="${x - gap / 2 + 4}" y="${top - 8}" width="${bw + gap - 8}" height="${base - top + 8}" fill="var(--muted)"/>`; s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="2" fill="var(--chart-rank-${k})"/><text class="val" x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle">${v.toLocaleString()}</text><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle"${k === '1' ? ' style="fill:var(--foreground);font-weight:653"' : ''}>${l}</text>` })
+  for (const v of [0, 500, 1000, 1500, 2000]) { const y = base - (v / max) * (base - top); s += `<line class="grid" x1="${L}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${v.toLocaleString('en-US')}</text>` }
+  bars.forEach(([l, v, k], i) => { const x = L + gap / 2 + i * (bw + gap), h = (v / max) * (base - top); if (k === '1') s += `<rect x="${x - gap / 2 + 4}" y="${top - 8}" width="${bw + gap - 8}" height="${base - top + 8}" fill="var(--muted)"/>`; s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="2" fill="var(--chart-rank-${k})"/><text class="val" x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle">${v.toLocaleString()}</text><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle"${k === '1' ? ' style="fill:var(--foreground);font-weight:653"' : ''}>${l}</text>` })
   return s + '</svg>'
 })()
 const lineSvg = (() => {
   const W = 520, H = 150, series = [[30, 42, 38, 55, 61, 58, 72], [22, 28, 35, 33, 40, 46, 44], [12, 15, 14, 20, 26, 24, 31]], cols = ['chart-1', 'chart-2', 'chart-3']
   let s = `<svg class="w-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="계열 세 개 선 차트">`
-  for (const v of [0, 40, 80]) { const y = 130 - v * 1.4; s += `<line class="grid" x1="30" x2="${W}" y1="${y}" y2="${y}"/><text x="22" y="${y + 4}" text-anchor="end">${v}</text>` }
+  for (const v of [0, 20, 40, 60, 80]) { const y = 130 - v * 1.4; s += `<line class="grid" x1="30" x2="${W}" y1="${y}" y2="${y}"/><text x="22" y="${y + 4}" text-anchor="end">${v}</text>` }
   series.forEach((d, j) => { s += `<polyline fill="none" stroke="var(--${cols[j]})" stroke-width="2" points="${d.map((v, i) => `${40 + i * 78},${130 - v * 1.4}`).join(' ')}"/>` })
   s += `<polyline fill="none" stroke="var(--chart-compare)" stroke-width="1.5" stroke-dasharray="4 4" points="${[26, 30, 30, 40, 44, 45, 50].map((v, i) => `${40 + i * 78},${130 - v * 1.4}`).join(' ')}"/>`
   return s + '</svg>'
@@ -629,7 +641,11 @@ add('Chart', '데이터 표시', 762, '차트 색 · 막대 · 선', ['Recharts 
 - 그 밖의 라이브러리(ECharts · Chart.js · Nivo · 직접 그리는 canvas)를 새로 들이지 않는다. 지금 canvas 로 그린 차트는 손댈 때 Recharts 로 옮긴다.
 
 **축 · 격자 · 막대 · 선**
-- x 축은 1px \`border\` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 14 흐림, y 축 눈금 4 ~ 6개, 막대는 0 부터.
+- x 축은 1px \`border\` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 14 흐림, 막대는 0 부터.
+- **y 축 눈금(2026-12-09)**: 눈금 간격은 1 · 2 · 2.5 · 5 × 10ⁿ 중 하나, 칸은 3 ~ 9개. 축 끝 = 최대값보다 큰 **가장 가까운 눈금**(최대 680 → 0 ~ 700, 0 ~ 800 아님). 축 끝을 여유 비율(+15% 등)로 올리지 않는다.
+- **막대 위 여유 없음**: 막대 위 값 라벨은 범례 아래 여백에 들어가게 두고, 라벨 자리 때문에 축을 키우지 않는다. 범례 없는 차트는 위 여백을 맨 위 값 라벨이 들어갈 만큼만 둔다(빈 공간 없음).
+- **선 차트 축**: 축 끝은 실제 최대값 기준(최소값을 1억 등으로 고정하지 않는다, 작은 계열이 바닥에 붙는다). 위 여유는 4%, 맨 위 점이 잘리지 않을 만큼.
+- **막대 + 비율선(이익률 등)**: 비율선은 가장 높은 막대보다 12%p 위에서 시작(최대 84% 자리), 비율선이 움직이는 띠 높이 10%p. 막대와 선이 겹치지 않는다.
 - 격자는 가로선만 \`chart-grid\` 1px 실선.
 - 막대: 위 두 모서리만 4 라운드, 최대 폭 48, 막대 사이 = 폭의 40%. 선: 2px, 점은 마우스를 올린 곳에만 반지름 4.
 - **그려지는 애니메이션 없음**(\`isAnimationActive={false}\`, Motion 규칙). 데이터가 바뀌어도 바로 바꾼다.
@@ -662,16 +678,17 @@ ${refLine(['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 
 <div class="w-row" style="gap:16px;align-items:flex-start"><div class="w-chart-tip"><b>’27(T)</b><span><i style="background:var(--chart-1)"></i>자사몰<em>620</em></span><span><i style="background:var(--chart-2)"></i>올리브영<em>480</em></span><span><i style="background:var(--chart-3)"></i>쿠팡<em>400</em></span><span class="is-sum">합계<em>1,500억 <span class="w-delta is-up">+25%</span></em></span></div><span class="w-label">툴팁 견본: 머리 = x 값, 줄마다 색 점 · 이름 · 값(오른쪽), 증감은 마지막 줄.</span></div>`, { gray: true })
 
 /* ───────── 알림 · 상태 ───────── */
-add('Notice', '피드백', 362, '안내 상자', ['shadcn/ui Alert', 'WOS .wot-status'],
+add('Notice', '피드백', 390, '안내 상자', ['shadcn/ui Alert', 'WOS .wot-status'],
 `화면 안에 머무는 안내 · 경고 · 오류 상자. 기본 안내는 **회색**(muted) — 정보 안내는 상태가 아니라서 파랑으로 칠하지 않는다.
 
 - tone: 기본(회색 안내) · warning(주의) · danger(오류, "다시 시도" 버튼과 함께).
 - 제목 한 줄(굵게) + 내용 몇 줄. 목록이 길면 접는다.
+- 단계가 있는 목록은 **글머리 두 단계**(2026-12-09): 1단계 큰 점(●), 2단계 작은 빈 점(○) + 16 들여쓰기. 3단계는 만들지 않는다.
 - 한 화면에 하나. 잠깐 알리는 결과는 Toast.
 - 진한 색 바탕 상자(파랑 채움 등)는 쓰지 않는다.
 
 ${refLine(['shadcn/ui Alert', 'WOS .wot-status'])}`,
-`<div class="w-notice">${I('info')}<div><div class="w-notice-title">’27년 수치 기준</div><ul><li>국내 · 일본 · 중화권 · 동남아 → 워크샵 후 수치 반영</li><li>미국 → 3가지 경우의 수 조합을 통한 수치 점검</li></ul></div></div>
+`<div class="w-notice">${I('info')}<div><div class="w-notice-title">’27년 수치 기준</div><ul><li>국내 · 일본 · 중화권 · 동남아 → 워크샵 후 수치 반영</li><li>미국 → 3가지 경우의 수 조합을 통한 수치 점검<ul><li>아마존 · 오프라인 · 자사몰 각각</li></ul></li></ul></div></div>
 <div class="w-notice tone-warning">${I('alert')}<div><div class="w-notice-title">’28년(T)은 일부 권역만 입력되었습니다</div><div class="w-muted">입력된 권역만 합산한 값입니다.</div></div></div>
 <div class="w-notice tone-danger">${I('alert')}<div style="flex:1"><div class="w-notice-title">손익 데이터를 불러오지 못했습니다</div><div class="w-muted">잠시 뒤 다시 시도해 주세요.</div></div><button class="w-btn is-outline size-sm">다시 시도</button></div>`)
 
@@ -919,7 +936,7 @@ add('Print', '데이터 표시', 390, '인쇄 · PDF 저장', ['GOV.UK Print sty
 - 버튼 이름은 \`인쇄\`(\`⌘ P\`), "PDF 다운로드" 같은 따로 된 버튼을 만들지 않는다.
 
 ${refLine(['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'])}`,
-`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap"><div class="w-paper" aria-label="A4 가로 인쇄 견본"><div class="w-paper-head"><b>’27 사업계획</b><span>브랜드 A › 국내 · 12. 9.(수) 09:00 기준 · 출력 12. 9. 15:40</span></div><div class="w-kpis" style="transform:scale(.7);transform-origin:left top;width:143%;margin-bottom:-24px"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">공헌이익</span><span class="w-kpi-value">780<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div><span class="w-skel" style="height:60px" aria-hidden="true"></span><div class="w-paper-foot">1 / 12</div></div>
+`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap"><div class="w-paper" aria-label="A4 가로 인쇄 견본"><div class="w-paper-head"><b>’27 사업계획</b><span>브랜드 A › 국내 · 12. 9.(수) 09:00 기준 · 출력 12. 9. 15:40</span></div><div class="w-kpis" style="transform:scale(.7);transform-origin:left top;width:143%;margin-bottom:-24px"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">공헌이익</span><span class="w-kpi-value">780<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div><span class="w-skel" style="height:60px" aria-hidden="true"></span><div class="w-paper-foot">1 / 12</div></div>
 <div class="w-col" style="gap:8px;align-items:flex-start"><button class="w-btn is-outline size-sm">${I('file')}인쇄</button><span class="w-label">A4 가로 · 셸 숨김 · 색 유지 · 쪽 번호</span></div></div>`)
 
 add('Slider', '입력', 172, '범위 안 값 끌어 고르기', ['shadcn/ui Slider', 'Radix Slider'],
@@ -1044,7 +1061,7 @@ ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Bl
 <aside class="w-shell-app" id="shell-app-demo" aria-label="범위"><div class="w-side-head"><span class="w-side-title">사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#shell-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
 <main class="w-shell-main"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>
 <div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
-<div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
+<div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
 <div class="w-card"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></div></main>
 </div>
 <ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 흰 머리 띠 + 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
@@ -1081,7 +1098,7 @@ ${refLine(['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 
 <div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>${GAP(12)}
 <nav class="w-toc" aria-label="목차" style="border-bottom:0"><a href="#" aria-current="true">0. 요약</a><a href="#">1. 손익</a></nav></div>${GAP(20)}
 <h2 class="w-section-title" style="margin:0">0. 요약</h2>${GAP(8)}
-<div style="display:grid;grid-template-columns:16px 1fr"><div class="w-gap is-x" style="height:100%"><span>16</span></div><div><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
+<div style="display:grid;grid-template-columns:16px 1fr"><div class="w-gap is-x" style="height:100%"><span>16</span></div><div><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
 <div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div></div></div>${GAP(20)}<div style="border-top:1px solid var(--card-border)"></div>${GAP(20)}
 <h2 class="w-section-title" style="margin:0">1. 손익</h2>${GAP(8)}
 <div class="w-card" style="margin-left:16px"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>`)
@@ -1140,7 +1157,7 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 const sections = [['s1', '0. 요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익'], ['s6', '5. 손익 계산기']]
 const skelCard = (n) => Array.from({ length: n }, () => '<div class="w-card" style="margin-bottom:12px"><span class="w-skel" style="height:12px;width:60%" aria-hidden="true"></span><span class="w-skel" style="height:48px" aria-hidden="true"></span></div>').join('')
 const tocBody = {
-  s1: `<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0%</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">’26년 84억 <span class="w-delta is-down">−9억</span></span></div></div>`,
+  s1: `<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 목표</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0%</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">’26년 84억 <span class="w-delta is-down">−9억</span></span></div></div>`,
   s2: `<div class="w-table-wrap"><table class="w-table"><thead><tr><th>브랜드</th><th class="is-num">’26년(E)</th><th class="is-num">’27년(T)</th></tr></thead><tbody><tr><td>브랜드 A</td><td class="is-num">700</td><td class="is-num">880</td></tr><tr><td>브랜드 B</td><td class="is-num">340</td><td class="is-num">420</td></tr><tr><td>브랜드 C</td><td class="is-num">160</td><td class="is-num">200</td></tr></tbody></table></div>`,
   s3: skelCard(2), s4: skelCard(2), s5: skelCard(2),
   s6: `<div class="w-notice">${I('info')}<div><div class="w-notice-title">가정으로 따져 보는 계산기</div><div class="w-muted">여기서 바꾼 값은 위 계획 숫자를 바꾸지 않습니다.</div></div></div><div class="w-card" style="margin-top:12px"><div class="w-row" style="gap:16px;align-items:flex-end;flex-wrap:wrap"><label class="w-field"><span class="w-field-label">매출(억원)</span><input class="w-input w-num" value="1,500" style="width:140px;text-align:right" inputmode="decimal"></label><label class="w-field"><span class="w-field-label">마케팅비율(%)</span><input class="w-input w-num" value="26" style="width:120px;text-align:right" inputmode="decimal"></label><div class="w-kpi" style="margin-left:auto"><span class="w-kpi-name">예상 영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div></div>`,
