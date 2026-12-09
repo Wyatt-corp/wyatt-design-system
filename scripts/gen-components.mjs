@@ -390,6 +390,7 @@ add('CountBadge', '데이터 표시', 160, '개수 알약', ['WOS CountBadge 202
 - \`alert\`(빨강 채움) = 처리할 일 · 새로 옴. \`neutral\`(회색) = 탭 · 묶음 옆 단순 개수.
 - 아이콘 위에 겹칠 때만 바탕색 2px 링(overlay).
 - 상태 글자 표시는 Badge, 개수 없는 새 소식은 점(Dot).
+- 숫자는 원의 **가운데**에 온다. 줄 높이를 배지 높이와 같게(20) 두어 글꼴의 위아래 여백 차이로 숫자가 아래로 처지지 않게 한다(\`line-height: 1\` 금지).
 
 ${refLine(['WOS CountBadge 2026-11-10'])}`,
 `<div class="w-row" style="gap:28px"><span style="position:relative;display:inline-flex">${I('bell', 'w-ico-md')}<span class="w-count tone-alert is-overlay">3</span></span><span style="position:relative;display:inline-flex">${I('inbox', 'w-ico-md')}<span class="w-count tone-alert is-overlay">99+</span></span>

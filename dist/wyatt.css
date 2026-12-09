@@ -169,7 +169,7 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-badge.tone-info { background: color-mix(in srgb, var(--info) 10%, var(--background)); border-color: color-mix(in srgb, var(--info) 30%, transparent); color: var(--info-foreground); }
 .w-badge.tone-warning { background: color-mix(in srgb, var(--warning) 12%, var(--background)); border-color: color-mix(in srgb, var(--warning) 45%, transparent); color: var(--warning-deep); }
 .w-badge.tone-danger { background: color-mix(in srgb, var(--destructive) 8%, var(--background)); border-color: color-mix(in srgb, var(--destructive) 30%, transparent); color: var(--destructive); }
-.w-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full); font-size: var(--text-body-sm); font-weight: var(--weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+.w-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full); font-size: var(--text-body-sm); font-weight: var(--weight-bold); line-height: 20px; font-variant-numeric: tabular-nums; }
 .w-count.tone-alert { background: var(--destructive); color: var(--destructive-foreground); }
 .w-count.tone-neutral { background: rgba(10, 10, 10, .08); color: var(--foreground); }
 .w-count.is-overlay { position: absolute; top: -6px; right: -8px; box-shadow: 0 0 0 2px var(--background); }
