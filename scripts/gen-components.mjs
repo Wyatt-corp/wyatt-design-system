@@ -719,18 +719,27 @@ ${refLine(['shadcn/ui Spinner'])}`,
 `<div class="w-row" style="gap:28px"><button class="w-btn" disabled><span class="w-spinner"></span>저장</button><div class="w-loading" role="status"><span class="w-spinner"></span>손익 데이터를 불러오고 있습니다</div></div>`)
 
 /* ───────── 내비게이션 ───────── */
-add('PageHeader', '내비게이션', 267, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
+add('PageHeader', '내비게이션', 337, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
 `본문 맨 위 머리. 제목(heading-lg 24) **한 줄만** 두고, 오른쪽에 화면 도구.
 
 - **제목 아래 설명 글(부가 텍스트)을 두지 않는다**(2026-12-09 결정). 섹션 제목 아래도 같다. 꼭 알려야 할 기준 · 주의는 Notice, 단위 · 기준일은 카드 제목 옆 흐린 글자나 제목 옆 ⓘ 툴팁으로.
 - 상세 화면만 제목 위에 작은 부모 링크(‹ 목록 이름). 대시보드에서 들어온 화면은 "← 어노브 중화권 대시보드" 같은 돌아가기 링크.
 - 제목 옆 배지는 하나까지(상태 · 초안).
 - 앱 · 메뉴 경로(작은 회색 "BM › 사업계획")는 두지 않는다 — 사이드바가 이미 보인다.
+
+**범위 표시(브레드크럼과 다르다, 2026-12-09)**
+- 같은 화면을 브랜드 · 권역 · 조직처럼 **범위를 바꿔 보는** 화면은 제목 바로 옆에 지금 범위를 적는다: \`경영 현황  어노브 › 앵글로\`.
+- 브레드크럼(화면 위치: "BM › 경영 현황")이 아니다. 범위를 바꾸면 **같은 화면에서 숫자만 바뀐다**. 화면 위치는 사이드바가 보이므로 브레드크럼은 PC 에 두지 않는다.
+- 모양: 제목과 같은 줄, 글자 body 14 · \`muted-foreground\`, 단계 사이 \`›\`, 맨 끝 ChevronDown 16. 마우스를 올리면 \`nav-hover\` 바탕.
+- 누르면 범위 고르기(OrgTree, 팝오버 폭 320)가 열린다. 고른 범위는 주소(\`?scope=\`)에 남겨 링크를 보내도 같은 범위로 열린다.
+- 전체 범위면 \`전체\` 한 단어. 단계는 3개까지(그 이상은 앞을 \`…\` 로 줄이고 Tooltip 으로 전체).
+- 범위를 고르는 화면이 아니면 두지 않는다.
 - 오른쪽 도구는 제목 줄 높이에 맞춘다(sm 32).
 - 화면마다 h1 을 따로 만들지 않고 이 부품 하나로 그린다.
 
 ${refLine(['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'])}`,
 `<div class="w-page-head"><div><a class="w-back" href="#">${I('chevronLeft')}어노브 중화권 대시보드</a><h1 class="w-page-title">글로벌 비즈니스 <span class="w-badge tone-info">수집 중</span></h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button><button class="w-btn size-sm">${I('plus')}조사 추가</button></div></div>
+<div class="w-page-head" style="border-top:1px solid var(--border);padding-top:16px"><div><h1 class="w-page-title">경영 현황 <button class="w-scope" aria-haspopup="dialog" aria-label="범위 바꾸기: 브랜드 A › 앵글로">브랜드 A<span aria-hidden="true">›</span>앵글로${I('chevronDown')}</button></h1></div><div class="w-page-actions"><span class="w-label">← 범위 표시: 누르면 범위 고르기(OrgTree)가 열립니다. 화면 위치 브레드크럼이 아닙니다.</span></div></div>
 <div class="w-page-head" style="border-top:1px solid var(--border);padding-top:16px"><div><h1 class="w-page-title">’27년 사업계획 <button class="w-info-btn" aria-label="자료 안내" title="수정 중인 자료라 내용이 바뀔 수 있습니다">${I('info')}</button></h1></div></div>
 <div class="w-label">✕ 쓰지 않는 모양: 제목 아래 "수정 중인 자료라 내용이 바뀔 수 있습니다." 같은 설명 줄</div>`)
 

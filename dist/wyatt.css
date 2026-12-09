@@ -541,3 +541,8 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--foreground)
 .w-chart-tip > span > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .w-chart-tip em { margin-left: auto; font-style: normal; color: var(--foreground); font-variant-numeric: tabular-nums; font-weight: var(--weight-medium); }
 .w-chart-tip .is-sum { margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--border); color: var(--foreground); font-weight: var(--weight-medium); }
+/* 범위 표시(제목 옆, 브레드크럼 아님) */
+.w-scope, .w-page-title .w-scope { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; margin-left: 4px; border: 0; border-radius: var(--radius-sm); background: none; font: inherit; font-size: var(--text-body); line-height: var(--leading-body); font-weight: var(--weight-normal); color: var(--muted-foreground); cursor: pointer; }
+.w-scope:hover { background: var(--nav-hover); color: var(--foreground); }
+.w-scope:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
+.w-scope .w-ico { width: 16px; height: 16px; }
