@@ -1,0 +1,22 @@
+<!-- @dsCard group="입력" height=564 subtitle="폼 배치 · 필수 · 저장 · 나가기 확인" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref"><span>참고</span><span class="w-ref-badge">GOV.UK Question pages · Error summary</span><span class="w-ref-badge">Atlassian Forms</span><span class="w-ref-badge">shadcn/ui Form</span></div>
+<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+<form class="w-form" onsubmit="return false" style="flex:1;min-width:320px;max-width:520px">
+<div class="w-notice tone-danger" role="alert"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><div class="w-notice-title">2곳을 고쳐 주세요</div><ul class="w-err-links"><li><a href="#f-amt">매출 목표</a></li><li><a href="#f-end">종료일</a></li></ul></div></div>
+<p class="w-label">* 표시는 필수입니다</p>
+<label class="w-field"><span class="w-field-label">계획 이름<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="’27 브랜드 A 국내" aria-required="true"></label>
+<label class="w-field"><span class="w-field-label">매출 목표(억원)<span class="w-req" aria-hidden="true">*</span></span><input id="f-amt" class="w-input is-invalid" style="width:160px;text-align:right" inputmode="decimal" aria-required="true" aria-invalid="true"><span class="w-field-error">매출 목표를 넣어 주세요.</span></label>
+<div class="w-row" style="gap:16px"><label class="w-field" style="min-width:0"><span class="w-field-label">시작일<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="2027. 01. 01." style="width:160px"></label><label class="w-field" style="min-width:0"><span class="w-field-label">종료일<span class="w-req" aria-hidden="true">*</span></span><input id="f-end" class="w-input is-invalid" value="2026. 12. 31." style="width:160px" aria-invalid="true"><span class="w-field-error">시작일 뒤 날짜만 넣을 수 있습니다.</span></label></div>
+<div class="w-form-foot"><button class="w-btn is-outline" type="button">취소</button><button class="w-btn" type="submit">저장</button></div>
+</form>
+<div class="w-dialog" style="max-width:340px;box-shadow:var(--shadow-md);border:1px solid var(--border)"><h2 class="w-dialog-title">저장하지 않은 변경</h2><p class="w-dialog-desc">고친 칸 3개가 저장되지 않았습니다. 나가면 사라집니다.</p><div class="w-dialog-foot"><button class="w-btn is-outline">계속 고치기</button><button class="w-btn is-destructive">저장하지 않고 나가기</button></div></div>
+</div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

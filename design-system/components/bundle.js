@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"Sheet"},{"name":"Form"},{"name":"Permission"},{"name":"DataStamp"},{"name":"Progress"},{"name":"Popover"},{"name":"Stepper"},{"name":"Kbd"},{"name":"CommandPalette"},{"name":"Print"},{"name":"Slider"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
 /* Wyatt 디자인 시스템 동작. React 없이 data-w-* 속성을 읽어 붙인다: Wyatt.init(root). 화면 앱은 같은 동작을 shadcn/Radix 부품으로 낸다. */
 (function () {
   'use strict';
@@ -339,9 +339,39 @@
     });
   }
 
+
+  /* 슬라이더 ↔ 숫자 칸 */
+  function sliders(root) {
+    all(root, '[data-w-slider]').forEach(function (s) {
+      var r = s.querySelector('input[type=range]'), n = s.querySelector('.w-input'), out = s.querySelector('.w-slider-out');
+      function set(v) { v = Math.max(+r.min, Math.min(+r.max, +v || 0)); r.value = v; n.value = v; r.style.setProperty('--p', ((v - r.min) / (r.max - r.min) * 100) + '%'); if (out) out.textContent = Math.round(1500 * (0.52 - v / 100) - 315 + 286).toLocaleString('en-US'); }
+      r.addEventListener('input', function () { set(r.value); }); n.addEventListener('change', function () { set(n.value); }); set(r.value);
+    });
+  }
+  /* 명령 창 거르기 · 화살표 */
+  function cmds(root) {
+    all(root, '[data-w-cmd]').forEach(function (c) {
+      var inp = c.querySelector('input'), items = all(c, '.w-cmd-item'), empty = c.querySelector('.w-cmd-empty');
+      function vis() { return items.filter(function (i) { return !i.hidden; }); }
+      function pick(it) { items.forEach(function (i) { i.setAttribute('aria-selected', i === it ? 'true' : 'false'); }); }
+      inp.addEventListener('input', function () {
+        var q = inp.value.trim().toLowerCase();
+        items.forEach(function (i) { i.hidden = q && i.textContent.toLowerCase().indexOf(q) < 0; });
+        all(c, '.w-cmd-group').forEach(function (g) { g.hidden = !all(g, '.w-cmd-item').some(function (i) { return !i.hidden; }); });
+        empty.hidden = vis().length > 0; pick(vis()[0]);
+      });
+      inp.addEventListener('keydown', function (e) {
+        var v = vis(), k = v.indexOf(c.querySelector('.w-cmd-item[aria-selected=true]'));
+        if (e.key === 'ArrowDown') { e.preventDefault(); pick(v[Math.min(k + 1, v.length - 1)]); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); pick(v[Math.max(k - 1, 0)]); }
+      });
+      items.forEach(function (i) { i.addEventListener('mouseenter', function () { pick(i); }); });
+    });
+  }
+
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };

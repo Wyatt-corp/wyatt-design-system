@@ -17,7 +17,7 @@ const P = {
   inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z',
   bold: 'M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   filter: 'M22 3H2l8 9.5V19l4 2v-8.5z', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
-  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', arrowUp: 'M12 19V5M5 12l7-7 7 7', arrowDown: 'M12 5v14M19 12l-7 7-7-7', arrowUpDown: 'M7 15l5 5 5-5M7 9l5-5 5 5', upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', sheet: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M10 9H8', lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4', searchX: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5', serverOff: 'M5 3h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 7h.01M7 17h.01', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
+  refresh: 'M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5', arrowLeft: 'M19 12H5M12 19l-7-7 7-7', arrowUp: 'M12 19V5M5 12l7-7 7 7', arrowDown: 'M12 5v14M19 12l-7 7-7-7', arrowUpDown: 'M7 15l5 5 5-5M7 9l5-5 5 5', upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', sheet: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M10 9H8', lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4', searchX: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5', serverOff: 'M5 3h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 7h.01M7 17h.01', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
 }
 const I = (n, cls = '') => `<svg class="w-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`
 const B = { hr: '/_blob/1ab13aa3d22d6cdbdf67aad9a246fc6c', ra2: '/_blob/3e9e79073bc3cc5b2a8923e014383dbf', ra: '/_blob/79d71172ed1fe880ef70ef34a7bbc969', icon: '/_blob/459c577dbc36b9b32b698bdf01e7233e', os: '/_blob/a26903c97d1ef11af01deabc40c146a2' }
@@ -685,6 +685,217 @@ ${refLine(['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.U
 <ul class="w-file-errs"><li><b>12행</b> 목표금액: 숫자가 아닙니다(“1,2OO”)</li><li><b>40행</b> 브랜드: ‘브랜드 D’는 등록된 브랜드가 아닙니다</li><li><b>41행</b> 월: 13월은 없습니다</li></ul>
 <div class="w-row"><button class="w-btn is-outline size-sm">${I('upload')}다시 올리기</button><a class="w-link" href="#">오류 목록 내려받기</a></div></div></div>
 </div></div>`)
+
+/* ───────── 2026-12-09 더한 부품: Sheet · Form · Permission · DataStamp · Progress · Popover · Stepper · Kbd · CommandPalette · Print · Slider ───────── */
+add('Sheet', '오버레이', 480, '오른쪽 상세 · 편집 패널', ['shadcn/ui Sheet', 'Atlassian Drawer', 'HR 구성원 상세'],
+`목록 · 표를 보던 자리를 떠나지 않고 **한 건의 상세를 보거나 고치는** 오른쪽 패널.
+
+- **폭**: 기본 480(\`sheet-width\`), 표 · 차트가 들어가면 넓게 720(\`sheet-width-lg\`). 화면마다 폭을 바꾸지 않는다. 폭 600 미만은 화면 전체.
+- **모양**: 머리(제목 heading-md 20 + 오른쪽 X) · 몸통(스크롤) · 바닥(편집할 때만: 왼쪽 취소 outline, 오른쪽 저장 기본). 머리 · 바닥은 고정, 몸통만 스크롤.
+- **열기**: 표 행을 누르면 열리고 그 행은 고른 행(\`muted\` 바탕). 다른 행을 누르면 패널 내용만 바뀐다. 주소에 \`?id=\` 를 남긴다.
+- **닫기**: X · Esc · 바깥(어두운 막) 클릭. 고친 내용이 있으면 Form 의 나가기 확인.
+- 열릴 때 오른쪽에서 밀려 들어온다(\`duration-overlay\` 200ms, Motion).
+- 언제 무엇을: 확인 한 번 = Dialog, 한 건 상세 · 짧은 편집 = **Sheet**, 칸이 많은 새로 만들기 = 페이지.
+
+${refLine(['shadcn/ui Sheet', 'Atlassian Drawer', 'HR 구성원 상세'])}`,
+`<div style="position:relative;height:400px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-page);padding:16px">
+<div class="w-table-wrap" style="max-width:420px"><table class="w-table"><thead><tr><th>이름</th><th>조직</th></tr></thead><tbody><tr><td>김민지</td><td>전략실</td></tr><tr data-state="selected"><td>이서준</td><td>브랜드 A 팀</td></tr><tr><td>박지우</td><td>SCM 팀</td></tr></tbody></table></div>
+<div class="w-scrim is-open is-sheet"><aside class="w-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="w-sheet-head"><h2 class="w-sheet-title" id="sh-t">이서준</h2><button class="w-btn is-ghost is-icon size-sm" aria-label="닫기" data-w-close>${I('x')}</button></div>
+<div class="w-sheet-body"><label class="w-field"><span class="w-field-label">조직<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="브랜드 A 팀" aria-required="true"></label><label class="w-field"><span class="w-field-label">직무</span><input class="w-input" value="브랜드 매니저"></label><label class="w-field"><span class="w-field-label">입사일</span><input class="w-input" value="2024. 03. 04."></label></div>
+<div class="w-sheet-foot"><button class="w-btn is-outline" data-w-close>취소</button><button class="w-btn">저장</button></div></aside></div></div>`)
+
+add('Form', '입력', 564, '폼 배치 · 필수 · 저장 · 나가기 확인', ['GOV.UK Question pages · Error summary', 'Atlassian Forms', 'shadcn/ui Form'],
+`칸을 채워 저장하는 화면의 배치와 저장 흐름. 칸 하나하나의 모양은 Input · Select · DatePicker 를 따른다.
+
+**배치**
+- 라벨은 칸 위(굵게), 칸 사이 \`field-gap\` 16, 묶음 제목(heading-sm 16) 사이 \`section-gap\` 32.
+- **1열이 기본**, 폼 폭 최대 640. 짧은 칸 둘(시작일 · 종료일, 성 · 이름)만 한 줄에 2열.
+- 칸 폭은 들어갈 값 길이에 맞춘다(금액 160 · 날짜 160 · 이름 320 · 메모 꽉 채움).
+
+**필수 · 선택**
+- 필수 칸은 라벨 뒤 \`*\`(\`destructive\`) + \`aria-required\`. 폼 맨 위에 "* 표시는 필수입니다" 한 줄.
+- 대부분이 필수면 반대로 선택 칸에 \`(선택)\` 을 붙이고 \`*\` 는 쓰지 않는다. 한 폼에서 둘을 섞지 않는다.
+
+**확인 · 오류**
+- 칸을 떠날 때(blur) 그 칸만 확인, 저장을 누르면 전체 확인.
+- 저장 때 오류가 있으면 폼 맨 위 오류 요약(Notice danger: "2곳을 고쳐 주세요" + 각 칸으로 가는 링크) + 첫 오류 칸으로 포커스.
+- **저장 버튼은 늘 누를 수 있게** 둔다(흐리게 막지 않는다). 눌렀을 때 무엇이 모자란지 알려 준다.
+
+**저장 · 나가기**
+- 버튼은 폼 아래 오른쪽: 왼쪽 취소(outline) · 오른쪽 저장(기본). 폼이 화면보다 길면 바닥에 붙는 저장 줄(흰 바탕 · 위 1px 선, 한 변 선 예외: 각진 줄).
+- 저장 중: 버튼 앞 Spinner + 막음. 끝나면 Toast "저장했습니다", 실패는 Toast 대신 폼 위 Notice(무엇을 다시 할지).
+- 고친 내용이 있는데 나가면(다른 메뉴 · 닫기 · 새로 고침) Dialog: 제목 "저장하지 않은 변경", 버튼 \`계속 고치기\` · \`저장하지 않고 나가기\`(destructive).
+
+${refLine(['GOV.UK Question pages · Error summary', 'Atlassian Forms', 'shadcn/ui Form'])}`,
+`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">
+<form class="w-form" onsubmit="return false" style="flex:1;min-width:320px;max-width:520px">
+<div class="w-notice tone-danger" role="alert">${I('alert')}<div><div class="w-notice-title">2곳을 고쳐 주세요</div><ul class="w-err-links"><li><a href="#f-amt">매출 목표</a></li><li><a href="#f-end">종료일</a></li></ul></div></div>
+<p class="w-label">* 표시는 필수입니다</p>
+<label class="w-field"><span class="w-field-label">계획 이름<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="’27 브랜드 A 국내" aria-required="true"></label>
+<label class="w-field"><span class="w-field-label">매출 목표(억원)<span class="w-req" aria-hidden="true">*</span></span><input id="f-amt" class="w-input is-invalid" style="width:160px;text-align:right" inputmode="decimal" aria-required="true" aria-invalid="true"><span class="w-field-error">매출 목표를 넣어 주세요.</span></label>
+<div class="w-row" style="gap:16px"><label class="w-field" style="min-width:0"><span class="w-field-label">시작일<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="2027. 01. 01." style="width:160px"></label><label class="w-field" style="min-width:0"><span class="w-field-label">종료일<span class="w-req" aria-hidden="true">*</span></span><input id="f-end" class="w-input is-invalid" value="2026. 12. 31." style="width:160px" aria-invalid="true"><span class="w-field-error">시작일 뒤 날짜만 넣을 수 있습니다.</span></label></div>
+<div class="w-form-foot"><button class="w-btn is-outline" type="button">취소</button><button class="w-btn" type="submit">저장</button></div>
+</form>
+<div class="w-dialog" style="max-width:340px;box-shadow:var(--shadow-md);border:1px solid var(--border)"><h2 class="w-dialog-title">저장하지 않은 변경</h2><p class="w-dialog-desc">고친 칸 3개가 저장되지 않았습니다. 나가면 사라집니다.</p><div class="w-dialog-foot"><button class="w-btn is-outline">계속 고치기</button><button class="w-btn is-destructive">저장하지 않고 나가기</button></div></div>
+</div>`)
+
+add('Permission', '피드백', 330, '권한이 없을 때(숨김 · 비활성 · 읽기 전용)', ['Atlassian Permissions 패턴', 'GitHub 읽기 전용 저장소', 'WOS ErrorPage 403'],
+`권한에 따라 화면이 어떻게 달라지는지. 앱마다 숨김 · 흐림을 다르게 하지 않는다.
+
+| 경우 | 보이는 모양 |
+|---|---|
+| 그 화면을 **볼 권한이 없다** | 메뉴에서 숨긴다. 주소로 직접 오면 ErrorPage 403(권한 요청 버튼) |
+| 볼 수 있지만 **그 동작을 할 권한이 없다**(역할상 늘 못 함) | 버튼 · 메뉴 항목을 **숨긴다** |
+| 권한은 있지만 **지금은 못 한다**(마감 지남 · 승인 대기 · 잠금) | 버튼을 **비활성** + Tooltip 으로 이유("12. 5. 마감 뒤에는 고칠 수 없습니다") |
+| 화면 전체가 **읽기 전용** | 맨 위 Notice(회색, 자물쇠): "읽기 전용 · 편집은 전략실" + 권한 요청 링크. 입력 칸 대신 **값을 글자로** 보인다 |
+
+- 비활성 버튼에는 꼭 이유를 단다(\`aria-disabled\` + Tooltip, \`disabled\` 는 포커스가 안 가 이유를 못 읽는다).
+- 칸 하나만 못 고치면 그 칸을 읽기 전용(회색 바탕 \`muted\`, 자물쇠 아이콘)으로.
+- 권한 이름은 사람이 아는 말로("전략실 편집 권한"), 내부 역할 코드(\`BM_EDITOR\`)를 보이지 않는다.
+
+${refLine(['Atlassian Permissions 패턴', 'GitHub 읽기 전용 저장소', 'WOS ErrorPage 403'])}`,
+`<div class="w-col" style="gap:16px;max-width:640px">
+<div class="w-notice">${I('lock')}<div><div class="w-notice-title">읽기 전용</div><div class="w-muted">편집은 전략실 권한이 있어야 합니다. <a class="w-link" href="#">권한 요청</a></div></div></div>
+<dl class="w-readonly"><dt>계획 이름</dt><dd>’27 브랜드 A 국내</dd><dt>매출 목표</dt><dd>880억</dd><dt>담당</dt><dd>김민지</dd></dl>
+<div class="w-row" style="gap:8px;margin-top:40px;padding-left:80px"><span class="w-tip is-open"><button class="w-btn size-sm" aria-disabled="true" aria-describedby="perm-tip">${I('plus')}계획 추가</button><span class="w-tip-body" id="perm-tip" role="tooltip">12. 5. 마감 뒤에는 고칠 수 없습니다</span></span><span class="w-label">← 지금은 못 함: 비활성 + 이유. 역할상 못 하는 동작은 버튼을 숨긴다.</span></div>
+</div>`)
+
+add('DataStamp', '피드백', 212, '데이터 기준 시각 · 집계 중 · 늦음', ['Atlassian Last updated', 'Datadog 데이터 지연 표시', 'WOS 상태색 info'],
+`숫자가 **언제 기준인지** 알리는 한 줄. 대시보드 · 보고서 · 지도처럼 모아 둔 데이터를 보여 주는 화면에 둔다.
+
+- **자리**: 화면 전체가 같은 기준이면 PageHeader 오른쪽 도구 줄 맨 앞, 카드마다 다르면 카드 머리 오른쪽.
+- **모양**: body-sm 12 흐린 글자 \`12. 9.(수) 09:00 기준\`(날짜 형식은 말투 문서). 오늘이면 \`오늘 09:00 기준\`. 옆에 새로 고침 아이콘 버튼(필요한 화면만).
+- **상태**
+
+| 상태 | 표시 |
+|---|---|
+| 최신 | 흐린 글자 \`오늘 09:00 기준\` |
+| 집계 중 | info 점 + \`집계 중 · 10:30 끝날 예정\` (이전 값을 그대로 보인다) |
+| 늦음(정해진 갱신 시각을 넘김) | warning 아이콘 + \`어제 09:00 기준 · 갱신 늦음\` + Tooltip 으로 원인 |
+| 실패 | destructive 아이콘 + \`갱신 실패 · 12. 8. 09:00 기준\` + 다시 시도 |
+
+- "방금 전 · 3시간 전" 같은 상대 시각은 쓰지 않는다(캡처 · 출력하면 틀린다). 마우스를 올리면 Tooltip 으로 원천(예: \`ERP 매출 · 매일 09:00 갱신\`).
+
+${refLine(['Atlassian Last updated', 'Datadog 데이터 지연 표시', 'WOS 상태색 info'])}`,
+`<div class="w-col" style="gap:12px">
+<div class="w-row" style="gap:12px"><span class="w-stamp">오늘 09:00 기준</span><button class="w-btn is-ghost is-icon size-sm" aria-label="새로 고침">${I('refresh')}</button><span class="w-label">← 최신</span></div>
+<div class="w-row" style="gap:12px"><span class="w-stamp is-info"><i class="w-dot tone-info"></i>집계 중 · 10:30 끝날 예정</span><span class="w-label">← 이전 값을 보이면서 집계 중</span></div>
+<div class="w-row" style="gap:12px"><span class="w-stamp is-warning">${I('alert')}어제 09:00 기준 · 갱신 늦음</span><span class="w-label">← 정해진 시각을 넘김</span></div>
+<div class="w-row" style="gap:12px"><span class="w-stamp is-danger">${I('alert')}갱신 실패 · 12. 8. 09:00 기준</span><button class="w-btn is-link size-sm">다시 시도</button></div>
+</div>`)
+
+add('Progress', '피드백', 242, '진행 막대 · 오래 걸리는 작업', ['shadcn/ui Progress', 'Atlassian Progress bar', 'WOS 로딩 규칙 2026-11-09'],
+`끝이 정해진 작업(파일 올리기 · 엑셀 내보내기 · 일괄 반영)이 **얼마나 됐는지** 보이는 막대. 끝을 모르면 Spinner 나 Skeleton.
+
+- 높이 6, 바탕 \`muted\`, 채움은 상태색: 진행 중 \`info\` · 끝 \`success\` · 실패 \`destructive\`. 모서리 둥글게.
+- 막대 위 한 줄: 왼쪽 무엇을 하는지(\`엑셀 반영 중\`), 오른쪽 숫자(\`120 / 480행 · 25%\`, \`tabular-nums\`).
+- 10초가 넘을 작업만 막대를 보인다(그보다 짧으면 버튼 Spinner). 1분이 넘으면 \`약 2분 남음\` + "닫아도 계속됩니다(끝나면 알림)".
+- 끝나면 success 로 바꾸고 결과 한 줄(\`480행 반영\`), 실패는 몇 행이 왜 실패했는지 + 실패 행 내려받기.
+- \`role="progressbar"\` + \`aria-valuenow\`. 움직임은 \`prefers-reduced-motion\` 에서 끈다.
+
+${refLine(['shadcn/ui Progress', 'Atlassian Progress bar', 'WOS 로딩 규칙 2026-11-09'])}`,
+`<div class="w-col" style="gap:20px;max-width:480px">
+<div class="w-progress"><div class="w-progress-head"><span>엑셀 반영 중</span><span>120 / 480행 · 25%</span></div><div class="w-progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="엑셀 반영"><i style="width:25%"></i></div><span class="w-label">약 2분 남음 · 닫아도 계속됩니다(끝나면 알림)</span></div>
+<div class="w-progress is-success"><div class="w-progress-head"><span>반영 끝</span><span>480 / 480행</span></div><div class="w-progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="반영 끝"><i style="width:100%"></i></div></div>
+<div class="w-progress is-danger"><div class="w-progress-head"><span>12행 실패 · 품번 없음</span><button class="w-btn is-link size-sm">${I('download')}실패 행 내려받기</button></div><div class="w-progress-bar" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100" aria-label="반영 실패"><i style="width:97%"></i></div></div>
+</div>`)
+
+add('Popover', '오버레이', 330, '필터 묶음 · 짧은 설정 창', ['shadcn/ui Popover', 'Radix Popover', 'Linear 필터'],
+`버튼 옆에 붙어 열리는 **작은 창**. 고를 것이 여러 개라 메뉴로는 부족하고, 화면을 막을 정도는 아닐 때.
+
+| 무엇을 | 부품 |
+|---|---|
+| 짧은 설명 글자만 | Tooltip |
+| 동작 하나 고르기(복사 · 삭제) | DropdownMenu |
+| **여러 칸을 고르고 적용**(필터 묶음 · 표시 열 · 짧은 설정) | **Popover** |
+| 꼭 답을 받아야 함 | Dialog |
+| 한 건 상세 · 편집 | Sheet |
+
+- 흰 카드(\`border\` · \`shadow-md\` · 모서리 10), 폭 280 ~ 360, 안쪽 16. 버튼 아래 왼쪽 맞춤(4 떨어짐), 화면 끝이면 뒤집는다.
+- 머리(heading-xs) · 몸통 · 바닥(왼쪽 \`초기화\` link, 오른쪽 \`적용\` sm). 바로 반영되는 설정이면 바닥 없이.
+- 고른 개수는 버튼에 \`필터 2\` 처럼 CountBadge. Esc · 바깥 클릭으로 닫고 포커스는 버튼으로.
+
+${refLine(['shadcn/ui Popover', 'Radix Popover', 'Linear 필터'])}`,
+`<div style="height:250px"><div class="w-dd is-open" data-w-dd><button class="w-btn is-outline size-sm" aria-haspopup="dialog" aria-expanded="true">${I('filter')}필터 <span class="w-count tone-neutral">2</span></button>
+<div class="w-pop" role="dialog" aria-label="필터"><div class="w-pop-title">필터</div><div class="w-col" style="gap:12px"><div class="w-col" style="gap:6px"><span class="w-field-label">권역</span><label class="w-choice"><input type="checkbox" class="w-check" checked> 국내</label><label class="w-choice"><input type="checkbox" class="w-check" checked> 일본</label><label class="w-choice"><input type="checkbox" class="w-check"> 미국</label></div></div>
+<div class="w-pop-foot"><button class="w-btn is-link size-sm">초기화</button><button class="w-btn size-sm">적용</button></div></div></div></div>`)
+
+add('Stepper', '내비게이션', 242, '여러 단계로 나눈 작업', ['Atlassian Progress tracker', 'Material 3 Steppers', 'GOV.UK Step by step'],
+`한 작업을 **차례대로** 3 ~ 5단계로 나눌 때(엑셀 올리기: 파일 고르기 → 확인 → 반영). 단계가 2개면 쓰지 않고 한 화면에, 6개 넘으면 단계를 줄인다.
+
+- 가로 한 줄, 단계마다 원(24) + 이름(명사, 14). 끝난 단계는 success 체크, 지금 단계는 전경색 채움 + 굵게, 남은 단계는 흐린 테두리.
+- 단계 사이 1px 선. 끝난 단계는 눌러 돌아갈 수 있고, 남은 단계는 누를 수 없다.
+- 아래 오른쪽 \`이전\`(outline) · \`다음\`(기본), 마지막 단계는 할 일 동사(\`반영\`). 단계를 옮겨도 입력한 값은 남는다.
+- \`aria-current="step"\`, 화면 읽기에는 "3단계 중 2단계".
+
+${refLine(['Atlassian Progress tracker', 'Material 3 Steppers', 'GOV.UK Step by step'])}`,
+`<div class="w-col" style="gap:20px;max-width:560px"><ol class="w-steps" aria-label="엑셀 올리기 3단계 중 2단계"><li class="is-done"><button><i>${I('check')}</i>파일 고르기</button></li><li aria-current="step"><span><i>2</i>확인</span></li><li><span><i>3</i>반영</span></li></ol>
+<div class="w-card"><div class="w-muted">올린 파일의 480행 중 12행에 품번이 없습니다. 확인한 뒤 다음으로 넘어가 주세요.</div></div>
+<div class="w-row" style="justify-content:flex-end;gap:8px"><button class="w-btn is-outline">이전</button><button class="w-btn">다음</button></div></div>`)
+
+add('Kbd', '데이터 표시', 330, '단축키 표시 · 공통 단축키', ['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'],
+`단축키를 글자로 보일 때의 키 모양과, **모든 앱이 같이 쓰는 단축키**.
+
+- 키 모양: 높이 20, 글자 12 medium, 흐린 글자, 1px \`border\` + 아래 2px, 모서리 4. 키 사이 띄어 쓰기(\`⌘ K\`).
+- Mac 은 \`⌘ ⌥ ⇧\`, Windows 는 \`Ctrl Alt Shift\` 로 자동으로 바꿔 보인다.
+- 메뉴 항목 · Tooltip 오른쪽 끝에 흐리게. 버튼 글자 안에는 넣지 않는다.
+
+| 단축키 | 동작 |
+|---|---|
+| \`⌘ K\` | 명령 창(CommandPalette) |
+| \`⌘ B\` | 셸 사이드바 접기 · 펴기 |
+| \`/\` | 화면의 검색 칸으로 |
+| \`Esc\` | 창 · 패널 · 메뉴 닫기 |
+| \`?\` | 단축키 목록 |
+
+- 앱마다 단축키를 더할 때는 위와 겹치지 않게 하고, 글자 하나 단축키는 입력 칸 밖에서만 동작하게 한다.
+
+${refLine(['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'])}`,
+`<div class="w-row" style="gap:32px;align-items:flex-start;flex-wrap:wrap"><dl class="w-keys"><dt><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">K</kbd></dt><dd>명령 창</dd><dt><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">B</kbd></dt><dd>사이드바 접기 · 펴기</dd><dt><kbd class="w-kbd">/</kbd></dt><dd>검색 칸으로</dd><dt><kbd class="w-kbd">Esc</kbd></dt><dd>닫기</dd><dt><kbd class="w-kbd">?</kbd></dt><dd>단축키 목록</dd></dl>
+<div class="w-menu" style="position:static;display:block;width:240px"><button class="w-menu-item">복사<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">C</kbd></span></button><button class="w-menu-item">새로 고침<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">R</kbd></span></button></div></div>`)
+
+add('CommandPalette', '오버레이', 470, '⌘K 명령 창(메뉴 · 사람 · 동작 찾기)', ['shadcn/ui Command(cmdk)', 'Linear · Raycast ⌘K', 'GitHub Command palette'],
+`\`⌘ K\` 로 어디서나 여는 찾기 창. 메뉴 · 화면 · 사람 · 자주 하는 동작을 이름으로 찾아 바로 간다. 상단바에 따로 검색창을 두지 않고 이 창이 한다.
+
+- 화면 위쪽 가운데(위에서 15%), 폭 560, 흰 카드 · \`shadow-lg\`. 맨 위 검색 칸(높이 48, 글자 16, 테두리 없음 + 아래 선).
+- 결과는 묶음(\`최근\` · \`메뉴\` · \`사람\` · \`동작\`)별 머리(heading-2xs 흐림) + 줄(36, 왼쪽 아이콘, 오른쪽 흐린 경로 · 단축키). 묶음마다 5줄까지.
+- 칸이 비면 \`최근\` 만. 맞는 것이 없으면 "‘검색어’와 맞는 것이 없습니다" 한 줄.
+- ↑ ↓ 로 옮기고 Enter 로 연다(고른 줄은 \`accent\` 바탕). Esc 로 닫는다. 마우스를 올리면 그 줄로.
+- 권한이 없는 메뉴 · 동작은 결과에 나오지 않는다(Permission).
+
+${refLine(['shadcn/ui Command(cmdk)', 'Linear · Raycast ⌘K', 'GitHub Command palette'])}`,
+`<div style="position:relative;height:360px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--overlay);display:flex;justify-content:center;padding-top:24px">
+<div class="w-cmd" role="dialog" aria-label="명령 창" data-w-cmd><div class="w-cmd-input">${I('search')}<input placeholder="메뉴 · 사람 · 동작" aria-label="찾기" value=""><kbd class="w-kbd">Esc</kbd></div>
+<div class="w-cmd-list" role="listbox"><div class="w-cmd-group"><div class="w-cmd-head">메뉴</div><button class="w-cmd-item" aria-selected="true">${I('chart')}경영 현황<small>BM</small></button><button class="w-cmd-item">${I('file')}사업계획<small>BM</small></button><button class="w-cmd-item">${I('globe')}글로벌 비즈니스<small>BM</small></button></div>
+<div class="w-cmd-group"><div class="w-cmd-head">사람</div><button class="w-cmd-item"><span class="w-avatar size-sm" data-w-avatar="김민지">김</span>김민지<small>전략실</small></button><button class="w-cmd-item"><span class="w-avatar size-sm" data-w-avatar="이서준">이</span>이서준<small>브랜드 A 팀</small></button></div>
+<div class="w-cmd-group"><div class="w-cmd-head">동작</div><button class="w-cmd-item">${I('download')}엑셀 내보내기<small><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">E</kbd></small></button></div><div class="w-cmd-empty" hidden>맞는 것이 없습니다</div></div></div></div>
+<span class="w-label">칸에 글자를 넣으면 바로 거릅니다.</span>`, { gray: false })
+
+add('Print', '데이터 표시', 320, '인쇄 · PDF 저장', ['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'],
+`보고서형 화면(사업계획 · 월간 보고)을 종이 · PDF 로 낼 때. **따로 PDF 를 만들지 않고 브라우저 인쇄(PDF 로 저장)** 를 쓴다. 공용 CSS(\`wyatt.css\`)의 \`@media print\` 가 아래를 해 준다.
+
+- 셸(상단바 · 사이드바 · 목차 · 도구 버튼 · 토스트)을 숨기고 본문만. \`w-no-print\` 를 붙인 것도 숨긴다.
+- **A4 가로**, 여백 12mm, 바탕 흰색, 색은 그대로(\`print-color-adjust: exact\`, 증감 빨강 · 파랑 유지).
+- 첫 쪽 머리: 화면 이름 · 범위(PageHeader) · 데이터 기준 시각(DataStamp) · 출력 시각. 쪽 아래 \`3 / 12\`.
+- 카드 · 표 행 · 차트가 쪽 사이에서 잘리지 않게(\`break-inside: avoid\`), 큰 구역(h2)은 새 쪽에서 시작해도 된다.
+- 접어 둔 내용(Collapsible)은 펼쳐서 인쇄. 가로로 넘치는 표는 줄여 맞추지 말고 열을 나눠 다음 쪽으로.
+- 버튼 이름은 \`인쇄\`(\`⌘ P\`), "PDF 다운로드" 같은 따로 된 버튼을 만들지 않는다.
+
+${refLine(['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'])}`,
+`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap"><div class="w-paper" aria-label="A4 가로 인쇄 견본"><div class="w-paper-head"><b>’27 사업계획</b><span>브랜드 A › 국내 · 12. 9.(수) 09:00 기준 · 출력 12. 9. 15:40</span></div><div class="w-kpis" style="transform:scale(.8);transform-origin:left top;width:125%"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">공헌이익</span><span class="w-kpi-value">780<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div><span class="w-skel" style="height:60px" aria-hidden="true"></span><div class="w-paper-foot">1 / 12</div></div>
+<div class="w-col" style="gap:8px"><button class="w-btn is-outline size-sm">${I('file')}인쇄</button><span class="w-label">A4 가로 · 셸 숨김 · 색 유지 · 쪽 번호</span></div></div>`)
+
+add('Slider', '입력', 172, '범위 안 값 끌어 고르기', ['shadcn/ui Slider', 'Radix Slider'],
+`가정 계산기처럼 **대략의 값을 끌어 보며** 결과를 볼 때. 정확한 값을 넣는 곳은 Input.
+
+- **늘 숫자 칸과 함께** 둔다(끌면 칸이 바뀌고, 칸에 넣으면 막대가 바뀐다). 막대만 두지 않는다.
+- 막대 높이 4(\`muted\`), 채운 쪽 전경색, 손잡이 16(흰 바탕 · 전경색 테두리). 키보드 ← → 로 한 칸, Shift 와 함께 10칸.
+- 양 끝 아래 최소 · 최대 흐린 글자, 단위는 라벨에(\`마케팅비율(%)\`).
+- 바뀐 결과는 끄는 동안 바로 보인다(저장은 따로).
+
+${refLine(['shadcn/ui Slider', 'Radix Slider'])}`,
+`<div class="w-slider" data-w-slider style="max-width:420px"><span class="w-field-label">마케팅비율(%)</span><div class="w-row" style="gap:16px"><div class="w-col" style="flex:1;gap:4px"><input type="range" min="0" max="50" value="26" aria-label="마케팅비율"><div class="w-slider-ends"><span>0</span><span>50</span></div></div><input class="w-input w-num" value="26" style="width:80px;text-align:right" inputmode="decimal" aria-label="마케팅비율 값"></div><span class="w-label">예상 영업이익 <b class="w-slider-out">75</b>억</span></div>`)
+
 
 add('EmptyState', '피드백', 286, '빈 상태', ['Atlassian Empty state'],
 `보여 줄 것이 없을 때의 자리. 아이콘(흐린 원) · 제목(heading-sm) · 한 줄 이유 · 다음 동작 하나.
