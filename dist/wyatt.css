@@ -631,7 +631,7 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--foreground)
 .w-cmd-item[aria-selected='true'], .w-cmd-item:hover { background: var(--accent); }
 .w-cmd-empty { padding: 16px 8px; color: var(--muted-foreground); }
 /* Print */
-.w-paper { width: 340px; aspect-ratio: 297 / 210; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--background); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden; position: relative; }
+.w-paper { width: 440px; aspect-ratio: 297 / 210; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--background); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden; position: relative; }
 .w-paper-head { display: flex; flex-direction: column; gap: 2px; font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
 .w-paper-head span { color: var(--muted-foreground); }
 .w-paper-foot { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: var(--text-body-sm); color: var(--muted-foreground); }

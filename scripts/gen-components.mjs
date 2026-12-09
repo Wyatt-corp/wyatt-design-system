@@ -873,7 +873,7 @@ ${refLine(['shadcn/ui Command(cmdk)', 'Linear · Raycast ⌘K', 'GitHub Command 
 <div class="w-cmd-group"><div class="w-cmd-head">동작</div><button class="w-cmd-item">${I('download')}엑셀 내보내기<small><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">E</kbd></small></button></div><div class="w-cmd-empty" hidden>맞는 것이 없습니다</div></div></div></div>
 <span class="w-label">칸에 글자를 넣으면 바로 거릅니다.</span>`, { gray: false })
 
-add('Print', '데이터 표시', 320, '인쇄 · PDF 저장', ['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'],
+add('Print', '데이터 표시', 390, '인쇄 · PDF 저장', ['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'],
 `보고서형 화면(사업계획 · 월간 보고)을 종이 · PDF 로 낼 때. **따로 PDF 를 만들지 않고 브라우저 인쇄(PDF 로 저장)** 를 쓴다. 공용 CSS(\`wyatt.css\`)의 \`@media print\` 가 아래를 해 준다.
 
 - 셸(상단바 · 사이드바 · 목차 · 도구 버튼 · 토스트)을 숨기고 본문만. \`w-no-print\` 를 붙인 것도 숨긴다.
@@ -884,8 +884,8 @@ add('Print', '데이터 표시', 320, '인쇄 · PDF 저장', ['GOV.UK Print sty
 - 버튼 이름은 \`인쇄\`(\`⌘ P\`), "PDF 다운로드" 같은 따로 된 버튼을 만들지 않는다.
 
 ${refLine(['GOV.UK Print styles', 'Atlassian 페이지 인쇄', 'MDN @page'])}`,
-`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap"><div class="w-paper" aria-label="A4 가로 인쇄 견본"><div class="w-paper-head"><b>’27 사업계획</b><span>브랜드 A › 국내 · 12. 9.(수) 09:00 기준 · 출력 12. 9. 15:40</span></div><div class="w-kpis" style="transform:scale(.8);transform-origin:left top;width:125%"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">공헌이익</span><span class="w-kpi-value">780<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div><span class="w-skel" style="height:60px" aria-hidden="true"></span><div class="w-paper-foot">1 / 12</div></div>
-<div class="w-col" style="gap:8px"><button class="w-btn is-outline size-sm">${I('file')}인쇄</button><span class="w-label">A4 가로 · 셸 숨김 · 색 유지 · 쪽 번호</span></div></div>`)
+`<div class="w-row" style="gap:24px;align-items:flex-start;flex-wrap:wrap"><div class="w-paper" aria-label="A4 가로 인쇄 견본"><div class="w-paper-head"><b>’27 사업계획</b><span>브랜드 A › 국내 · 12. 9.(수) 09:00 기준 · 출력 12. 9. 15:40</span></div><div class="w-kpis" style="transform:scale(.7);transform-origin:left top;width:143%;margin-bottom:-24px"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">공헌이익</span><span class="w-kpi-value">780<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div><span class="w-skel" style="height:60px" aria-hidden="true"></span><div class="w-paper-foot">1 / 12</div></div>
+<div class="w-col" style="gap:8px;align-items:flex-start"><button class="w-btn is-outline size-sm">${I('file')}인쇄</button><span class="w-label">A4 가로 · 셸 숨김 · 색 유지 · 쪽 번호</span></div></div>`)
 
 add('Slider', '입력', 172, '범위 안 값 끌어 고르기', ['shadcn/ui Slider', 'Radix Slider'],
 `가정 계산기처럼 **대략의 값을 끌어 보며** 결과를 볼 때. 정확한 값을 넣는 곳은 Input.
