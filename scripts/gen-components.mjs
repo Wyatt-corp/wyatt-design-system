@@ -347,7 +347,7 @@ add('Motion', '피드백', 446, '화면 전환 · 진입 움직임', ['글로벌
 
 ${refLine(['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'])}`,
 `<div class="w-row" style="gap:8px"><button class="w-btn is-outline size-sm" data-w-replay="#mo-page">${I('refresh')}다시 재생</button></div>
-<div class="w-motion-stage"><div id="mo-page" class="w-enter"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div></div>
+<div class="w-motion-stage"><div id="mo-page" class="w-enter"><div class="w-page-head" style="background:var(--background);margin:-16px -16px 16px;padding:16px;border-bottom:1px solid var(--border)"><div><h1 class="w-page-title">’27년 사업계획</h1></div></div>
 <div id="mo-sec" class="w-enter-sections w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>
 <div class="w-card"><span class="w-skel" style="height:40px" aria-hidden="true"></span></div></div></div></div>
 <div class="w-motion-curve"><span><b>150ms</b> hover · 화살표 · 스위치</span><span><b>200ms</b> 메뉴 · 툴팁 · 다이얼로그 · 탭 내용</span><span><b>360ms</b> 페이지 진입 · 스켈레톤 → 내용</span><span><b>420ms + 60ms</b> 섹션 차례 진입(최대 4단계)</span><span><b>ease-enter</b> cubic-bezier(.22, .61, .36, 1)</span><span><b>8px</b> 아래에서 올라오는 거리</span></div>`)
@@ -449,7 +449,7 @@ add('DeltaNumber', '데이터 표시', 260, '증감 숫자(늘면 빨강 · 줄�
 ${refLine(['국내 증권 관례', 'global-market numeric-colors'])}`,
 `<div class="w-row" style="gap:28px;font-size:var(--text-body)"><span class="w-delta is-up">+25%</span><span class="w-delta is-down">−7%</span><span class="w-delta is-flat">0%</span><span class="w-delta is-up">+2.0%p</span><span class="w-delta is-down">−3.6%p</span><span class="w-delta is-up">+300억</span><span class="w-delta is-flat" title="전년 값이 없습니다">—</span></div>
 <div class="w-row" style="gap:28px"><span class="w-delta is-up"><span class="w-arrow">▲</span>12.4%</span><span class="w-delta is-down"><span class="w-arrow">▼</span>4.1%</span><span class="w-delta is-chip is-up">+41%</span><span class="w-delta is-chip is-down">−22%</span><span class="w-delta is-chip is-flat">0%</span></div>
-<div class="w-kpi" style="padding:0"><span class="w-kpi-name">’27년 마케팅비</span><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">투입률 26.0% <span class="w-delta is-up">증감 +1.0%p</span></span></div>`)
+<div class="w-kpi" style="max-width:280px"><span class="w-kpi-name">’27년 마케팅비</span><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">투입률 26.0% <span class="w-delta is-up">증감 +1.0%p</span></span></div>`)
 
 add('MetricCard', '데이터 표시', 200, 'KPI 요약 줄', ['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'],
 `화면 맨 위의 핵심 숫자 줄. **숫자마다 따로 카드**를 같은 폭으로 3 ~ 6개 나란히 둔다(사이 16 = \`block-gap\`, 좁으면 줄바꿈). 한 상자 안에 칸을 세로 선으로 나누는 모양은 쓰지 않는다(2026-12-09 결정: 숫자 하나하나가 따로 읽히고, 카드 · 차트 카드와 같은 모양으로 맞는다).
@@ -1132,7 +1132,7 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 <button class="w-nav-item">${I('bell', 'w-ico-md')}알림<span class="w-count tone-alert">4</span></button>
 <button class="w-nav-item">${I('settings', 'w-ico-md')}설정</button><div style="margin-top:auto" class="w-label">셸 사이드바 · 흰색</div></div>
 <div class="w-side is-app" id="side-app-demo" style="width:180px"><div class="w-side-head"><span class="w-side-title">${I('globe', 'w-ico-md')}사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#side-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
-<div style="flex:1;padding:20px 24px;background:var(--surface-page)"><h1 class="w-page-title">’27년 사업계획</h1><div class="w-card" style="margin-top:16px"><span class="w-label">본문 바탕 = 앱 사이드바와 같은 회색, 카드만 흰색</span></div></div></div>`, { stage: false })
+<div style="flex:1;background:var(--surface-page)"><div style="background:var(--background);border-bottom:1px solid var(--border);padding:20px 24px"><h1 class="w-page-title">’27년 사업계획</h1></div><div style="padding:20px 24px"><div class="w-card"><span class="w-label">머리 띠는 흰색, 본문 바탕 = 앱 사이드바와 같은 회색, 카드는 흰색</span></div></div></div></div>`, { stage: false })
 
 const sections = [['s1', '0. 요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익'], ['s6', '5. 손익 계산기']]
 const skelCard = (n) => Array.from({ length: n }, () => '<div class="w-card" style="margin-bottom:12px"><span class="w-skel" style="height:12px;width:60%" aria-hidden="true"></span><span class="w-skel" style="height:48px" aria-hidden="true"></span></div>').join('')
