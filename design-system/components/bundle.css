@@ -120,7 +120,8 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 @media (prefers-reduced-motion: reduce) { .w-seg-thumb { transition: none; } }
 /* 트랙 없는 모양: 회색 바탕 위. 알약이 미끄러지지 않고 바로 바뀐다 */
 .w-seg.is-plain { background: none; padding: 0; gap: 2px; }
-.w-seg.is-plain button { transition: none; }
+.w-seg.is-plain button { transition: none; height: var(--control-sm); }
+.w-seg.is-plain.size-toolbar button { height: var(--control-toolbar); }
 .w-tabs { display: flex; gap: var(--space-5); border-bottom: 1px solid var(--border); }
 .w-tab { position: relative; height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-body); font-weight: var(--weight-medium); color: var(--muted-foreground); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .w-tab:hover { color: var(--foreground); }
