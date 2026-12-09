@@ -75,7 +75,7 @@ colorsec=f'''
 <h3 class="sc-h3">바탕 · 글자 · 선</h3><div class="sc-sws">{pick(lambda n:n in('background','surface-page','sidebar','foreground','secondary-foreground','muted','muted-foreground','accent','border','input','ring','nav-selected','nav-hover','app-sidebar'))}</div>
 <h3 class="sc-h3">브랜드</h3><div class="sc-sws">{pick(lambda n:n.startswith('brand') and not n.startswith('brand-u') and not n.startswith('brand-d') and not n.startswith('brand-t') or n=='primary-foreground')}</div>
 <h3 class="sc-h3">상태</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('success','info','warning','destructive') or n.startswith('signal'))}</div>
-<h3 class="sc-h3">증감 · 늘면 빨강 · 줄면 파랑</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
+<h3 class="sc-h3">증감 · 늘면 파랑 · 줄면 빨강</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
 <h3 class="sc-h3">차트</h3><div class="sc-sws">{pick(lambda n:n.startswith('chart'))}</div>
 <h3 class="sc-h3">브랜드 구분색(차트 전용)</h3><div class="sc-sws">{pick(lambda n:n in('brand-unove','brand-drforhair','brand-tangleangel'))}</div>'''
 rows=[]

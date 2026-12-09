@@ -66,17 +66,17 @@
   
 --destructive-foreground:oklch(0.985 0 0);
   
---up:#dc2626;
+--up:#2563eb;
   
---down:#2563eb;
+--down:#dc2626;
   
---up-soft:#fdecec;
+--up-soft:#eaf1fd;
   
---down-soft:#eaf1fd;
+--down-soft:#fdecec;
   
---up-strong:#b91c1c;
+--up-strong:#1d4ed8;
   
---down-strong:#1d4ed8;
+--down-strong:#b91c1c;
   
 --flat:var(--muted-foreground);
   

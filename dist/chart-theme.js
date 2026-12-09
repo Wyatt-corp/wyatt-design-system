@@ -55,8 +55,8 @@ export const chartValues = {
   "chart-rank-2": "#81988a",
   "chart-rank-3": "#b3c2b8",
   "chart-rank-rest": "#d4d8db",
-  "up": "#dc2626",
-  "down": "#2563eb",
+  "up": "#2563eb",
+  "down": "#dc2626",
   "foreground": "oklch(0.145 0 0)",
   "muted-foreground": "oklch(0.547 0 0)",
   "border": "oklch(0.922 0 0)",
@@ -161,9 +161,9 @@ export const vegaLiteConfig = {
       "#e5eae7"
     ],
     "diverging": [
-      "#2563eb",
+      "#dc2626",
       "oklch(1 0 0)",
-      "#dc2626"
+      "#2563eb"
     ]
   },
   "bar": {

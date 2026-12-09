@@ -82,7 +82,7 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-cal-day:hover { background: var(--accent); }
 .w-cal-day.is-out { color: color-mix(in srgb, var(--muted-foreground) 60%, transparent); }
 .w-cal-day.is-today { box-shadow: inset 0 0 0 1px var(--border); font-weight: var(--weight-bold); }
-.w-cal-day.is-sun { color: var(--up); }
+.w-cal-day.is-sun { color: var(--down); }
 .w-cal-day.is-range { background: var(--muted); border-radius: 0; }
 .w-cal-day[aria-selected='true'] { background: var(--foreground); color: var(--background); font-weight: var(--weight-bold); }
 .w-pop { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); box-shadow: var(--shadow-md); display: none; }

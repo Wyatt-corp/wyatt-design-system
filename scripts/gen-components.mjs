@@ -439,17 +439,17 @@ ${refLine(['WOS StatusMark', 'BM-01 신호등'])}`,
 `<div class="w-row" style="gap:20px"><span class="w-row" style="gap:6px"><i class="w-dot tone-neutral"></i>대기</span><span class="w-row" style="gap:6px"><i class="w-dot tone-info"></i>진행 중</span><span class="w-row" style="gap:6px"><i class="w-dot tone-success"></i>완료</span><span class="w-row" style="gap:6px"><i class="w-dot tone-warning"></i>주의</span><span class="w-row" style="gap:6px"><i class="w-dot tone-danger"></i>위험</span></div>
 <div class="w-row" style="gap:20px"><span class="w-row" style="gap:6px"><i class="w-dot sig-blue"></i>달성 104%</span><span class="w-row" style="gap:6px"><i class="w-dot sig-green"></i>달성 96%</span><span class="w-row" style="gap:6px"><i class="w-dot sig-red"></i>달성 82%</span></div>`)
 
-add('DeltaNumber', '데이터 표시', 260, '증감 숫자(늘면 빨강 · 줄면 파랑)', ['국내 증권 관례', 'global-market numeric-colors'],
-`늘었다 · 줄었다를 보이는 숫자. **늘면 빨강(up) · 줄면 파랑(down) · 0 은 회색**(국내 증권 관례, 2026-12-09 결정).
+add('DeltaNumber', '데이터 표시', 260, '증감 숫자(늘면 파랑 · 줄면 빨강)', ['Wyatt 2026-12-09 결정', 'global-market numeric-colors'],
+`늘었다 · 줄었다를 보이는 숫자. **늘면 파랑(up) · 줄면 빨강(down) · 0 은 회색**(2026-12-09 결정. 한때 국내 증권식 + 빨강으로 정했다가 같은 날 바꿈 — OS 사업계획과 같다).
 
-- 색은 **부호**만 따른다. 비용이 늘어도 빨강, 이익이 목표에 못 미쳐도 늘었으면 빨강이다. 좋고 나쁨(목표 달성)은 Badge · StatusMark 로 따로 보인다.
+- 색은 **부호**만 따른다. 비용이 늘어도 파랑, 이익이 목표에 못 미쳐도 늘었으면 파랑이다. 좋고 나쁨(목표 달성)은 Badge · StatusMark 로 따로 보인다.
 - 색만으로 뜻을 전하지 않는다: 늘 \`+\` · \`−\`(유니코드 마이너스 U+2212) 부호, 필요하면 ▲ ▼ 를 함께.
 - 단위: 비율 차이는 \`%p\`, 금액 차이는 단위 그대로(\`+300억\`), 성장률은 \`%\`.
 - 비교할 수 없으면(전년 0 · 없음) \`—\` 회색 + 툴팁에 이유.
 - 칩 모양(옅은 바탕)은 요약 줄 · 표 머리처럼 눈에 띄어야 할 때만. 칩 글자는 up-strong · down-strong.
 - 위험 · 오류 빨강(destructive)과 다른 토큰이다. 증감에 destructive 를 쓰지 않는다.
 
-${refLine(['국내 증권 관례', 'global-market numeric-colors'])}`,
+${refLine(['Wyatt 2026-12-09 결정', 'global-market numeric-colors'])}`,
 `<div class="w-row" style="gap:28px;font-size:var(--text-body)"><span class="w-delta is-up">+25%</span><span class="w-delta is-down">−7%</span><span class="w-delta is-flat">0%</span><span class="w-delta is-up">+2.0%p</span><span class="w-delta is-down">−3.6%p</span><span class="w-delta is-up">+300억</span><span class="w-delta is-flat" title="전년 값이 없습니다">—</span></div>
 <div class="w-row" style="gap:28px"><span class="w-delta is-up"><span class="w-arrow">▲</span>12.4%</span><span class="w-delta is-down"><span class="w-arrow">▼</span>4.1%</span><span class="w-delta is-chip is-up">+41%</span><span class="w-delta is-chip is-down">−22%</span><span class="w-delta is-chip is-flat">0%</span></div>
 <div class="w-kpi" style="max-width:280px"><span class="w-kpi-name">’27년 마케팅비</span><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">투입률 26.0% <span class="w-delta is-up">증감 +1.0%p</span></span></div>`)
@@ -586,7 +586,7 @@ add('Map', '데이터 표시', 511, '세계 지도 · 나라별 값', ['topojson
 | 투영 | 정거원통. \`x = (경도 + 180) × 1200 / 360\`, \`y = (90 − 위도) × 1200 / 360\`, viewBox \`0 -30 1200 513\`(남극 아래는 자름) |
 | 색 | 바다 없음(바탕 그대로) · 값 없는 나라 \`border\`(옅은 회색) · 경계 흰 선 0.5 · 값은 \`chart-1\` 5단계(옅음 → 진함) · 고른 나라는 전경색 테두리 |
 | 단계 | 구간은 화면이 정하고 범례에 구간 숫자를 적는다. 5단계를 넘기지 않는다 |
-| 증감 | 증감을 칠할 때는 빨강(늘음) · 파랑(줄음) 두 계열(증감 색) |
+| 증감 | 증감을 칠할 때는 파랑(늘음) · 빨강(줄음) 두 계열(증감 색) |
 | 확대 | 권역 단위만(SegmentedControl): 전체 · 국내 · 일본 · 중화권 · 동남아 · 북미 · EU. 자유 확대 · 끌기 없음. 바뀔 때 360ms(\`ease-enter\`), 동작 줄이기면 바로 |
 | 작은 나라 | 싱가포르 · 홍콩처럼 작은 곳은 모양이 거의 안 보이니 값 표에서 고른다 |
 | 상호작용 | 마우스 · 키보드 포커스에 Tooltip(나라 이름 + 값), 누르면 고름(옆 목록의 같은 줄도 고름) |
@@ -624,7 +624,7 @@ add('Chart', '데이터 표시', 762, '차트 색 · 막대 · 선', ['Recharts 
 - 순서는 색 진하기로만 보인다. 1순위는 막대 위 값 라벨 · 선 두께 2.5, 2 · 3순위는 2, 회색 해는 1.5 · 라벨 없음.
 
 - 비교 · 기준(전년 · 목표선)은 \`chart-compare\` 점선. 격자선은 \`chart-grid\` 1px.
-- 증감이 함께 나오는 차트에서 빨강 · 파랑 계열 색을 분류색으로 쓰지 않는다(up · down 과 헷갈린다). 적자 막대만 빨강 단계.
+- 증감이 함께 나오는 차트에서 파랑 · 빨강 계열 색을 분류색으로 쓰지 않는다(up · down 과 헷갈린다). 적자 막대만 빨강 단계.
 - 브랜드끼리 비교할 때만 브랜드 구분색(\`brand-unove\` 등).
 - 축 눈금 · 범례 14px 흐린 글자, 값 라벨 14px 전경색. 숫자는 천 단위 쉼표.
 - 범례는 차트 위 왼쪽, 계열 켜고 끄기는 Checkbox.
