@@ -222,7 +222,7 @@ export const chartColors = {J({
 /** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
 export const chartValues = {J(_vals)}
 
-const tick = {{ fontSize: 12, fill: 'var(--muted-foreground)' }}
+const tick = {{ fontSize: 13, fill: 'var(--muted-foreground)' }}
 
 /** Recharts 부품에 펼쳐 넣는 기본 props: <XAxis {{...rechartsTheme.xAxis}} /> */
 export const rechartsTheme = {{
@@ -232,13 +232,13 @@ export const rechartsTheme = {{
   tooltip: {{
     isAnimationActive: false,
     cursor: {{ fill: 'var(--muted)' }},
-    contentStyle: {{ background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 12 }},
+    contentStyle: {{ background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 13 }},
     labelStyle: {{ fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 }},
     itemStyle: {{ padding: 0, color: 'var(--secondary-foreground)' }},
     formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
   }},
   lineCursor: {{ stroke: 'var(--border)', strokeWidth: 1 }},
-  legend: {{ verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: {{ fontSize: 12, color: 'var(--muted-foreground)', paddingBottom: 8 }} }},
+  legend: {{ verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: {{ fontSize: 13, color: 'var(--muted-foreground)', paddingBottom: 8 }} }},
   bar: {{ radius: [4, 4, 0, 0], maxBarSize: 48, isAnimationActive: false }},
   barChart: {{ barCategoryGap: '40%' }},
   line: {{ type: 'monotone', strokeWidth: 2, dot: false, activeDot: {{ r: 4 }}, isAnimationActive: false }},
@@ -256,17 +256,17 @@ export function chartConfig(labels) {{
 export const vegaLiteConfig = {J({
   'font': _font, 'background': 'transparent', 'padding': 0,
   'view': {'stroke': None},
-  'axis': {'labelFont': _font, 'titleFont': _font, 'labelFontSize': 12, 'titleFontSize': 12, 'labelColor': _vals['muted-foreground'], 'titleColor': _vals['muted-foreground'], 'titleFontWeight': 500, 'gridColor': _vals['chart-grid'], 'domainColor': _vals['border'], 'ticks': False, 'labelPadding': 8},
+  'axis': {'labelFont': _font, 'titleFont': _font, 'labelFontSize': 13, 'titleFontSize': 13, 'labelColor': _vals['muted-foreground'], 'titleColor': _vals['muted-foreground'], 'titleFontWeight': 500, 'gridColor': _vals['chart-grid'], 'domainColor': _vals['border'], 'ticks': False, 'labelPadding': 8},
   'axisX': {'grid': False},
   'axisY': {'domain': False, 'tickCount': 5, 'format': ','},
-  'legend': {'orient': 'top', 'direction': 'horizontal', 'labelFont': _font, 'labelFontSize': 12, 'labelColor': _vals['muted-foreground'], 'symbolType': 'circle', 'symbolSize': 64, 'title': None},
-  'title': {'font': _font, 'fontSize': 16, 'fontWeight': 653, 'color': _vals['foreground'], 'anchor': 'start'},
+  'legend': {'orient': 'top', 'direction': 'horizontal', 'labelFont': _font, 'labelFontSize': 13, 'labelColor': _vals['muted-foreground'], 'symbolType': 'circle', 'symbolSize': 64, 'title': None},
+  'title': {'font': _font, 'fontSize': 17, 'fontWeight': 653, 'color': _vals['foreground'], 'anchor': 'start'},
   'range': {'category': [_vals[n] for n in _series], 'ordinal': [_vals[n] for n in _share], 'diverging': [_vals['down'], _vals['background'], _vals['up']]},
   'bar': {'cornerRadiusTopLeft': 4, 'cornerRadiusTopRight': 4, 'maxBandSize': 48},
   'line': {'strokeWidth': 2},
   'point': {'size': 32, 'filled': True},
   'rule': {'color': _vals['chart-compare'], 'strokeDash': [4, 4]},
-  'text': {'font': _font, 'fontSize': 12, 'color': _vals['foreground']},
+  'text': {'font': _font, 'fontSize': 13, 'color': _vals['foreground']},
   'tooltip': {'content': 'data'},
 })}
 '''

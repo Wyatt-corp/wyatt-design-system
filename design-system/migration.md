@@ -10,7 +10,8 @@
 | 증감 늘면 빨강 · 줄면 파랑 | OS 사업계획 + 파랑/− 빨강, BM 대시보드 DeltaText 초록/빨강 | OS(AGENTS.md 색 규칙, `DeltaText` · `SignedText`) |
 | SegmentedControl 회색 트랙 + 미끄러지는 흰 알약 | OS shadcn 규칙은 "회색 트랙 세그먼트 금지"(테두리 칸), BM(Astryx)은 회색 트랙 | OS(`apps/wos/AGENTS.md` 탭 · 칩 절 · 세그먼트 부품), HR · 글로벌 비즈니스 세그먼트 |
 | 포커스 링 진하게 | OS `--ring` oklch(0.708) 흰 바탕 2.59(3:1 미달) | OS(`colors.css` `--ring` → oklch(0.556)), HR · RA · 글로벌 비즈니스 링 색 |
-| 표 글자 14 하나(조밀 표도 14, 행 36) | OS `Table density="compact"` · `tableDensityClass.compact` 가 12, 글로벌 비즈니스 표 `12px` 9곳 · `13px` 5곳 | OS(wos-shadcn `Table` compact · AGENTS.md 조밀한 표 규칙), 글로벌 비즈니스 표 CSS |
+| 기본 글자 15 · 작은 글 13 · 제목 26 / 22 / 17(2026-12-09, 14 가 작아 한 단계 키움) | OS 본문 14 · 작은 글 12, Astryx 테마 본문 14 · 작은 글 12 | 모든 앱(역할 토큰 값만 바꾸면 따라온다) |
+| 표 글자 15 하나(조밀 표도 15, 행 38) | OS `Table density="compact"` · `tableDensityClass.compact` 가 12, 글로벌 비즈니스 표 `12px` 9곳 · `13px` 5곳 | OS(wos-shadcn `Table` compact · AGENTS.md 조밀한 표 규칙), 글로벌 비즈니스 표 CSS |
 | 셸 사이드바 흰색 · 앱 사이드바 회색 | OS 셸 사이드바 `--sidebar` 는 `oklch(0.985)` 회색 | OS(`colors.css` `--sidebar` → 흰색), 앱 안 사이드바는 `app-sidebar` |
 | 제목 아래 설명 줄 없음 | OS PageHeader `description`, 사업계획 "수정 중인 자료라…" | OS(PageHeader · NextPage description) |
 | 말투 합니다체 | HR 해요체(약 30곳), OS 해요체 약 360곳 · 글로벌 비즈니스 약 26곳 섞임 | HR · OS · 글로벌 비즈니스 문구 |

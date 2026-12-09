@@ -65,7 +65,7 @@ export const chartValues = {
   "destructive": "oklch(0.561 0.23 28.5)"
 }
 
-const tick = { fontSize: 12, fill: 'var(--muted-foreground)' }
+const tick = { fontSize: 13, fill: 'var(--muted-foreground)' }
 
 /** Recharts 부품에 펼쳐 넣는 기본 props: <XAxis {...rechartsTheme.xAxis} /> */
 export const rechartsTheme = {
@@ -75,13 +75,13 @@ export const rechartsTheme = {
   tooltip: {
     isAnimationActive: false,
     cursor: { fill: 'var(--muted)' },
-    contentStyle: { background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 12 },
+    contentStyle: { background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 13 },
     labelStyle: { fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 },
     itemStyle: { padding: 0, color: 'var(--secondary-foreground)' },
     formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
   },
   lineCursor: { stroke: 'var(--border)', strokeWidth: 1 },
-  legend: { verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 12, color: 'var(--muted-foreground)', paddingBottom: 8 } },
+  legend: { verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 13, color: 'var(--muted-foreground)', paddingBottom: 8 } },
   bar: { radius: [4, 4, 0, 0], maxBarSize: 48, isAnimationActive: false },
   barChart: { barCategoryGap: '40%' },
   line: { type: 'monotone', strokeWidth: 2, dot: false, activeDot: { r: 4 }, isAnimationActive: false },
@@ -106,8 +106,8 @@ export const vegaLiteConfig = {
   "axis": {
     "labelFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "titleFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
-    "labelFontSize": 12,
-    "titleFontSize": 12,
+    "labelFontSize": 13,
+    "titleFontSize": 13,
     "labelColor": "oklch(0.547 0 0)",
     "titleColor": "oklch(0.547 0 0)",
     "titleFontWeight": 500,
@@ -128,7 +128,7 @@ export const vegaLiteConfig = {
     "orient": "top",
     "direction": "horizontal",
     "labelFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
-    "labelFontSize": 12,
+    "labelFontSize": 13,
     "labelColor": "oklch(0.547 0 0)",
     "symbolType": "circle",
     "symbolSize": 64,
@@ -136,7 +136,7 @@ export const vegaLiteConfig = {
   },
   "title": {
     "font": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
-    "fontSize": 16,
+    "fontSize": 17,
     "fontWeight": 653,
     "color": "oklch(0.145 0 0)",
     "anchor": "start"
@@ -187,7 +187,7 @@ export const vegaLiteConfig = {
   },
   "text": {
     "font": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
-    "fontSize": 12,
+    "fontSize": 13,
     "color": "oklch(0.145 0 0)"
   },
   "tooltip": {

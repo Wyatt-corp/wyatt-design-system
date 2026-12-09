@@ -4,7 +4,7 @@
   
 --background:oklch(1 0 0);
   
---surface-page:#fafafa;
+--surface-page:#f5f5f5;
   
 --foreground:oklch(0.145 0 0);
   
@@ -36,7 +36,7 @@
   
 --brand-hover:#00b060;
   
---brand-mid:#00a85a;
+--brand-mid:#00a055;
   
 --brand-strong:#007a41;
   
@@ -160,35 +160,57 @@
   
 --avatar-7-fg:#444441;
   
---text-heading-lg:24px;
+--ai-border-start:#00a055;
   
---leading-heading-lg:28px;
+--ai-border-end:#2b8cd8;
   
---text-heading-md:20px;
+--ai-tint-start:#f6fbf8;
   
---leading-heading-md:24px;
+--ai-tint-end:#f4f8fd;
   
---text-heading-sm:16px;
+--ai-badge-start:#e6f4ee;
   
---leading-heading-sm:20px;
+--ai-badge-end:#e7f0fa;
   
---text-body-lg:16px;
+--ai-link:#1f6fb5;
   
---text-body:14px;
+--text-heading-lg:26px;
   
---leading-body:20px;
+--leading-heading-lg:32px;
   
---text-body-sm:12px;
+--text-heading-md:22px;
   
---leading-body-sm:16px;
+--leading-heading-md:28px;
   
---text-metric-lg:28px;
+--text-heading-sm:17px;
   
---text-metric-md:24px;
+--leading-heading-sm:24px;
   
---text-metric-sm:16px;
+--text-heading-xs:15px;
   
---text-code:13px;
+--leading-heading-xs:22px;
+  
+--text-heading-2xs:13px;
+  
+--leading-heading-2xs:18px;
+  
+--text-body-lg:17px;
+  
+--text-body:15px;
+  
+--leading-body:22px;
+  
+--text-body-sm:13px;
+  
+--leading-body-sm:18px;
+  
+--text-metric-lg:30px;
+  
+--text-metric-md:26px;
+  
+--text-metric-sm:17px;
+  
+--text-code:14px;
   
 --weight-regular:400;
   
@@ -272,6 +294,8 @@
   
 --shadow-lg:0 16px 40px -8px rgba(0, 0, 0, 0.18);
   
+--shadow-ai-glow:0 0 0 3px #2b8cd80d, 0 2px 10px #00a0551a;
+  
 --duration-fast:150ms;
   
 --duration-overlay:200ms;
@@ -318,6 +342,6 @@
   
 --font-sans:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   
---font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+--font-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   
 }
