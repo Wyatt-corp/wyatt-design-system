@@ -7,4 +7,4 @@
 - 값이 많거나 길면 Select(검색 가능한 목록)로.
 - "전체" 칩을 두면 다른 칩과 함께 켜지지 않게 한다.
 
-**참고한 디자인** `Material 3 Filter chips` · `WOS 칩 .wos-chips`
+참고한 디자인: Material 3 Filter chips · WOS 칩 .wos-chips

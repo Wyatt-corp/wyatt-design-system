@@ -8,4 +8,4 @@
 - 끝나면 success 로 바꾸고 결과 한 줄(`480행 반영`), 실패는 몇 행이 왜 실패했는지 + 실패 행 내려받기.
 - `role="progressbar"` + `aria-valuenow`. 움직임은 `prefers-reduced-motion` 에서 끈다.
 
-**참고한 디자인** `shadcn/ui Progress` · `Atlassian Progress bar` · `WOS 로딩 규칙 2026-11-09`
+참고한 디자인: shadcn/ui Progress · Atlassian Progress bar · WOS 로딩 규칙 2026-11-09

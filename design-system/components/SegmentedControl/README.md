@@ -10,4 +10,4 @@
 - **다른 내용**으로 옮겨 가면 Tabs, **걸러 내면** FilterChips.
 - 선택 상태는 `aria-pressed` 로 표시한다.
 
-**참고한 디자인** `shadcn/ui Tabs(회색 트랙)` · `Apple HIG Segmented controls` · `BM 월드맵 권역 선택`
+참고한 디자인: shadcn/ui Tabs(회색 트랙) · Apple HIG Segmented controls · BM 월드맵 권역 선택

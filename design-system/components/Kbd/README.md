@@ -16,4 +16,4 @@
 
 - 앱마다 단축키를 더할 때는 위와 겹치지 않게 하고, 글자 하나 단축키는 입력 칸 밖에서만 동작하게 한다.
 
-**참고한 디자인** `shadcn/ui Kbd` · `GitHub keyboard shortcuts` · `Linear 단축키`
+참고한 디자인: shadcn/ui Kbd · GitHub keyboard shortcuts · Linear 단축키

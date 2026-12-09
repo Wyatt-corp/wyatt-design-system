@@ -7,4 +7,4 @@
 - 같은 데이터의 보기 기준 고르기는 SegmentedControl(무채색), 설정은 Switch.
 - 아이콘만이면 `aria-label` + 툴팁.
 
-**참고한 디자인** `shadcn/ui Toggle` · `WOS 켜진 도구 brand-soft`
+참고한 디자인: shadcn/ui Toggle · WOS 켜진 도구 brand-soft

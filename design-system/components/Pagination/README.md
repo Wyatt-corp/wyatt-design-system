@@ -6,4 +6,4 @@
 - 현재 쪽은 테두리 + 굵게. 쪽이 많으면 `…` 로 줄인다.
 - 왼쪽에 "1–20 / 248건".
 
-**참고한 디자인** `shadcn/ui Pagination`
+참고한 디자인: shadcn/ui Pagination

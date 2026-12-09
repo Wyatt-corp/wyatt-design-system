@@ -9,4 +9,4 @@
 - 서버 검색은 입력이 멈추고 200ms 뒤에 보낸다. ↑ ↓ Enter 로 고르고 Esc 로 닫는다.
 - 높이 · 모서리는 Input 과 같다(36, 표 칸 안 24).
 
-**참고한 디자인** `shadcn/ui Combobox` · `Radix Popover + cmdk` · `HR OrgCombobox · PersonPicker`
+참고한 디자인: shadcn/ui Combobox · Radix Popover + cmdk · HR OrgCombobox · PersonPicker

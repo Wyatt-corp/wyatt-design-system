@@ -8,4 +8,4 @@
 - ↑ ↓ 로 옮기고 Enter 로 연다(고른 줄은 `accent` 바탕). Esc 로 닫는다. 마우스를 올리면 그 줄로.
 - 권한이 없는 메뉴 · 동작은 결과에 나오지 않는다(Permission).
 
-**참고한 디자인** `shadcn/ui Command(cmdk)` · `Linear · Raycast ⌘K` · `GitHub Command palette`
+참고한 디자인: shadcn/ui Command(cmdk) · Linear · Raycast ⌘K · GitHub Command palette

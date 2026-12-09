@@ -15,4 +15,4 @@
 - 켜고 끄는 설정은 Switch, 도구 켜고 끄기는 ToggleButton — 이름이 같아도 다른 부품이다.
 - 마크업은 `<details>/<summary>` 로 두면 키보드 · 화면 낭독기가 그대로 된다.
 
-**참고한 디자인** `Notion 토글 블록` · `shadcn/ui Accordion · Collapsible` · `Radix Accordion`
+참고한 디자인: Notion 토글 블록 · shadcn/ui Accordion · Collapsible · Radix Accordion

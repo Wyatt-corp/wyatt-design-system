@@ -8,4 +8,4 @@
 - 처음에는 두 단계까지만 펼친다. 찾을 게 많으면 위에 Combobox 나 검색칸.
 - ← → 로 접고 펴고, ↑ ↓ 로 옮긴다.
 
-**참고한 디자인** `Atlassian Tree` · `HR OrgChart` · `WOS 사업계획 범위 트리`
+참고한 디자인: Atlassian Tree · HR OrgChart · WOS 사업계획 범위 트리

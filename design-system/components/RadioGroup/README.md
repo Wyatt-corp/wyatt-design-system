@@ -7,4 +7,4 @@
 - 기본값을 하나 미리 고른다(빈 상태로 두지 않는다).
 - 세로로 쌓는 게 기본, 짧은 2 ~ 3개만 가로.
 
-**참고한 디자인** `shadcn/ui Radio Group`
+참고한 디자인: shadcn/ui Radio Group

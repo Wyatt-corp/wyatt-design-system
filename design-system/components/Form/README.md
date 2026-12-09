@@ -21,4 +21,4 @@
 - 저장 중: 버튼 앞 Spinner + 막음. 끝나면 Toast "저장했습니다", 실패는 Toast 대신 폼 위 Notice(무엇을 다시 할지).
 - 고친 내용이 있는데 나가면(다른 메뉴 · 닫기 · 새로 고침) Dialog: 제목 "저장하지 않은 변경", 버튼 `계속 고치기` · `저장하지 않고 나가기`(destructive).
 
-**참고한 디자인** `GOV.UK Question pages · Error summary` · `Atlassian Forms` · `shadcn/ui Form`
+참고한 디자인: GOV.UK Question pages · Error summary · Atlassian Forms · shadcn/ui Form

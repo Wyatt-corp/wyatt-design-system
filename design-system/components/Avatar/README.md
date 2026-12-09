@@ -10,4 +10,4 @@
 - 사진은 개인 설정에서 올린 것, 없으면 Google 계정 사진.
 - 혼자 쓰지 않고 이름과 함께 둔다. 이름이 없으면 `aria-label`.
 
-**참고한 디자인** `OS PersonAvatar 2026-10-25` · `shadcn/ui Avatar`
+참고한 디자인: OS PersonAvatar 2026-10-25 · shadcn/ui Avatar

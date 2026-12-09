@@ -14,4 +14,4 @@
 - 머리(heading-xs) · 몸통 · 바닥(왼쪽 `초기화` link, 오른쪽 `적용` sm). 바로 반영되는 설정이면 바닥 없이.
 - 고른 개수는 버튼에 `필터 2` 처럼 CountBadge. Esc · 바깥 클릭으로 닫고 포커스는 버튼으로.
 
-**참고한 디자인** `shadcn/ui Popover` · `Radix Popover` · `Linear 필터`
+참고한 디자인: shadcn/ui Popover · Radix Popover · Linear 필터

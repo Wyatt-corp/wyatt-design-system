@@ -8,4 +8,4 @@
 - 자주 쓰는 기간(이번 달 · 지난 달 · 최근 3개월)은 달력 옆이 아니라 SegmentedControl 이나 FilterChips 로 먼저 고르게 한다.
 - 휴대폰에서는 네이티브 날짜 입력을 써도 된다.
 
-**참고한 디자인** `shadcn/ui Calendar · Date Picker` · `react-day-picker`
+참고한 디자인: shadcn/ui Calendar · Date Picker · react-day-picker

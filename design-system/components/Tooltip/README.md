@@ -8,4 +8,4 @@
 - 꼭 알아야 하는 내용은 툴팁에 숨기지 않는다(화면에 적는다). 제목 아래 설명 글을 없앤 대신 기준 · 단위는 여기로 옮긴다.
 - 링크 · 버튼을 툴팁 안에 넣지 않는다. 터치 기기에서는 눌러서 연다.
 
-**참고한 디자인** `shadcn/ui Tooltip` · `Radix Tooltip`
+참고한 디자인: shadcn/ui Tooltip · Radix Tooltip

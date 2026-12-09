@@ -38,4 +38,4 @@ OS 셸이 이미 그리는 것은 앱이 다시 그리지 않는다. 같은 것�
 - OS 안인지는 `window.self !== window.top` 또는 OS 가 붙이는 `?embed=os` 로 안다. 둘 중 하나면 위 표의 "OS 안" 모양.
 - 사람 정보가 필요한 화면(내 정보 · 권한)은 본문 안 화면으로 둔다. 사이드바 아래 이름 줄로 두지 않는다.
 
-**참고한 디자인** `OS 셸(상단바 · 사이드바 두 층)` · `shadcn/ui Sidebar · Blocks` · `Atlassian Page layout`
+참고한 디자인: OS 셸(상단바 · 사이드바 두 층) · shadcn/ui Sidebar · Blocks · Atlassian Page layout

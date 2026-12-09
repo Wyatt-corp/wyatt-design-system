@@ -6,4 +6,4 @@
 - 아이콘 위에 겹칠 때만 바탕색 2px 링(overlay).
 - 상태 글자 표시는 Badge, 개수 없는 새 소식은 점(Dot).
 
-**참고한 디자인** `WOS CountBadge 2026-11-10`
+참고한 디자인: WOS CountBadge 2026-11-10

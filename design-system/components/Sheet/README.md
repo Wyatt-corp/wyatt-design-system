@@ -9,4 +9,4 @@
 - 열릴 때 오른쪽에서 밀려 들어온다(`duration-overlay` 200ms, Motion).
 - 언제 무엇을: 확인 한 번 = Dialog, 한 건 상세 · 짧은 편집 = **Sheet**, 칸이 많은 새로 만들기 = 페이지.
 
-**참고한 디자인** `shadcn/ui Sheet` · `Atlassian Drawer` · `HR 구성원 상세`
+참고한 디자인: shadcn/ui Sheet · Atlassian Drawer · HR 구성원 상세

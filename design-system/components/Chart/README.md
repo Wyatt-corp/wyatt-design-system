@@ -49,4 +49,4 @@ import { chartColors, rechartsTheme as t } from '@wyattcorp/design-system/chart-
 vegaEmbed(el, spec, { config: vegaLiteConfig, actions: false })
 ```
 
-**참고한 디자인** `Recharts · shadcn/ui Chart` · `Vega-Lite config` · `Astryx 데이터 분류색` · `Okabe–Ito 명도 차 원칙`
+참고한 디자인: Recharts · shadcn/ui Chart · Vega-Lite config · Astryx 데이터 분류색 · Okabe–Ito 명도 차 원칙

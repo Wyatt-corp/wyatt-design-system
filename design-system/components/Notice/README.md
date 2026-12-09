@@ -7,4 +7,4 @@
 - 한 화면에 하나. 잠깐 알리는 결과는 Toast.
 - 진한 색 바탕 상자(파랑 채움 등)는 쓰지 않는다.
 
-**참고한 디자인** `shadcn/ui Alert` · `WOS .wot-status`
+참고한 디자인: shadcn/ui Alert · WOS .wot-status

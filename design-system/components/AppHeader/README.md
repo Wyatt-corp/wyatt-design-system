@@ -7,4 +7,4 @@
 - 휴대폰에서는 사이드바 대신 왼쪽 ☰ 버튼과 가로 스크롤 탭.
 - OS 안에 넣은(iframe) 앱은 자기 상단바를 숨긴다(OS 셸이 그린다).
 
-**참고한 디자인** `shadcn/ui Blocks · Dashboard` · `HR Header` · `WOS 셸 상단바`
+참고한 디자인: shadcn/ui Blocks · Dashboard · HR Header · WOS 셸 상단바

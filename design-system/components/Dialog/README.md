@@ -7,4 +7,4 @@
 - Esc · 바깥 클릭 · 취소로 닫힌다. 열리면 첫 버튼에 포커스.
 - 긴 폼은 창 대신 페이지나 옆 시트로.
 
-**참고한 디자인** `shadcn/ui Dialog` · `shadcn/ui Alert Dialog`
+참고한 디자인: shadcn/ui Dialog · shadcn/ui Alert Dialog

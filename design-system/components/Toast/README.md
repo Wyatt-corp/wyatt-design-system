@@ -7,4 +7,4 @@
 - 되돌리기가 있으면 토스트 안 "되돌리기" 링크.
 - `role="status"` 로 화면 낭독기에 알린다.
 
-**참고한 디자인** `shadcn/ui Sonner`
+참고한 디자인: shadcn/ui Sonner

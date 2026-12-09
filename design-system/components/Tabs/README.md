@@ -10,4 +10,4 @@
 - 페이지 머리 바로 아래에 두고, 고른 탭은 주소(`?tab=`)에 남겨 새로 고침 · 링크 공유에도 유지한다.
 - ← → 키로 옮긴다.
 
-**참고한 디자인** `Primer UnderlineNav` · `shadcn/ui Tabs` · `WOS 선택 컨트롤 2026-10-25`
+참고한 디자인: Primer UnderlineNav · shadcn/ui Tabs · WOS 선택 컨트롤 2026-10-25

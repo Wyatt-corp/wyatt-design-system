@@ -8,4 +8,4 @@
 - 서버 폼(`name` 제출) · 빈 값 선택지 · 아주 긴 목록은 네이티브 select 를 같은 모양으로(NativeSelect).
 - 열린 목록은 Esc · 바깥 클릭으로 닫힌다.
 
-**참고한 디자인** `shadcn/ui Select` · `Radix Select`
+참고한 디자인: shadcn/ui Select · Radix Select

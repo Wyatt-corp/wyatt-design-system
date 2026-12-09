@@ -20,4 +20,4 @@
 - **좁은 화면**(`toc-min-width` 1280 미만): 목차 열을 숨기고 페이지 머리 오른쪽 "목차" 버튼(DropdownMenu)으로 연다.
 - OS 안에 넣은 앱도 같은 자리 · 같은 모양.
 
-**참고한 디자인** `GitHub Docs · MDN “On this page”` · `Atlassian Page layout` · `Notion 목차 블록`
+참고한 디자인: GitHub Docs · MDN “On this page” · Atlassian Page layout · Notion 목차 블록

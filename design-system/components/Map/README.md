@@ -16,4 +16,4 @@
 
 예시 값은 모두 지어낸 값이다.
 
-**참고한 디자인** `topojson/world-atlas(Natural Earth 110m)` · `d3-geo` · `글로벌 비즈니스 진출 현황 지도`
+참고한 디자인: topojson/world-atlas(Natural Earth 110m) · d3-geo · 글로벌 비즈니스 진출 현황 지도

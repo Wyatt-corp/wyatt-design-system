@@ -21,4 +21,4 @@
 
 **쓰는 법**: 본문 틀에 `w-enter`, 섹션을 감싼 요소에 `w-enter-sections`, 탭 패널에 `w-tab-panel-enter`. 라우트가 바뀔 때만 본문 틀의 key 를 바꿔 다시 그린다(React: `<main key={pathname} className="w-enter">`).
 
-**참고한 디자인** `글로벌 비즈니스 motion.css 2026-11` · `Material 3 Easing and duration` · `Atlassian Motion`
+참고한 디자인: 글로벌 비즈니스 motion.css 2026-11 · Material 3 Easing and duration · Atlassian Motion

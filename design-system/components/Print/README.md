@@ -9,4 +9,4 @@
 - 접어 둔 내용(Collapsible)은 펼쳐서 인쇄. 가로로 넘치는 표는 줄여 맞추지 말고 열을 나눠 다음 쪽으로.
 - 버튼 이름은 `인쇄`(`⌘ P`), "PDF 다운로드" 같은 따로 된 버튼을 만들지 않는다.
 
-**참고한 디자인** `GOV.UK Print styles` · `Atlassian 페이지 인쇄` · `MDN @page`
+참고한 디자인: GOV.UK Print styles · Atlassian 페이지 인쇄 · MDN @page

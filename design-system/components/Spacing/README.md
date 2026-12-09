@@ -22,4 +22,4 @@
 - 카드 사이 간격은 가로 · 세로 모두 16. 카드 안쪽(20)보다 작거나 같게 둔다(카드 밖이 안보다 넓으면 카드가 흩어져 보인다).
 - 화면 CSS 에 `margin-top: 16px` 같은 숫자를 쓰지 않고 `w-blocks` · `w-section` 같은 틀(또는 토큰)을 쓴다.
 
-**참고한 디자인** `Atlassian Spacing` · `Material 3 Layout spacing` · `WOS 본문 머리 A 규칙`
+참고한 디자인: Atlassian Spacing · Material 3 Layout spacing · WOS 본문 머리 A 규칙

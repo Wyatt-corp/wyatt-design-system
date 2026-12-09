@@ -13,4 +13,4 @@
 - 칸 하나만 못 고치면 그 칸을 읽기 전용(회색 바탕 `muted`, 자물쇠 아이콘)으로.
 - 권한 이름은 사람이 아는 말로("전략실 편집 권한"), 내부 역할 코드(`BM_EDITOR`)를 보이지 않는다.
 
-**참고한 디자인** `Atlassian Permissions 패턴` · `GitHub 읽기 전용 저장소` · `WOS ErrorPage 403`
+참고한 디자인: Atlassian Permissions 패턴 · GitHub 읽기 전용 저장소 · WOS ErrorPage 403

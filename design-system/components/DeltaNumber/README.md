@@ -9,4 +9,4 @@
 - 칩 모양(옅은 바탕)은 요약 줄 · 표 머리처럼 눈에 띄어야 할 때만. 칩 글자는 up-strong · down-strong.
 - 위험 · 오류 빨강(destructive)과 다른 토큰이다. 증감에 destructive 를 쓰지 않는다.
 
-**참고한 디자인** `국내 증권 관례` · `global-market numeric-colors`
+참고한 디자인: 국내 증권 관례 · global-market numeric-colors

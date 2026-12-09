@@ -7,4 +7,4 @@
 - 화면 대표 숫자가 하나면 metric-lg 30.
 - 값을 아직 못 받았으면 Skeleton, 비교 못 하면 `—`.
 
-**참고한 디자인** `shadcn/ui Dashboard blocks` · `Atlassian Typography metric`
+참고한 디자인: shadcn/ui Dashboard blocks · Atlassian Typography metric

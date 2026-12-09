@@ -13,4 +13,4 @@
 - 같은 줄의 버튼 · 필터도 32 로 맞춘다. 표 위 도구 줄은 검색 칸이 기준이다.
 - 폼 안에서 값을 고르는 칸(Combobox · Select)은 검색 칸이 아니라 폼 칸이라 다른 폼 칸과 같은 36 이다.
 
-**참고한 디자인** `shadcn/ui Input` · `shadcn/ui Textarea`
+참고한 디자인: shadcn/ui Input · shadcn/ui Textarea

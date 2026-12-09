@@ -14,4 +14,4 @@
 - 개수는 Badge 가 아니라 CountBadge. 숫자 증감은 DeltaNumber.
 - 상태 글자는 늘 같은 낱말을 쓴다(완료/완료됨 섞지 않기).
 
-**참고한 디자인** `Atlassian Lozenge` · `Jira 상태 관례` · `shadcn/ui Badge`
+참고한 디자인: Atlassian Lozenge · Jira 상태 관례 · shadcn/ui Badge

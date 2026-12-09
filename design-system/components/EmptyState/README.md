@@ -6,4 +6,4 @@
 - 표 · 카드 영역 안에 그린다(페이지 전체를 바꾸지 않는다).
 - 일러스트 · 이모지를 쓰지 않는다.
 
-**참고한 디자인** `Atlassian Empty state`
+참고한 디자인: Atlassian Empty state

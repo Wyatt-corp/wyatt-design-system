@@ -21,7 +21,7 @@ const P = {
 }
 const I = (n, cls = '') => `<svg class="w-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`
 const B = { hr: '/_blob/1ab13aa3d22d6cdbdf67aad9a246fc6c', ra2: '/_blob/3e9e79073bc3cc5b2a8923e014383dbf', ra: '/_blob/79d71172ed1fe880ef70ef34a7bbc969', icon: '/_blob/459c577dbc36b9b32b698bdf01e7233e', os: '/_blob/a26903c97d1ef11af01deabc40c146a2' }
-const ref = (...r) => `<div class="w-ref"><span>참고</span>${r.map((x) => `<span class="w-ref-badge${/^WOS|^Wyatt/.test(x) ? ' is-wyatt' : ''}">${x}</span>`).join('')}</div>`
+const ref = (...r) => `<div class="w-ref">참고 ${r.join(' · ')}</div>`
 const preview = (group, height, subtitle, refs, body, { gray = false, stage = true, width = 0 } = {}) => `<!-- @dsCard group="${group}" height=${height}${width ? ` width=${width}` : ''} subtitle="${subtitle}" -->
 <!doctype html>
 <html lang="ko">
@@ -37,7 +37,7 @@ ${body}
 `
 const C = []
 const add = (name, group, height, subtitle, refs, readme, body, opt) => C.push({ name, group, height, subtitle, refs, readme, body, opt })
-const refLine = (refs) => `**참고한 디자인** ${refs.map((r) => '`' + r + '`').join(' · ')}`
+const refLine = (refs) => `참고한 디자인: ${refs.join(' · ')}`
 
 /* ───────── 동작 ───────── */
 add('Button', '동작', 230, '기본 · 보조 · 위험 · 크기', ['shadcn/ui Button', 'WOS 버튼 규칙 2026-11-06'],
@@ -176,7 +176,7 @@ ${refLine(['shadcn/ui Radio Group'])}`,
 </div>`)
 
 add('Switch', '입력', 201, '즉시 적용 설정', ['shadcn/ui Switch', 'Apple HIG Toggles'],
-`누르는 순간 적용되는 설정. 저장 버튼이 없는 곳에 쓴다. 켜지면 브랜드 초록(누르는 것이라 primary).
+`누르는 순간 적용되는 설정. 저장 버튼이 없는 곳에 쓴다. 켜지면 브랜드 초록.
 
 - 라벨은 켜지는 것을 쓴다("알림 받기"). "켜기/끄기" 글자를 따로 붙이지 않는다.
 - 폼 안에서 저장 뒤에 적용되면 Checkbox.

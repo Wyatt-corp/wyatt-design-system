@@ -8,4 +8,4 @@
 - 누르면 그 일이 있는 화면으로 간다. 오래된 것은 “이전 알림” 구분선 아래.
 - 없으면 EmptyState(“새 알림이 없습니다”).
 
-**참고한 디자인** `Atlassian Notifications` · `HR Notifications`
+참고한 디자인: Atlassian Notifications · HR Notifications

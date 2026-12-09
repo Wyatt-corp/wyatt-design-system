@@ -7,4 +7,4 @@
 - 아래 오른쪽 `이전`(outline) · `다음`(기본), 마지막 단계는 할 일 동사(`반영`). 단계를 옮겨도 입력한 값은 남는다.
 - `aria-current="step"`, 화면 읽기에는 "3단계 중 2단계".
 
-**참고한 디자인** `Atlassian Progress tracker` · `Material 3 Steppers` · `GOV.UK Step by step`
+참고한 디자인: Atlassian Progress tracker · Material 3 Steppers · GOV.UK Step by step

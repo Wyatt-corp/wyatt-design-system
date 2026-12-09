@@ -14,4 +14,4 @@
 - 문구는 합니다체, 누구 탓도 하지 않는다("잘못된 접근" 대신 "찾을 수 없습니다").
 - 탭 제목도 바꾼다: `권한 없음 · Wyatt OS` · `찾을 수 없음 · Wyatt OS` · `오류 · Wyatt OS`.
 
-**참고한 디자인** `Atlassian Empty state(오류)` · `GOV.UK 오류 페이지` · `WOS 로딩 상태 ErrorState`
+참고한 디자인: Atlassian Empty state(오류) · GOV.UK 오류 페이지 · WOS 로딩 상태 ErrorState

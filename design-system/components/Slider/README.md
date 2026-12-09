@@ -7,4 +7,4 @@
 - 양 끝 아래 최소 · 최대 흐린 글자, 단위는 라벨에(`마케팅비율(%)`).
 - 바뀐 결과는 끄는 동안 바로 보인다(저장은 따로).
 
-**참고한 디자인** `shadcn/ui Slider` · `Radix Slider`
+참고한 디자인: shadcn/ui Slider · Radix Slider

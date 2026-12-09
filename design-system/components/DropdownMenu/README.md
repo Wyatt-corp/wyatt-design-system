@@ -7,4 +7,4 @@
 - 메뉴 상자: radius-lg · shadow-md · 항목 32px · hover accent.
 - 오른쪽 끝 버튼에서 열리면 오른쪽에 맞춘다.
 
-**참고한 디자인** `shadcn/ui Dropdown Menu` · `Radix Dropdown Menu`
+참고한 디자인: shadcn/ui Dropdown Menu · Radix Dropdown Menu

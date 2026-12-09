@@ -12,4 +12,4 @@
 - 파일 이름 · 크기 · 행 수는 그대로 보여 주고, 확장자가 틀리면 올리기 전에 막는다(".xlsx · .csv 만 올릴 수 있습니다").
 - 키보드: 상자 전체가 버튼(Enter · Space 로 파일 고르기).
 
-**참고한 디자인** `shadcn/ui Dropzone(커뮤니티)` · `Atlassian File uploader` · `GOV.UK File upload`
+참고한 디자인: shadcn/ui Dropzone(커뮤니티) · Atlassian File uploader · GOV.UK File upload

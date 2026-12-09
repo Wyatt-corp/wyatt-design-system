@@ -15,4 +15,4 @@
 
 - "방금 전 · 3시간 전" 같은 상대 시각은 쓰지 않는다(캡처 · 출력하면 틀린다). 마우스를 올리면 Tooltip 으로 원천(예: `ERP 매출 · 매일 09:00 갱신`).
 
-**참고한 디자인** `Atlassian Last updated` · `Datadog 데이터 지연 표시` · `WOS 상태색 info`
+참고한 디자인: Atlassian Last updated · Datadog 데이터 지연 표시 · WOS 상태색 info
