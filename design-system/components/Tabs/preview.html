@@ -1,0 +1,13 @@
+<!-- @dsCard group="선택" height=220 subtitle="하위 화면 이동(밑줄 탭)" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref"><span>참고</span><span class="w-ref-badge">Primer UnderlineNav</span><span class="w-ref-badge">shadcn/ui Tabs</span><span class="w-ref-badge is-wyatt">WOS 선택 컨트롤 2026-10-25</span></div>
+<div><div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true" aria-controls="t1">사업계획</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t2" tabindex="-1">손익 계산기</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t3" tabindex="-1">승인 대기 <span class="w-count tone-neutral">3</span></button></div>
+<div class="w-tab-panel" id="t1" role="tabpanel">사업계획 내용 자리.</div><div class="w-tab-panel" id="t2" role="tabpanel" hidden>손익 계산기 내용 자리.</div><div class="w-tab-panel" id="t3" role="tabpanel" hidden>승인 대기 3건.</div></div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

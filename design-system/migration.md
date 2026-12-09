@@ -1,0 +1,41 @@
+# 앱별 이전 목록
+
+2026-12-09 에 확인한 각 앱의 차이다. 앱을 이 시스템으로 옮길 때 이 목록을 하나씩 지운다.
+
+## 공통 결정에 따른 변경
+
+| 결정 | 지금 | 바꿀 앱 |
+|---|---|---|
+| 글꼴 Noto Sans KR | OS · RA 는 Pretendard | OS(`wos-shadcn` `--font-sans`, Astryx 테마) · RA(`index.css`) |
+| 증감 늘면 빨강 · 줄면 파랑 | OS 사업계획 + 파랑/− 빨강, BM 대시보드 DeltaText 초록/빨강 | OS(AGENTS.md 색 규칙, `DeltaText` · `SignedText`) |
+| 셸 사이드바 흰색 · 앱 사이드바 회색 | OS 셸 사이드바 `--sidebar` 는 `oklch(0.985)` 회색 | OS(`colors.css` `--sidebar` → 흰색), 앱 안 사이드바는 `app-sidebar` |
+| 제목 아래 설명 줄 없음 | OS PageHeader `description`, 사업계획 "수정 중인 자료라…" | OS(PageHeader · NextPage description) |
+| 말투 합니다체 | HR 해요체(약 30곳), OS 해요체 약 360곳 · 글로벌 비즈니스 약 26곳 섞임 | HR · OS · 글로벌 비즈니스 문구 |
+| 굵기 400/500/653 | HR · 글로벌 비즈니스 600 | HR · 글로벌 비즈니스(`typography.css`) |
+
+## 앱별 변경
+
+### 사업계획(OS `/wos/bm/plan`)
+- 차트 범례 체크박스가 초록 채움 → 전경색(Checkbox).
+- "’27년 수치 기준" 안내 상자가 진한 파랑 바탕 → 회색 Notice.
+- 목차가 왼쪽 범위 트리 아래 → 본문 오른쪽 sticky 열(TableOfContents).
+- 제목 아래 설명 줄 삭제.
+- 증감 색 반대로(+ 빨강).
+
+### 글로벌 비즈니스(wyatt-global-market, OS 안 iframe)
+- OS 안에서 앱 자체 사이드바가 보여 메뉴가 세 겹(OS · 앱 · 목차) → iframe 일 때 앱 사이드바 숨김.
+- 목차가 화면 세로 가운데 고정 → 오른쪽 열 위쪽 sticky.
+- 글자 크기 단계(11 · 11.5 · 12.5 · 13 · 13.5 px 등 임의값 다수) → 역할 스타일.
+- 페이지 제목 30px → `heading-lg` 24, KPI 28 → `metric-md` 24.
+
+### HR
+- 페이지 제목 30px → 24, 굵기 600 → 653.
+- 증감 · 상태 색을 토큰으로.
+
+### RA
+- Tailwind 단계를 덮어쓴 크기(`text-xs` 13 · `text-sm` 15) → 역할 스타일(12 · 14).
+- 임의 크기 `text-[10px]` · `text-[11px]` → `body-sm` 12.
+- 글꼴 Pretendard → Noto Sans KR.
+
+### OS 전체
+- 위 공통 결정을 `packages/wos-shadcn/src/styles/colors.css` · `globals.css` 와 `docs/design-guidelines.md` · `AGENTS.md` 에 반영한다. Astryx(/next) 화면 테마는 담당자와 맞춘다.

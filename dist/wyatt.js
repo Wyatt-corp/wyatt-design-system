@@ -1,0 +1,251 @@
+/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Chart"},{"name":"Notice"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
+/* Wyatt 디자인 시스템 동작. React 없이 data-w-* 속성을 읽어 붙인다: Wyatt.init(root). 화면 앱은 같은 동작을 shadcn/Radix 부품으로 낸다. */
+(function () {
+  'use strict';
+  var W = {};
+  var ICON = {
+    chevronDown: 'M6 9l6 6 6-6',
+    chevronLeft: 'M15 18l-6-6 6-6',
+    chevronRight: 'M9 18l6-6-6-6',
+    check: 'M20 6L9 17l-5-5',
+    x: 'M18 6L6 18M6 6l12 12'
+  };
+  function svg(name) {
+    return '<svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[name] + '"/></svg>';
+  }
+  W.icon = svg;
+
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function closeAll(root, except) {
+    all(root, '.w-dd.is-open').forEach(function (d) { if (d !== except) { d.classList.remove('is-open'); var t = d.querySelector('[aria-expanded]'); if (t) t.setAttribute('aria-expanded', 'false'); } });
+  }
+
+  /* 한 개 고르기 묶음(세그먼트 · 한 개 칩): aria-pressed */
+  function pressGroup(root) {
+    all(root, '[data-w-single]').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !g.contains(b) || b.disabled) return;
+        all(g, 'button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var out = g.getAttribute('data-w-out'); if (out) { var o = root.querySelector(out); if (o) o.textContent = b.textContent.trim(); }
+      });
+    });
+    all(root, '[data-w-multi] button, [data-w-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+    });
+  }
+
+  function tabs(root) {
+    all(root, '[role="tablist"]').forEach(function (list) {
+      var ts = all(list, '[role="tab"]');
+      function pick(t) {
+        ts.forEach(function (x) {
+          var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+          var p = root.querySelector('#' + x.getAttribute('aria-controls')); if (p) p.hidden = !on;
+        });
+      }
+      ts.forEach(function (t, i) {
+        t.addEventListener('click', function () { pick(t); });
+        t.addEventListener('keydown', function (e) {
+          var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return;
+          var nx = ts[(i + n + ts.length) % ts.length]; pick(nx); nx.focus(); e.preventDefault();
+        });
+      });
+    });
+  }
+
+  function switches(root) {
+    all(root, '[role="switch"]').forEach(function (s) {
+      s.addEventListener('click', function () { s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); });
+    });
+  }
+
+  /* 드롭다운 · 선택 상자 · 날짜 고르기 공통 열고 닫기 */
+  /* Combobox: data-w-combo 안의 input 으로 .w-combo-opt 를 거르고, 고르면 .w-combo-value 로 바꾼다 */
+  function combos(root) {
+    all(root, '[data-w-combo]').forEach(function (box) {
+      var input = box.querySelector('input'), menu = box.querySelector('.w-menu'), empty = box.querySelector('.w-combo-empty');
+      var chosen = box.querySelector('.w-combo-value');
+      function filter() {
+        var q = input.value.trim().toLowerCase(), n = 0;
+        all(menu, '.w-combo-opt').forEach(function (o) { var hit = !q || o.textContent.toLowerCase().indexOf(q) >= 0; o.hidden = !hit; if (hit) n++; });
+        if (empty) empty.hidden = n > 0;
+        box.classList.add('is-open'); input.setAttribute('aria-expanded', 'true');
+      }
+      input.addEventListener('input', filter);
+      input.addEventListener('focus', filter);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { box.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); } });
+      all(menu, '.w-combo-opt').forEach(function (o) {
+        o.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          box.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false');
+          if (chosen) {
+            chosen.querySelector('.w-combo-name').textContent = o.getAttribute('data-name') || o.textContent;
+            chosen.querySelector('.w-combo-meta').textContent = o.getAttribute('data-meta') || '';
+            chosen.hidden = false; input.parentNode.hidden = true;
+          } else { input.value = o.getAttribute('data-name') || o.textContent; }
+        });
+      });
+      if (chosen) {
+        var clear = chosen.querySelector('button');
+        if (clear) clear.addEventListener('click', function () { chosen.hidden = true; input.parentNode.hidden = false; input.value = ''; input.focus(); });
+      }
+      document.addEventListener('mousedown', function (e) { if (!box.contains(e.target)) { box.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); } });
+    });
+  }
+  /* 트리: data-w-tree 안의 .w-tree-toggle 로 하위 줄을 접고 편다 */
+  function trees(root) {
+    all(root, '[data-w-tree] .w-tree-toggle').forEach(function (t) {
+      t.addEventListener('click', function () {
+        var li = t.closest('li'), open = li.getAttribute('aria-expanded') !== 'false';
+        li.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+    });
+  }
+  /* 아바타 색조: OS person-avatar 와 같은 해시(이름의 문자 코드 ×31 누적, 8로 나눈 나머지) */
+  W.avatarTone = function (name) {
+    var h = 0, s = String(name).split(' · ')[0].trim();
+    for (var i = 0; i < s.length; i++) { var cp = s.codePointAt(i); h = (h * 31 + cp) | 0; if (cp > 0xffff) i++; }
+    return Math.abs(h) % 8;
+  };
+  function avatars(root) {
+    all(root, '[data-w-avatar]').forEach(function (el) {
+      var n = el.getAttribute('data-w-avatar'); el.setAttribute('data-tone', W.avatarTone(n));
+      if (!el.textContent.trim()) el.textContent = Array.from(n.split(' · ')[0].trim())[0] || '';
+      el.setAttribute('title', n.split(' · ')[0]);
+    });
+  }
+  /* data-w-replay="선택자": 그 요소의 진입 움직임을 다시 재생한다(미리보기용) */
+  function replays(root) {
+    all(root, '[data-w-replay]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = root.querySelector(btn.getAttribute('data-w-replay')); if (!el) return;
+        var cls = el.className; el.className = ''; void el.offsetWidth; el.className = cls;
+      });
+    });
+  }
+  function navs(root) {
+    all(root, '.w-nav-item[aria-expanded]').forEach(function (btn) {
+      var sub = btn.nextElementSibling;
+      if (!sub || !sub.classList.contains('w-nav-sub')) return;
+      sub.hidden = btn.getAttribute('aria-expanded') !== 'true';
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false'); sub.hidden = !open;
+      });
+    });
+  }
+  function dropdowns(root) {
+    all(root, '[data-w-dd]').forEach(function (dd) {
+      var trigger = dd.querySelector('[aria-haspopup]');
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !dd.classList.contains('is-open'); closeAll(root, dd);
+        dd.classList.toggle('is-open', open); trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      dd.addEventListener('click', function (e) { e.stopPropagation(); });
+      all(dd, '.w-menu-item').forEach(function (it) {
+        it.addEventListener('click', function () {
+          if (dd.hasAttribute('data-w-select')) {
+            all(dd, '.w-menu-item').forEach(function (x) { x.setAttribute('aria-selected', x === it ? 'true' : 'false'); });
+            var v = dd.querySelector('.w-select-value'); v.textContent = it.getAttribute('data-label') || it.textContent.trim(); v.classList.remove('is-placeholder');
+          }
+          dd.classList.remove('is-open'); trigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    });
+    root.addEventListener('click', function () { closeAll(root); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(root); all(root, '.w-scrim.is-open').forEach(function (s) { s.classList.remove('is-open'); }); } });
+  }
+
+  /* 달력: data-w-cal="2026-12" data-selected="2026-12-09" data-today="2026-12-09" */
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function calendars(root) {
+    all(root, '[data-w-cal]').forEach(function (cal) {
+      var ym = cal.getAttribute('data-w-cal').split('-');
+      var y = +ym[0], m = +ym[1] - 1;
+      var sel = cal.getAttribute('data-selected') || '';
+      var today = cal.getAttribute('data-today') || '';
+      function draw() {
+        var first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+        var h = '<div class="w-cal-head"><button class="w-btn is-ghost is-icon size-sm" data-nav="-1" aria-label="이전 달">' + svg('chevronLeft') + '</button><span class="w-num">' + y + '년 ' + (m + 1) + '월</span><button class="w-btn is-ghost is-icon size-sm" data-nav="1" aria-label="다음 달">' + svg('chevronRight') + '</button></div><div class="w-cal-grid" role="grid">';
+        DOW.forEach(function (d) { h += '<div class="w-cal-dow">' + d + '</div>'; });
+        for (var i = 0; i < 42; i++) {
+          var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+          var cls = 'w-cal-day' + (d.getMonth() !== m ? ' is-out' : '') + (key === today ? ' is-today' : '') + (d.getDay() === 0 && d.getMonth() === m ? ' is-sun' : '');
+          h += '<button class="' + cls + '" data-day="' + key + '" aria-selected="' + (key === sel) + '">' + d.getDate() + '</button>';
+        }
+        cal.innerHTML = h + '</div>';
+      }
+      cal.addEventListener('click', function (e) {
+        var nav = e.target.closest('[data-nav]');
+        if (nav) { m += +nav.getAttribute('data-nav'); if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } draw(); return; }
+        var day = e.target.closest('[data-day]'); if (!day) return;
+        sel = day.getAttribute('data-day'); draw();
+        var dd = cal.closest('[data-w-dd]');
+        if (dd) { var v = dd.querySelector('.w-select-value'); v.textContent = sel.replace(/-/g, '. ').replace(/$/, '.'); v.classList.remove('is-placeholder'); dd.classList.remove('is-open'); }
+      });
+      draw();
+    });
+  }
+
+  function dialogs(root) {
+    all(root, '[data-w-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); var s = root.querySelector(b.getAttribute('data-w-open')); if (s) { s.classList.add('is-open'); var f = s.querySelector('button'); if (f) f.focus(); } });
+    });
+    all(root, '.w-scrim').forEach(function (s) {
+      s.addEventListener('click', function (e) { if (e.target === s || e.target.closest('[data-w-close]')) s.classList.remove('is-open'); });
+    });
+  }
+
+  function toasts(root) {
+    all(root, '[data-w-toast]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var box = root.querySelector('.w-toasts'); if (!box) return;
+        var t = document.createElement('div'); t.className = 'w-toast'; t.setAttribute('role', 'status');
+        var tone = b.getAttribute('data-tone') || 'success';
+        t.innerHTML = '<svg class="w-ico is-' + tone + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (tone === 'danger' ? ICON.x : ICON.check) + '"/></svg><div><div class="w-toast-title">' + b.getAttribute('data-w-toast') + '</div><div class="w-toast-desc">' + (b.getAttribute('data-desc') || '') + '</div></div>';
+        box.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+      });
+    });
+  }
+
+  /* 목차: data-w-toc 의 a[href="#id"] 와 스크롤 칸(data-w-scroll)의 section */
+  function tocs(root) {
+    all(root, '[data-w-toc]').forEach(function (toc) {
+      var scroller = root.querySelector('[data-w-scroll]') || document.scrollingElement;
+      var links = all(toc, 'a[href^="#"]');
+      function spy() {
+        var top = scroller.getBoundingClientRect ? scroller.getBoundingClientRect().top : 0, cur = links[0];
+        links.forEach(function (a) { var s = root.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top - top <= 48) cur = a; });
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) cur = links[links.length - 1];
+        links.forEach(function (a) { a.setAttribute('aria-current', a === cur ? 'true' : 'false'); });
+      }
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault(); var s = root.querySelector(a.getAttribute('href')); if (!s) return;
+          scroller.scrollTo({ top: s.offsetTop - 8, behavior: 'smooth' });
+        });
+      });
+      scroller.addEventListener('scroll', spy, { passive: true }); spy();
+    });
+  }
+
+  W.init = function (root) {
+    root = root || document;
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root);
+    all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
+    all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
+  };
+
+  /* 숫자 표기: 부호 · 화살표(▲ 늘었다 · ▼ 줄었다)를 늘 붙인다. 빼기는 유니코드 마이너스(−) */
+  W.delta = function (n, unit, digits) {
+    if (n == null || isNaN(n)) return { cls: 'is-flat', text: '—' };
+    var d = digits == null ? 1 : digits, abs = Math.abs(n).toFixed(d);
+    if (+abs === 0) return { cls: 'is-flat', text: '0' + (unit || '') };
+    return { cls: n > 0 ? 'is-up' : 'is-down', text: (n > 0 ? '+' : '−') + abs + (unit || ''), arrow: n > 0 ? '▲' : '▼' };
+  };
+
+  window.Wyatt = Object.assign(window.Wyatt || {}, W);
+})();

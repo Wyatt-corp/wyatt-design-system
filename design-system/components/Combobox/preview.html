@@ -1,0 +1,21 @@
+<!-- @dsCard group="입력" height=360 subtitle="검색 선택" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref"><span>참고</span><span class="w-ref-badge">shadcn/ui Combobox</span><span class="w-ref-badge">Radix Popover + cmdk</span><span class="w-ref-badge">HR OrgCombobox · PersonPicker</span></div>
+<div class="w-row" style="gap:32px;align-items:flex-start">
+<div class="w-col" style="padding-bottom:200px"><span class="w-label">사람 고르기 · 입력 가능</span>
+<div class="w-combo is-open" data-w-combo><div class="w-input-wrap"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input class="w-input" placeholder="이름 · 사번 · 조직으로 찾기" role="combobox" aria-expanded="true" value=""></div>
+<div class="w-combo-value" hidden><span class="w-combo-name"></span><span class="w-combo-meta"></span><button type="button" aria-label="다시 고르기"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<div class="w-menu" role="listbox"><button class="w-menu-item w-combo-opt" role="option" data-name="김민지" data-meta="인사팀 · 매니저 · 2021031">김민지<small>인사팀 · 매니저 · 2021031</small></button><button class="w-menu-item w-combo-opt" role="option" data-name="김도윤" data-meta="브랜드전략실 · 리드 · 2019114">김도윤<small>브랜드전략실 · 리드 · 2019114</small></button><button class="w-menu-item w-combo-opt" role="option" data-name="박서연" data-meta="글로벌사업팀 · 매니저 · 2022087">박서연<small>글로벌사업팀 · 매니저 · 2022087</small></button><button class="w-menu-item w-combo-opt" role="option" data-name="이준호" data-meta="SCM팀 · 사원 · 2023012">이준호<small>SCM팀 · 사원 · 2023012</small></button><div class="w-combo-empty" hidden>맞는 사람이 없습니다</div></div></div></div>
+<div class="w-col" style="margin-left:40px"><span class="w-label">고른 뒤</span>
+<div class="w-combo" data-w-combo><div class="w-input-wrap" hidden><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input class="w-input" placeholder="조직 이름 입력"></div>
+<div class="w-combo-value"><span class="w-combo-name">브랜드전략실</span><span class="w-combo-meta">Wyatt › 경영지원본부</span><button type="button" aria-label="다시 고르기"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<div class="w-menu" role="listbox"><button class="w-menu-item w-combo-opt" role="option" data-name="브랜드전략실" data-meta="Wyatt">브랜드전략실</button><button class="w-menu-item w-combo-opt" role="option" data-name="인사팀" data-meta="Wyatt">인사팀</button><button class="w-menu-item w-combo-opt" role="option" data-name="글로벌사업팀" data-meta="Wyatt">글로벌사업팀</button><button class="w-menu-item w-combo-opt" role="option" data-name="SCM팀" data-meta="Wyatt">SCM팀</button></div></div></div>
+</div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

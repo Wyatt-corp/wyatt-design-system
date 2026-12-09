@@ -1,0 +1,14 @@
+<!-- @dsCard group="피드백" height=334 subtitle="안내 상자" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref"><span>참고</span><span class="w-ref-badge">shadcn/ui Alert</span><span class="w-ref-badge is-wyatt">WOS .wot-status</span></div>
+<div class="w-notice"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"/></svg><div><div class="w-notice-title">’27년 수치 기준</div><ul><li>국내 · 일본 · 중화권 · 동남아 → 워크샵 후 수치 반영</li><li>미국 → 3가지 경우의 수 조합을 통한 수치 점검</li></ul></div></div>
+<div class="w-notice tone-warning"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><div class="w-notice-title">’28년(T)은 일부 권역만 입력되었습니다</div><div class="w-muted">입력된 권역만 합산한 값입니다.</div></div></div>
+<div class="w-notice tone-danger"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div style="flex:1"><div class="w-notice-title">손익 데이터를 불러오지 못했습니다</div><div class="w-muted">잠시 뒤 다시 시도해 주세요.</div></div><button class="w-btn is-outline size-sm">다시 시도</button></div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+/* Wyatt 디자인 시스템 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py */
+@font-face{font-family:"Noto Sans KR";src:url("./fonts/noto-sans-kr-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  
+--background:oklch(1 0 0);
+  
+--surface-page:#fafafa;
+  
+--foreground:oklch(0.145 0 0);
+  
+--secondary-foreground:oklch(0.205 0 0);
+  
+--muted:oklch(0.97 0 0);
+  
+--muted-foreground:oklch(0.547 0 0);
+  
+--accent:oklch(0.97 0 0);
+  
+--border:oklch(0.922 0 0);
+  
+--input:oklch(0.922 0 0);
+  
+--ring:oklch(0.708 0 0);
+  
+--overlay:rgba(0, 0, 0, 0.5);
+  
+--nav-selected:rgba(10, 10, 10, 0.07);
+  
+--nav-hover:rgba(10, 10, 10, 0.04);
+  
+--sidebar:var(--background);
+  
+--app-sidebar:var(--surface-page);
+  
+--brand:#00c268;
+  
+--brand-hover:#00b060;
+  
+--brand-mid:#00a85a;
+  
+--brand-strong:#007a41;
+  
+--brand-soft:#e6f9ef;
+  
+--primary-foreground:oklch(0.145 0 0);
+  
+--success:var(--brand-mid);
+  
+--success-foreground:var(--brand-strong);
+  
+--info:oklch(0.55 0.16 255);
+  
+--info-foreground:oklch(0.48 0.15 255);
+  
+--warning:oklch(0.84 0.16 84);
+  
+--warning-foreground:oklch(0.28 0.07 46);
+  
+--warning-deep:oklch(0.5 0.12 60);
+  
+--destructive:oklch(0.561 0.23 28.5);
+  
+--destructive-foreground:oklch(0.985 0 0);
+  
+--up:#dc2626;
+  
+--down:#2563eb;
+  
+--up-soft:#fdecec;
+  
+--down-soft:#eaf1fd;
+  
+--up-strong:#b91c1c;
+  
+--down-strong:#1d4ed8;
+  
+--flat:var(--muted-foreground);
+  
+--signal-red:#c8322b;
+  
+--signal-green:#2e9e6b;
+  
+--signal-blue:#1e6fd9;
+  
+--chart-1:#3f78e6;
+  
+--chart-2:#8ccfab;
+  
+--chart-3:#eba366;
+  
+--chart-4:#8aaee6;
+  
+--chart-5:#a690e3;
+  
+--chart-6:#e597b8;
+  
+--chart-compare:#b6bec7;
+  
+--chart-grid:oklch(0.922 0 0);
+  
+--chart-year-past:#ccd3db;
+  
+--chart-year-prev:#8e949c;
+  
+--chart-year-current:#2f3439;
+  
+--chart-year-next:#6b7280;
+  
+--chart-share-1:#2f3439;
+  
+--chart-share-2:#4b5563;
+  
+--chart-share-3:#6b7280;
+  
+--chart-share-4:#8e949c;
+  
+--chart-share-5:#a3abb6;
+  
+--chart-share-6:#b9bfc8;
+  
+--chart-share-7:#cfd3d9;
+  
+--chart-share-8:#dde1e6;
+  
+--brand-unove:#1b253f;
+  
+--brand-drforhair:#dd1e25;
+  
+--brand-tangleangel:#ffa3a3;
+  
+--avatar-0-bg:#e6f1fb;
+  
+--avatar-0-fg:#0c447c;
+  
+--avatar-1-bg:#e1f5ee;
+  
+--avatar-1-fg:#085041;
+  
+--avatar-2-bg:#eeedfe;
+  
+--avatar-2-fg:#3c3489;
+  
+--avatar-3-bg:#faece7;
+  
+--avatar-3-fg:#712b13;
+  
+--avatar-4-bg:#fbeaf0;
+  
+--avatar-4-fg:#72243e;
+  
+--avatar-5-bg:#faeeda;
+  
+--avatar-5-fg:#633806;
+  
+--avatar-6-bg:#eaf3de;
+  
+--avatar-6-fg:#27500a;
+  
+--avatar-7-bg:#f1efe8;
+  
+--avatar-7-fg:#444441;
+  
+--text-heading-lg:24px;
+  
+--leading-heading-lg:28px;
+  
+--text-heading-md:20px;
+  
+--leading-heading-md:24px;
+  
+--text-heading-sm:16px;
+  
+--leading-heading-sm:20px;
+  
+--text-body-lg:16px;
+  
+--text-body:14px;
+  
+--leading-body:20px;
+  
+--text-body-sm:12px;
+  
+--leading-body-sm:16px;
+  
+--text-metric-lg:28px;
+  
+--text-metric-md:24px;
+  
+--text-metric-sm:16px;
+  
+--text-code:13px;
+  
+--weight-regular:400;
+  
+--weight-medium:500;
+  
+--weight-bold:653;
+  
+--space-1:4px;
+  
+--space-2:8px;
+  
+--space-3:12px;
+  
+--space-4:16px;
+  
+--space-5:20px;
+  
+--space-6:24px;
+  
+--space-8:32px;
+  
+--space-10:40px;
+  
+--control-xs:24px;
+  
+--control-toolbar:28px;
+  
+--control-sm:32px;
+  
+--control-md:36px;
+  
+--control-lg:40px;
+  
+--nav-row:36px;
+  
+--icon-sm:16px;
+  
+--icon-md:18px;
+  
+--toc-min-width:1280px;
+  
+--phone-max-width:600px;
+  
+--radius-sm:6px;
+  
+--radius-md:8px;
+  
+--radius-lg:10px;
+  
+--radius-xl:14px;
+  
+--radius-2xl:20px;
+  
+--radius-full:9999px;
+  
+--shadow-xs:0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  
+--shadow-md:0 4px 16px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  
+--shadow-lg:0 16px 40px -8px rgba(0, 0, 0, 0.18);
+  
+--duration-fast:150ms;
+  
+--duration-overlay:200ms;
+  
+--duration-page:360ms;
+  
+--duration-section:420ms;
+  
+--stagger-step:60ms;
+  
+--ease-enter:cubic-bezier(.22, .61, .36, 1);
+  
+--ease-exit:cubic-bezier(.4, 0, 1, 1);
+  
+--enter-distance:8px;
+  
+--font-sans:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  
+--font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+  
+}
