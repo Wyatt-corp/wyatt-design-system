@@ -835,7 +835,7 @@ ${refLine(['Atlassian Progress tracker', 'Material 3 Steppers', 'GOV.UK Step by 
 <div class="w-card"><div class="w-muted">올린 파일의 480행 중 12행에 품번이 없습니다. 확인한 뒤 다음으로 넘어가 주세요.</div></div>
 <div class="w-row" style="justify-content:flex-end;gap:8px"><button class="w-btn is-outline">이전</button><button class="w-btn">다음</button></div></div>`)
 
-add('Kbd', '데이터 표시', 330, '단축키 표시 · 공통 단축키', ['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'],
+add('Kbd', '데이터 표시', 228, '단축키 표시 · 공통 단축키', ['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'],
 `단축키를 글자로 보일 때의 키 모양과, **모든 앱이 같이 쓰는 단축키**.
 
 - 키 모양: 높이 20, 글자 13 medium, 흐린 글자, 1px \`border\` + 아래 2px, 모서리 4. 키 사이 띄어 쓰기(\`⌘ K\`).
@@ -851,10 +851,11 @@ add('Kbd', '데이터 표시', 330, '단축키 표시 · 공통 단축키', ['sh
 | \`?\` | 단축키 목록 |
 
 - 앱마다 단축키를 더할 때는 위와 겹치지 않게 하고, 글자 하나 단축키는 입력 칸 밖에서만 동작하게 한다.
+- 브라우저 단축키(\`⌘ C\` 복사 · \`⌘ R\` 새로 고침 · \`⌘ F\` 찾기 등)를 화면이 가로채지 않는다. 메뉴에 적는 것도 화면이 직접 하는 동작(\`⌘ P\` 인쇄처럼 화면 인쇄 규칙을 쓰는 것 포함)만.
 
 ${refLine(['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'])}`,
 `<div class="w-row" style="gap:32px;align-items:flex-start;flex-wrap:wrap"><dl class="w-keys"><dt><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">K</kbd></dt><dd>명령 창</dd><dt><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">B</kbd></dt><dd>사이드바 접기 · 펴기</dd><dt><kbd class="w-kbd">/</kbd></dt><dd>검색 칸으로</dd><dt><kbd class="w-kbd">Esc</kbd></dt><dd>닫기</dd><dt><kbd class="w-kbd">?</kbd></dt><dd>단축키 목록</dd></dl>
-<div class="w-menu" style="position:static;display:block;width:240px"><button class="w-menu-item">복사<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">C</kbd></span></button><button class="w-menu-item">새로 고침<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">R</kbd></span></button></div></div>`)
+<div class="w-col" style="gap:8px"><div class="w-menu" style="position:static;display:block;width:240px;min-width:0"><button class="w-menu-item">${I('download')}엑셀 내보내기</button><button class="w-menu-item">${I('file')}인쇄<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">P</kbd></span></button><button class="w-menu-item">${I('search')}명령 창 열기<span class="w-menu-kbd"><kbd class="w-kbd">⌘</kbd><kbd class="w-kbd">K</kbd></span></button></div><div class="w-label">메뉴 항목 오른쪽 끝에 흐리게</div></div></div>`)
 
 add('CommandPalette', '오버레이', 470, '⌘K 명령 창(메뉴 · 사람 · 동작 찾기)', ['shadcn/ui Command(cmdk)', 'Linear · Raycast ⌘K', 'GitHub Command palette'],
 `\`⌘ K\` 로 어디서나 여는 찾기 창. 메뉴 · 화면 · 사람 · 자주 하는 동작을 이름으로 찾아 바로 간다. 상단바에 따로 검색창을 두지 않고 이 창이 한다.
