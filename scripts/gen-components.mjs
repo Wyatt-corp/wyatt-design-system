@@ -17,7 +17,7 @@ const P = {
   inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z',
   bold: 'M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   filter: 'M22 3H2l8 9.5V19l4 2v-8.5z', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
-  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
+  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', arrowUp: 'M12 19V5M5 12l7-7 7 7', arrowDown: 'M12 5v14M19 12l-7 7-7-7', arrowUpDown: 'M7 15l5 5 5-5M7 9l5-5 5 5', upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', sheet: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M10 9H8', lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4', searchX: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5', serverOff: 'M5 3h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 7h.01M7 17h.01', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
 }
 const I = (n, cls = '') => `<svg class="w-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`
 const B = { hr: '/_blob/1ab13aa3d22d6cdbdf67aad9a246fc6c', ra2: '/_blob/3e9e79073bc3cc5b2a8923e014383dbf', ra: '/_blob/79d71172ed1fe880ef70ef34a7bbc969', icon: '/_blob/459c577dbc36b9b32b698bdf01e7233e', os: '/_blob/a26903c97d1ef11af01deabc40c146a2' }
@@ -70,13 +70,18 @@ add('Input', '입력', 290, '글자 입력 · 검색 · 오류', ['shadcn/ui Inp
 - 오류는 테두리 \`destructive\` + 아래 한 줄 이유("2026-12-31 이전 날짜만 넣을 수 있습니다"). 색만으로 알리지 않는다.
 - 숫자 입력은 오른쪽 정렬 · 천 단위 쉼표 · \`inputmode="decimal"\`(휴대폰 숫자판). 단위는 칸 오른쪽 바깥에 흐리게.
 - 높이는 Button 과 같은 size 단계(xs 24 · sm 32 · default 36). 표 칸 안은 xs.
-- 검색칸은 왼쪽 돋보기 아이콘, 입력하면 바로 거른다(누르는 버튼 없음).
+**검색 칸(어디서나 하나, 2026-12-09)**
+- 목록 · 표 · 상단바 · 사이드바 · 패널에서 "걸러 찾는" 칸은 모두 같다: **높이 32 · 글자 14 · 왼쪽 돋보기 16 · 폭 240**(사이드바 · 패널 · 좁은 화면은 꽉 채움 \`is-block\`). 화면마다 높이 · 폭 · 글자를 바꾸지 않는다.
+- placeholder 는 찾을 대상만 명사로(\`이름 · 사번 · 조직\`, \`브랜드 · 나라\`). "검색어를 입력하세요" 같은 문장은 쓰지 않는다.
+- 입력하면 바로 거른다(누르는 버튼 없음, 300ms 기다렸다가). 값이 있으면 오른쪽 끝에 지우기 X.
+- 같은 줄의 버튼 · 필터도 32 로 맞춘다. 표 위 도구 줄은 검색 칸이 기준이다.
+- 폼 안에서 값을 고르는 칸(Combobox · Select)은 검색 칸이 아니라 폼 칸이라 다른 폼 칸과 같은 36 이다.
 
 ${refLine(['shadcn/ui Input', 'shadcn/ui Textarea'])}`,
 `<div class="w-row" style="align-items:flex-start;gap:24px">
 <label class="w-field"><span class="w-field-label">브랜드 이름</span><input class="w-input" placeholder="예: 어노브"><span class="w-field-help">사업계획 범위 트리에 표시되는 이름.</span></label>
 <label class="w-field"><span class="w-field-label">’27 매출 목표(억원)</span><input class="w-input is-invalid w-num" value="-12" style="text-align:right" inputmode="decimal"><span class="w-field-error">0 이상만 넣을 수 있습니다.</span></label>
-<div class="w-field"><span class="w-field-label">검색</span><div class="w-input-wrap">${I('search')}<input class="w-input size-sm" placeholder="품번 · 상품명"></div><span class="w-field-help">도구 줄 안이면 28px.</span></div>
+<div class="w-field"><span class="w-field-label">검색</span><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="품번 · 상품명" aria-label="검색"></span><span class="w-field-help">검색 칸은 어디서나 높이 32 · 폭 240.</span></div>
 </div>
 <label class="w-field" style="max-width:480px"><span class="w-field-label">메모</span><textarea class="w-input" placeholder="바뀐 이유를 적어 주세요"></textarea></label>`)
 
@@ -185,19 +190,22 @@ ${refLine(['shadcn/ui Switch', 'Apple HIG Toggles'])}`,
 </div>`)
 
 /* ───────── 고르기 ───────── */
-add('SegmentedControl', '선택', 230, '보기 전환', ['shadcn/ui Toggle Group', 'Apple HIG Segmented controls', 'WOS 선택 컨트롤 2026-11-07'],
+add('SegmentedControl', '선택', 278, '보기 전환', ['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'],
 `같은 데이터를 **다른 기준으로 다시 보는** 전환(2 ~ 5개, 하나만 고름). 누르면 그 자리의 표 · 차트가 바로 바뀐다.
 
 - 예: 연간/월별, 직접이익/공헌이익/영업이익, 수량/매출, 원화/달러, 전체/팀별/국가별.
-- 모양: 무채색 테두리 한 줄로 붙인 칸, 칸 사이 1px 선, 고른 칸은 accent(옅은 회색) 바탕 + 전경색 글자. 회색 트랙 안의 흰 알약(iOS 형)은 쓰지 않는다.
+- 모양(2026-12-09 결정): **회색 트랙(\`muted\`) 안의 흰 알약**. 고른 칸만 흰 바탕 + 옅은 그림자 + 전경색 글자, 나머지는 흐린 글자. 칸 사이 선은 없다.
+- 움직임: 다른 칸을 누르면 흰 알약이 그 칸으로 **미끄러져 간다**(위치 · 폭 200ms, \`ease-enter\`). 글자색은 150ms. 동작 줄이기면 바로 옮긴다. 알약은 부품이 그린다(\`w-seg-thumb\`, 화면이 따로 그리지 않음).
+- 칸이 많아도(권역 8개 등) 한 줄. 넘치면 Select 로 바꾼다.
 - 높이는 같은 줄 컨트롤과 같다: 카드 머리 32 · 도구 줄 28.
 - **다른 내용**으로 옮겨 가면 Tabs, **걸러 내면** FilterChips.
 - 선택 상태는 \`aria-pressed\` 로 표시한다.
 
-${refLine(['shadcn/ui Toggle Group', 'Apple HIG Segmented controls', 'WOS 선택 컨트롤 2026-11-07'])}`,
+${refLine(['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'])}`,
 `<div class="w-card" style="max-width:560px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
 <div class="w-seg" data-w-single data-w-out="#seg-out"><button aria-pressed="false">연간</button><button aria-pressed="true">월별</button></div></div>
 <div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div></div>
+<div class="w-row"><span class="w-label">권역 8칸</span><div class="w-seg" data-w-single>${['전체', '국내', '일본', '중화권', '앵글로', '동남아', 'EU', 'ROW'].map((n, i) => `<button aria-pressed="${i === 4}">${n}</button>`).join('')}</div></div>
 <div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div>`, { gray: true })
 
 add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'],
@@ -314,7 +322,7 @@ ${refLine(['shadcn/ui Dialog', 'shadcn/ui Alert Dialog'])}`,
 `<div style="position:relative;height:280px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-page);padding:16px"><div class="w-row"><button class="w-btn is-destructive" data-w-open="#dlg">${I('trash')}계획 삭제</button><span class="w-label">누르면 열림</span></div>
 <div class="w-scrim is-open" id="dlg"><div class="w-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 class="w-dialog-title" id="dlg-t">’27 어노브 국내 계획 삭제</h2><p class="w-dialog-desc">월별 목표 12개와 주요 전략 3개가 함께 지워집니다. 되돌릴 수 없습니다.</p><div class="w-dialog-foot"><button class="w-btn is-outline" data-w-close>취소</button><button class="w-btn is-destructive" data-w-close>삭제</button></div></div></div></div>`)
 
-add('Motion', '피드백', 414, '화면 전환 · 진입 움직임', ['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'],
+add('Motion', '피드백', 446, '화면 전환 · 진입 움직임', ['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'],
 `화면이 바뀔 때 툭 끊기지 않게 하는 공통 움직임. 값은 글로벌 비즈니스에서 쓰던 것을 그대로 올렸다(\`tokens.json\` motion).
 
 | 일 | 움직임 | 값 |
@@ -339,7 +347,7 @@ add('Motion', '피드백', 414, '화면 전환 · 진입 움직임', ['글로벌
 ${refLine(['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'])}`,
 `<div class="w-row" style="gap:8px"><button class="w-btn is-outline size-sm" data-w-replay="#mo-page">${I('refresh')}다시 재생</button></div>
 <div class="w-motion-stage"><div id="mo-page" class="w-enter"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div></div>
-<div id="mo-sec" class="w-enter-sections w-col" style="gap:12px"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,200<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span></div></div>
+<div id="mo-sec" class="w-enter-sections w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>
 <div class="w-card"><span class="w-skel" style="height:40px" aria-hidden="true"></span></div></div></div></div>
 <div class="w-motion-curve"><span><b>150ms</b> hover · 화살표 · 스위치</span><span><b>200ms</b> 메뉴 · 툴팁 · 다이얼로그 · 탭 내용</span><span><b>360ms</b> 페이지 진입 · 스켈레톤 → 내용</span><span><b>420ms + 60ms</b> 섹션 차례 진입(최대 4단계)</span><span><b>ease-enter</b> cubic-bezier(.22, .61, .36, 1)</span><span><b>8px</b> 아래에서 올라오는 거리</span></div>`)
 
@@ -469,14 +477,37 @@ ${refLine(['shadcn/ui Card', 'WOS 한 변 테두리 금지'])}`,
 <div style="display:flex;height:10px;border-radius:3px;overflow:hidden"><i style="flex:60;background:var(--chart-share-1)"></i><i style="flex:30;background:var(--chart-share-4)"></i><i style="flex:10;background:var(--chart-share-7)"></i></div>
 <div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-share-1)"></i>브랜드 A 900</span><span><i class="w-swatch" style="background:var(--chart-share-4)"></i>브랜드 B 450</span><span><i class="w-swatch" style="background:var(--chart-share-7)"></i>브랜드 C 150</span></div></div>`, { gray: true })
 
-add('Table', '데이터 표시', 335, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
-`행과 열로 보는 데이터. 기본 14, 열이 많아 가로로 넘치는 운영 표만 \`data-density="compact"\`(12, 행 32).
+add('Table', '데이터 표시', 720, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
+`행과 열로 보는 데이터. **표 글자는 어디서나 14**(2026-12-09 결정, 표에 12 를 쓰지 않는다). 밀도는 행 높이로만 고른다: 기본 행 44, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 36 · 좌우 여백 8). 표 칸에 글자 크기를 직접 붙이지 않는다.
 
-- 머리글 굵게(653) · 흐린 글자. 숫자 열은 오른쪽 정렬 · \`tabular-nums\` · 같은 단위면 머리에 한 번만.
+**머리글(모든 표가 같다, 밀도와 관계없음)**
+- 높이 40 · 글자 14 · 굵기 653 · \`muted-foreground\` · 흰 바탕 · 아래 1px \`border\` · 좌우 여백 12.
+- 한 줄로만(줄바꿈하지 않음). 넘치면 열 폭을 넓히고, 그래도 넘치면 말줄임 + Tooltip.
+- 글자 열은 왼쪽, 숫자 열은 오른쪽 정렬(머리글과 값이 같은 쪽). 체크박스 · 아이콘 열은 가운데.
+- 단위는 같은 단위면 표 바닥 줄에 한 번(\`단위 억원\`), 열마다 다르면 머리글 뒤 괄호(\`매출(억원)\` · \`비중(%)\`). 값 칸에는 단위를 붙이지 않는다.
+- 이름은 명사 · 짧게(\`’27년(T)\` · \`증감\` · \`담당자\`). 물음 · 문장 · 콜론 없음.
+- 고른 열(이번 해)만 \`muted\` 바탕. 머리글에 색 · 아이콘 장식을 넣지 않는다(정렬 아이콘만).
+
+**몸통**
+- 숫자 열은 \`tabular-nums\`, 천 단위 쉼표.
 - 고른 행 · 고른 열(이번 해)은 무채색 muted 바탕. 초록으로 칠하지 않는다.
 - 합계 행은 굵게, 맨 위 또는 맨 아래 한 곳에.
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
 - 행이 없으면 EmptyState, 불러오는 중이면 Skeleton 행.
+
+**정렬**
+- 정렬할 수 있는 열만 머리글이 버튼이다. 글자 오른쪽에 아이콘 14: 정렬 안 함 \`ChevronsUpDown\`(흐림, 마우스를 올릴 때만) · 오름차순 \`ArrowUp\` · 내림차순 \`ArrowDown\`(전경색). 숫자 열은 아이콘이 글자 **왼쪽**(오른쪽 정렬이라).
+- 누를 때마다 내림차순 → 오름차순 → 기본 순서. 숫자 · 날짜 열은 처음 누르면 내림차순(큰 값 먼저), 글자 열은 오름차순(가나다).
+- 한 번에 한 열만. \`<th aria-sort="ascending | descending | none">\`. 정렬 상태는 주소(\`?sort=매출:desc\`)에 남긴다.
+
+**고정**
+- 세로로 넘치면 머리글 행을 고정(\`position: sticky; top: 0\`), 가로로 넘치면 **첫 열(식별 열)** 을 고정한다. 둘 다 바탕을 칠하고, 고정 열 오른쪽에 스크롤했을 때만 옅은 그림자.
+- 고정은 첫 열 하나 · 머리글 한 줄까지. 여러 열 고정 · 마지막 열(합계) 고정은 하지 않는다.
+
+**도구 줄 · 내보내기**
+- 표 바로 위 도구 줄(높이 32): 왼쪽 검색 칸(Input 의 검색 칸 규칙, 32 · 폭 240) · 필터, **오른쪽 끝 "엑셀 내보내기"**(outline · \`Download\` 아이콘 · size sm 32). 화면 전체를 내보내면 PageHeader 오른쪽 "내보내기".
+- 파일은 지금 보이는 필터 · 정렬 그대로, 이름은 \`{화면}_{기준}_{YYYYMMDD}.xlsx\`(예: \`브랜드별매출_월별_20261209.xlsx\`). 숫자는 숫자 칸으로(쉼표 · 단위 글자 없이), 머리에 단위.
+- 아래 바닥 줄: 왼쪽 단위 · 기준, 오른쪽 행 수(\`1–20 / 248건\`).
 
 ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 `<div class="w-table-wrap"><table class="w-table"><thead><tr><th>항목</th><th class="is-num">’25년</th><th class="is-num">’26년(E)</th><th class="is-num is-focus">’27년(T)</th><th class="is-num">증감</th><th class="is-num">비중</th></tr></thead><tbody>
@@ -484,7 +515,11 @@ ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 <tr><td>공헌이익</td><td class="is-num">430</td><td class="is-num">600</td><td class="is-num is-focus">780</td><td class="is-num"><span class="w-delta is-up">+180</span></td><td class="is-num">52.0%</td></tr>
 <tr data-state="selected"><td>마케팅비</td><td class="is-num">220</td><td class="is-num">300</td><td class="is-num is-focus">390</td><td class="is-num"><span class="w-delta is-up">+90</span></td><td class="is-num">26.0%</td></tr>
 <tr><td>영업이익</td><td class="is-num">50</td><td class="is-num">84</td><td class="is-num is-focus">75</td><td class="is-num"><span class="w-delta is-down">−9</span></td><td class="is-num">5.0%</td></tr>
-</tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>`)
+</tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>
+<div class="w-blocks"><div class="w-table-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-sm" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
+<div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드 · 나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
+${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
+</tbody></table></div><div class="w-label">조밀한 표(글자 14 · 행 36) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
 
 const bars = [['’23', 500, 'past'], ['’24', 700, 'past'], ['’25', 900, 'past'], ['’26(E)', 1200, 'prev'], ['’27(T)', 1500, 'current'], ['’28(T)', 1900, 'next']]
 const barSvg = (() => {
@@ -502,7 +537,37 @@ const lineSvg = (() => {
   s += `<polyline fill="none" stroke="var(--chart-compare)" stroke-width="1.5" stroke-dasharray="4 4" points="${[26, 30, 30, 40, 44, 45, 50].map((v, i) => `${40 + i * 78},${130 - v * 1.4}`).join(' ')}"/>`
   return s + '</svg>'
 })()
-add('Chart', '데이터 표시', 640, '차트 색 · 막대 · 선', ['Astryx 데이터 분류색', 'WOS chart-colors', 'Okabe–Ito 명도 차 원칙'],
+const WORLD = JSON.parse(fs.readFileSync(path.join(OUT, '../assets/map/world-110m.json'), 'utf8'))
+// 지어낸 값(억원). 실제 값이 아니다.
+const MAPV = [['KR', '한국', 900], ['JP', '일본', 220], ['US', '미국', 180], ['CN', '중국', 160], ['VN', '베트남', 50], ['TW', '대만', 40], ['TH', '태국', 35], ['GB', '영국', 30], ['ID', '인도네시아', 25], ['AU', '호주', 20], ['MY', '말레이시아', 20], ['HK', '홍콩', 18], ['SG', '싱가포르', 15], ['DE', '독일', 12], ['FR', '프랑스', 10]]
+const mapLevel = (v) => (v >= 500 ? 5 : v >= 150 ? 4 : v >= 40 ? 3 : v >= 20 ? 2 : 1)
+const MAPR = [['전체', '0 -30 1200 513'], ['국내', '985 150 80 60'], ['일본 · 중화권', '900 110 210 150'], ['동남아', '880 200 180 140'], ['북미', '150 70 360 170'], ['EU', '545 85 170 100']]
+add('Map', '데이터 표시', 694, '세계 지도 · 나라별 값', ['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'],
+`나라별 값을 세계 지도 위 단계색으로 보여 준다. 원천은 **[topojson/world-atlas](https://github.com/topojson/world-atlas)**(Natural Earth 1:110m, 퍼블릭 도메인)이고, 빌드할 때 [d3-geo](https://github.com/d3/d3-geo)로 SVG 경로를 만들어 둔 \`assets/map/world-110m.json\`(177개 나라, ISO 알파-2 키, 85KB, 남극 뺌)을 쓴다. 타일 지도(Leaflet · Mapbox · Google Maps)는 쓰지 않는다.
+
+| 항목 | 규칙 |
+|---|---|
+| 투영 | 정거원통. \`x = (경도 + 180) × 1200 / 360\`, \`y = (90 − 위도) × 1200 / 360\`, viewBox \`0 -30 1200 513\`(남극 아래는 자름) |
+| 색 | 바다 없음(바탕 그대로) · 값 없는 나라 \`border\`(옅은 회색) · 경계 흰 선 0.5 · 값은 \`chart-1\` 5단계(옅음 → 진함) · 고른 나라는 전경색 테두리 |
+| 단계 | 구간은 화면이 정하고 범례에 구간 숫자를 적는다. 5단계를 넘기지 않는다 |
+| 증감 | 증감을 칠할 때는 빨강(늘음) · 파랑(줄음) 두 계열(증감 색) |
+| 확대 | 권역 단위만(SegmentedControl): 전체 · 국내 · 일본 · 중화권 · 동남아 · 북미 · EU. 자유 확대 · 끌기 없음. 바뀔 때 360ms(\`ease-enter\`), 동작 줄이기면 바로 |
+| 작은 나라 | 싱가포르 · 홍콩처럼 작은 곳은 모양이 거의 안 보이니 값 표에서 고른다 |
+| 상호작용 | 마우스 · 키보드 포커스에 Tooltip(나라 이름 + 값), 누르면 고름(표의 같은 행도 고름) |
+| 접근성 | \`<svg role="group" aria-label="…지도">\`, 값 있는 나라만 탭으로 이동, **값은 지도 옆 표로도** 보여 준다 |
+| 출처 | 지도 아래 작은 글 "지도: Natural Earth" |
+
+예시 값은 모두 지어낸 값이다.
+
+${refLine(['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'])}`,
+`<div class="w-card w-map-card" data-w-map><div class="w-card-head"><h3 class="w-card-title">나라별 매출<small>단위 억원 · 지어낸 값</small></h3>
+<div class="w-seg" data-w-single role="group" aria-label="권역">${MAPR.map(([n, vb], i) => `<button aria-pressed="${i === 0}" data-w-map-box="${vb}">${n}</button>`).join('')}</div></div>
+<div class="w-map-body"><div class="w-map-frame"><svg class="w-map" viewBox="${WORLD.viewBox}" role="group" aria-label="나라별 매출 지도">${Object.entries(WORLD.shapes).map(([k, d]) => { const v = MAPV.find((x) => x[0] === k); return v ? `<path d="${d}" class="lv${mapLevel(v[2])}" data-code="${k}" data-name="${v[1]}" data-value="${v[2]}" tabindex="0" aria-label="${v[1]} ${v[2]}억"/>` : `<path d="${d}"/>` }).join('')}</svg><div class="w-map-tip" role="tooltip" hidden></div></div>
+<div class="w-map-side"><div class="w-map-legend" aria-label="범례"><span><i class="lv1"></i>20 미만</span><span><i class="lv2"></i>20–40</span><span><i class="lv3"></i>40–150</span><span><i class="lv4"></i>150–500</span><span><i class="lv5"></i>500 이상</span></div>
+<table class="w-table w-map-table"><thead><tr><th>나라</th><th class="is-num">매출</th></tr></thead><tbody>${MAPV.slice(0, 8).map(([k, n, v]) => `<tr data-code="${k}"><td>${n}</td><td class="is-num">${v.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table></div></div>
+<span class="w-label">지도: Natural Earth</span></div>`, { gray: true })
+
+add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'],
 `차트 색은 세 벌이다. 화면이 색 값을 직접 쓰지 않고 토큰만 쓴다.
 
 1. **분류색** \`chart-1\` ~ \`chart-6\`: 서로 다른 계열(브랜드 · 채널 · 나라). 순서대로 쓰고, 7번째부터는 1번부터 다시 쓰되 **점선**으로 구분한다. 계열이 하나면 chart-1.
@@ -516,11 +581,48 @@ add('Chart', '데이터 표시', 640, '차트 색 · 막대 · 선', ['Astryx �
 - 범례는 차트 위 왼쪽, 계열 켜고 끄기는 Checkbox.
 - 차트 위에 제목을 다시 쓰지 않는다(카드 제목이 한다). 단위는 카드 제목 옆 흐린 글자.
 
-${refLine(['Astryx 데이터 분류색', 'WOS chart-colors', 'Okabe–Ito 명도 차 원칙'])}`,
+**라이브러리(2026-12-09 결정)**
+
+| 차트 | 라이브러리 | 테마 |
+|---|---|---|
+| 화면에 만들어 두는 차트(대시보드 · 사업계획 · HR · 글로벌 비즈니스) | **Recharts**(shadcn/ui Chart) | \`rechartsTheme\` · \`chartColors\` |
+| AI · 사용자가 그때 만드는 차트(OS Chat 답변 · 맞춤 대시보드) | **Vega-Lite**(vega-embed) | \`vegaLiteConfig\` 를 \`config\` 로 |
+
+- 둘 다 \`@wyattcorp/design-system/chart-theme\` 한 파일에서 가져온다. 이 파일은 \`tokens.json\` 에서 만들어져 색 · 글자 · 축 모양이 같다.
+- 그 밖의 라이브러리(ECharts · Chart.js · Nivo · 직접 그리는 canvas)를 새로 들이지 않는다. 지금 canvas 로 그린 차트는 손댈 때 Recharts 로 옮긴다.
+
+**축 · 격자 · 막대 · 선**
+- x 축은 1px \`border\` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 12 흐림, y 축 눈금 4 ~ 6개, 막대는 0 부터.
+- 격자는 가로선만 \`chart-grid\` 1px 실선.
+- 막대: 위 두 모서리만 4 라운드, 최대 폭 48, 막대 사이 = 폭의 40%. 선: 2px, 점은 마우스를 올린 곳에만 반지름 4.
+- **그려지는 애니메이션 없음**(\`isAnimationActive={false}\`, Motion 규칙). 데이터가 바뀌어도 바로 바꾼다.
+- 높이: 카드 안 기본 240, 작은 카드 160. 폭은 카드에 맞춘다.
+
+**툴팁**
+- 흰 카드(\`border\` · \`shadow-md\` · 모서리 8), 머리 = x 값 굵게, 줄마다 색 점 8 · 계열 이름 · 값(오른쪽 정렬, \`tabular-nums\`, 단위). 증감이 있으면 마지막 줄에 DeltaNumber.
+- 마우스 위치 표시: 막대 차트는 그 묶음 뒤 \`muted\` 띠, 선 차트는 세로 1px \`border\` 선.
+
+\`\`\`tsx
+import { chartColors, rechartsTheme as t } from '@wyattcorp/design-system/chart-theme'
+
+<BarChart data={rows}>
+  <CartesianGrid {...t.grid} />
+  <XAxis dataKey="year" {...t.xAxis} />
+  <YAxis {...t.yAxis} />
+  <Tooltip {...t.tooltip} />
+  <Bar dataKey="sales" fill={chartColors.series[0]} {...t.bar} />
+</BarChart>
+
+// Vega-Lite
+vegaEmbed(el, spec, { config: vegaLiteConfig, actions: false })
+\`\`\`
+
+${refLine(['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'])}`,
 `<div class="w-palette">${['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6', 'chart-compare'].map((n) => `<div><i style="background:var(--${n})"></i>${n}</div>`).join('')}</div>
 <div class="w-palette">${['chart-year-past', 'chart-year-prev', 'chart-year-current', 'chart-year-next'].map((n) => `<div><i style="background:var(--${n})"></i>${n.replace('chart-', '')}</div>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<div><i style="background:var(--chart-share-${n})"></i>share-${n}</div>`).join('')}</div>
 <div class="w-row" style="gap:16px;align-items:stretch"><div class="w-card" style="flex:1;min-width:300px"><div class="w-card-head"><h3 class="w-card-title">연도별 매출<small>단위 억원</small></h3></div>${barSvg}</div>
-<div class="w-card" style="flex:1;min-width:300px"><div class="w-card-head"><h3 class="w-card-title">채널별 추이<small>단위 억원</small></h3></div><div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-1)"></i>자사몰</span><span><i class="w-swatch" style="background:var(--chart-2)"></i>올리브영</span><span><i class="w-swatch" style="background:var(--chart-3)"></i>쿠팡</span><span><i class="w-swatch" style="background:var(--chart-compare)"></i>전년</span></div>${lineSvg}</div></div>`, { gray: true })
+<div class="w-card" style="flex:1;min-width:300px"><div class="w-card-head"><h3 class="w-card-title">채널별 추이<small>단위 억원</small></h3></div><div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-1)"></i>자사몰</span><span><i class="w-swatch" style="background:var(--chart-2)"></i>올리브영</span><span><i class="w-swatch" style="background:var(--chart-3)"></i>쿠팡</span><span><i class="w-swatch" style="background:var(--chart-compare)"></i>전년</span></div>${lineSvg}</div></div>
+<div class="w-row" style="gap:16px;align-items:flex-start"><div class="w-chart-tip"><b>’27(T)</b><span><i style="background:var(--chart-1)"></i>자사몰<em>620</em></span><span><i style="background:var(--chart-2)"></i>올리브영<em>480</em></span><span><i style="background:var(--chart-3)"></i>쿠팡<em>400</em></span><span class="is-sum">합계<em>1,500억 <span class="w-delta is-up">+25%</span></em></span></div><span class="w-label">툴팁 견본: 머리 = x 값, 줄마다 색 점 · 이름 · 값(오른쪽), 증감은 마지막 줄.</span></div>`, { gray: true })
 
 /* ───────── 알림 · 상태 ───────── */
 add('Notice', '피드백', 334, '안내 상자', ['shadcn/ui Alert', 'WOS .wot-status'],
@@ -535,6 +637,53 @@ ${refLine(['shadcn/ui Alert', 'WOS .wot-status'])}`,
 `<div class="w-notice">${I('info')}<div><div class="w-notice-title">’27년 수치 기준</div><ul><li>국내 · 일본 · 중화권 · 동남아 → 워크샵 후 수치 반영</li><li>미국 → 3가지 경우의 수 조합을 통한 수치 점검</li></ul></div></div>
 <div class="w-notice tone-warning">${I('alert')}<div><div class="w-notice-title">’28년(T)은 일부 권역만 입력되었습니다</div><div class="w-muted">입력된 권역만 합산한 값입니다.</div></div></div>
 <div class="w-notice tone-danger">${I('alert')}<div style="flex:1"><div class="w-notice-title">손익 데이터를 불러오지 못했습니다</div><div class="w-muted">잠시 뒤 다시 시도해 주세요.</div></div><button class="w-btn is-outline size-sm">다시 시도</button></div>`)
+
+add('ErrorPage', '피드백', 370, '권한 없음 · 404 · 서버 오류', ['Atlassian Empty state(오류)', 'GOV.UK 오류 페이지', 'WOS 로딩 상태 ErrorState'],
+`화면 전체를 쓸 수 없을 때의 본문. **셸(상단바 · 사이드바)은 그대로 두고 본문 자리에만** 그린다. 영역 하나가 실패하면 ErrorPage 가 아니라 그 영역만 ErrorState(다시 시도).
+
+| 경우 | 아이콘 | 제목 | 설명 | 버튼 |
+|---|---|---|---|---|
+| 권한 없음(403) | \`Lock\` | 이 화면을 볼 권한이 없습니다 | 필요한 권한 이름과 관리자 | **권한 요청**(기본) · 홈으로 |
+| 없는 주소(404) | \`SearchX\` | 화면을 찾을 수 없습니다 | 주소가 바뀌었거나 지워졌을 수 있다는 안내 | **홈으로**(기본) · 이전 화면 |
+| 서버 오류(500) | \`ServerOff\` | 화면을 불러오지 못했습니다 | 잠시 뒤 다시 시도 + 계속되면 문의 | **다시 시도**(기본) · 문의하기 |
+
+- 가운데 정렬, 아이콘 48 원(옅은 회색) · 제목 heading-md 20 · 설명 14 흐림(두 줄 이내) · 버튼 둘(기본 + outline).
+- 오류 코드는 설명 아래 작은 글(\`오류 코드 500 · 요청 ID a1b2c3\`)로만. 제목에 숫자를 크게 쓰지 않는다.
+- 빨강으로 칠하지 않는다(사용자가 잘못한 것이 아님). 일러스트 · 이모지 없음.
+- 문구는 합니다체, 누구 탓도 하지 않는다("잘못된 접근" 대신 "찾을 수 없습니다").
+- 탭 제목도 바꾼다: \`권한 없음 · Wyatt OS\` · \`찾을 수 없음 · Wyatt OS\` · \`오류 · Wyatt OS\`.
+
+${refLine(['Atlassian Empty state(오류)', 'GOV.UK 오류 페이지', 'WOS 로딩 상태 ErrorState'])}`,
+`<div class="w-err-grid">
+<div class="w-err"><span class="w-err-icon">${I('lock')}</span><h2 class="w-err-title">이 화면을 볼 권한이 없습니다</h2><p class="w-err-desc">‘사업계획 편집’ 권한이 필요합니다. 관리자에게 요청하면 승인 뒤 바로 열립니다.</p><div class="w-row"><button class="w-btn size-sm">권한 요청</button><button class="w-btn is-outline size-sm">홈으로</button></div></div>
+<div class="w-err"><span class="w-err-icon">${I('searchX')}</span><h2 class="w-err-title">화면을 찾을 수 없습니다</h2><p class="w-err-desc">주소가 바뀌었거나 지워진 화면일 수 있습니다.</p><div class="w-row"><button class="w-btn size-sm">홈으로</button><button class="w-btn is-outline size-sm">이전 화면</button></div></div>
+<div class="w-err"><span class="w-err-icon">${I('serverOff')}</span><h2 class="w-err-title">화면을 불러오지 못했습니다</h2><p class="w-err-desc">잠시 뒤 다시 시도해 주세요. 계속되면 문의해 주세요.</p><div class="w-row"><button class="w-btn size-sm">${I('refresh')}다시 시도</button><button class="w-btn is-outline size-sm">문의하기</button></div><span class="w-err-code">오류 코드 500 · 요청 ID a1b2c3</span></div>
+</div>`)
+
+add('FileUpload', '입력', 398, '엑셀 · 파일 올리기', ['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'],
+`엑셀 · CSV 를 올려 데이터를 넣는 상자. 끌어다 놓기와 "파일 고르기" 둘 다 된다.
+
+- **자리**: 올리기가 화면의 주된 일이면 본문 위, 가끔 쓰면 PageHeader 오른쪽 "엑셀 올리기" 버튼 → Dialog 안에 이 상자.
+- **상자**: 점선 1px \`input\` 테두리 · 회색 바탕 · 안에 \`Upload\` 아이콘 · "파일을 끌어다 놓거나 **파일 고르기**" · 아래 작은 글로 받는 형식 · 크기(\`.xlsx · .csv · 10MB 이하\`). 끌어 올리면 테두리가 실선 전경색, 바탕 accent.
+- **양식**: 정해진 양식이 있으면 상자 위에 "양식 내려받기" 링크. 열 이름은 양식과 같아야 한다.
+- **상태**(파일 한 줄로 보인다: 아이콘 · 이름 · 크기 · 상태 · 지우기 X):
+  - 올리는 중: 얇은 진행 줄 + "올리는 중 45%"(Spinner 쓰지 않음).
+  - 검사 통과: 성공 색 체크 + "248행 · 확인 완료", 그 아래 기본 버튼 "반영하기"(올린 것만으로 반영하지 않는다).
+  - 검사 실패: 상자 전체 옅은 빨강 바탕 + 오류 목록(**행 번호 · 열 이름 · 무엇이 틀렸는지**, 많으면 5개 + "외 12건" · 오류 목록 내려받기). "다시 올리기".
+- 파일 이름 · 크기 · 행 수는 그대로 보여 주고, 확장자가 틀리면 올리기 전에 막는다(".xlsx · .csv 만 올릴 수 있습니다").
+- 키보드: 상자 전체가 버튼(Enter · Space 로 파일 고르기).
+
+${refLine(['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'])}`,
+`<div class="w-up-grid">
+<div class="w-col" style="gap:8px"><div class="w-row" style="justify-content:space-between"><span class="w-field-label">월별 목표 올리기</span><a class="w-link" href="#">${I('download')}양식 내려받기</a></div>
+<label class="w-drop" tabindex="0" data-w-drop><input type="file" accept=".xlsx,.csv" hidden><span class="w-drop-icon">${I('upload')}</span><span>파일을 끌어다 놓거나 <b class="w-link">파일 고르기</b></span><span class="w-drop-hint">.xlsx · .csv · 10MB 이하</span></label></div>
+<div class="w-col" style="gap:8px">
+<div class="w-file"><span class="w-file-icon">${I('sheet')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta">1.2MB · 올리는 중 45%</span><div class="w-file-bar"><i style="width:45%"></i></div></div><button class="w-btn is-ghost is-icon size-sm" aria-label="지우기">${I('x')}</button></div>
+<div class="w-file"><span class="w-file-icon is-ok">${I('check')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta is-ok">248행 · 확인 완료</span></div><button class="w-btn size-sm">반영하기</button></div>
+<div class="w-file is-error"><span class="w-file-icon is-error">${I('alert')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta is-error">오류 3건 · 반영할 수 없습니다</span>
+<ul class="w-file-errs"><li><b>12행</b> 목표금액: 숫자가 아닙니다(“1,2OO”)</li><li><b>40행</b> 브랜드: ‘브랜드 D’는 등록된 브랜드가 아닙니다</li><li><b>41행</b> 월: 13월은 없습니다</li></ul>
+<div class="w-row"><button class="w-btn is-outline size-sm">${I('upload')}다시 올리기</button><a class="w-link" href="#">오류 목록 내려받기</a></div></div></div>
+</div></div>`)
 
 add('EmptyState', '피드백', 286, '빈 상태', ['Atlassian Empty state'],
 `보여 줄 것이 없을 때의 자리. 아이콘(흐린 원) · 제목(heading-sm) · 한 줄 이유 · 다음 동작 하나.
@@ -569,7 +718,7 @@ ${refLine(['shadcn/ui Spinner'])}`,
 `<div class="w-row" style="gap:28px"><button class="w-btn" disabled><span class="w-spinner"></span>저장</button><div class="w-loading" role="status"><span class="w-spinner"></span>손익 데이터를 불러오고 있습니다</div></div>`)
 
 /* ───────── 내비게이션 ───────── */
-add('PageHeader', '내비게이션', 227, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
+add('PageHeader', '내비게이션', 267, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
 `본문 맨 위 머리. 제목(heading-lg 24) **한 줄만** 두고, 오른쪽에 화면 도구.
 
 - **제목 아래 설명 글(부가 텍스트)을 두지 않는다**(2026-12-09 결정). 섹션 제목 아래도 같다. 꼭 알려야 할 기준 · 주의는 Notice, 단위 · 기준일은 카드 제목 옆 흐린 글자나 제목 옆 ⓘ 툴팁으로.
@@ -589,12 +738,12 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 
 | 번호 | 자리 | 규칙 |
 |---|---|---|
-| ① | 상단바 | 높이 56 · 흰 바탕 · 아래 1px 선. 왼쪽부터 ☰(폭 1024 미만만) · 로고(홈) · 지금 앱 이름 |
+| ① | 상단바 | 높이 56 · 흰 바탕 · 아래 1px 선. 왼쪽부터 **셸 사이드바 접기(PanelLeft, 1024 미만은 ☰)** · 로고(홈) · 지금 앱 이름 |
 | ② | 상단바 오른쪽 도구 | **Side Chat · 조직도 · 알림** 순서, 36 아이콘 버튼(아이콘 18 · 선 1.5). 앱마다 도구를 더하지 않는다 |
 | ③ | 알림 | 종 + CountBadge(겹침). 누르면 아래로 NotificationList(폭 360) |
 | ④ | 셸 사이드바 | 폭 256 · **흰색**. 앱 메뉴(줄 36 · 고른 줄 nav-selected + 굵게) |
 | ⑤ | 프로필 | 셸 사이드바 **맨 아래**: Avatar 32 + 이름 + 팀. 누르면 위로 메뉴(개인 설정 · 로그아웃) |
-| ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 범위 트리 · 나라 목록 등 |
+| ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 머리 줄 = 앱 · 영역 이름 + 오른쪽 끝 접기 버튼, 접으면 52 |
 | ⑦ | 본문 | 회색(surface-page) 바탕, 안쪽 20 / 24. PageHeader → 탭 → 내용(카드 흰색) |
 | ⑧ | 목차 | 보고서형 화면만, 본문 오른쪽 열(TableOfContents) |
 
@@ -612,21 +761,55 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 
 ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Blocks', 'Atlassian Page layout'])}`,
 `<div class="w-shell" style="position:relative">
-<span class="w-shell-mark" style="left:262px;top:18px">1</span><span class="w-shell-mark" style="right:250px;top:18px">2</span><span class="w-shell-mark" style="right:2px;top:34px">3</span><span class="w-shell-mark" style="left:228px;top:66px">4</span><span class="w-shell-mark" style="left:232px;bottom:28px">5</span><span class="w-shell-mark" style="left:450px;top:66px">6</span><span class="w-shell-mark" style="left:488px;bottom:8px">7</span>
-<header class="w-topbar"><span class="w-topbar-brand"><img src="${B.icon}" alt="" style="width:24px;height:24px">Wyatt OS</span><span class="w-topbar-sep"></span><span class="w-topbar-app">BM</span>
+<span class="w-shell-mark" style="left:262px;top:18px">1</span><span class="w-shell-mark" style="right:250px;top:18px">2</span><span class="w-shell-mark" style="right:2px;top:34px">3</span><span class="w-shell-mark" style="left:228px;top:66px">4</span><span class="w-shell-mark" style="left:232px;bottom:28px">5</span><span class="w-shell-mark" style="left:450px;top:112px">6</span><span class="w-shell-mark" style="left:488px;bottom:8px">7</span>
+<header class="w-topbar"><button class="w-btn is-ghost is-icon size-sm w-side-toggle is-shell" data-w-collapse="#shell-side-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button><span class="w-topbar-brand"><img src="${B.icon}" alt="" style="width:24px;height:24px">Wyatt OS</span><span class="w-topbar-sep"></span><span class="w-topbar-app">BM</span>
 <div class="w-topbar-tools"><button class="w-btn is-ghost size-sm">Side Chat</button><button class="w-btn is-ghost is-icon size-sm" aria-label="조직도">${I('list')}</button>
 <div class="w-dd" data-w-dd><span class="w-icon-dot"><button class="w-btn is-ghost is-icon size-sm" aria-haspopup="dialog" aria-expanded="false" aria-label="알림 2건">${I('bell')}</button><span class="w-count tone-alert is-overlay">2</span></span>
 <div class="w-menu align-end" style="padding:0;min-width:0"><div class="w-notis" style="box-shadow:none;border:0"><div class="w-notis-head">알림 <span class="w-count tone-alert">2</span><button class="w-btn is-link size-sm">모두 읽음</button></div><div class="w-noti"><i class="w-noti-dot"></i><span class="w-noti-title">김도윤 님이 연차를 신청했습니다</span><span class="w-noti-meta">10:42 · 휴가 승인</span></div><div class="w-noti"><i class="w-noti-dot"></i><span class="w-noti-title">’27 사업계획 목표가 바뀌었습니다</span><span class="w-noti-meta">어제 18:05 · 사업계획</span></div></div></div></div></div></header>
-<nav class="w-shell-side" aria-label="앱 메뉴"><button class="w-nav-item">${I('home', 'w-ico-md')}대시보드</button><button class="w-nav-item is-parent" aria-expanded="true">${I('file', 'w-ico-md')}사업계획</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">’27년 사업계획</button><button class="w-nav-item">손익 계산기</button></div><button class="w-nav-item" aria-expanded="false">${I('globe', 'w-ico-md')}글로벌 비즈니스</button><div class="w-nav-sub" hidden><button class="w-nav-item">진출 현황</button></div><button class="w-nav-item">${I('chart', 'w-ico-md')}W-시그널<span class="w-count tone-alert">4</span></button>
+<nav class="w-shell-side" id="shell-side-demo" aria-label="앱 메뉴"><button class="w-nav-item">${I('home', 'w-ico-md')}대시보드</button><button class="w-nav-item is-parent" aria-expanded="true">${I('file', 'w-ico-md')}사업계획</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">’27년 사업계획</button><button class="w-nav-item">손익 계산기</button></div><button class="w-nav-item" aria-expanded="false">${I('globe', 'w-ico-md')}글로벌 비즈니스</button><div class="w-nav-sub" hidden><button class="w-nav-item">진출 현황</button></div><button class="w-nav-item">${I('chart', 'w-ico-md')}W-시그널<span class="w-count tone-alert">4</span></button>
 <div class="w-shell-foot"><div class="w-dd" data-w-dd><button class="w-profile" aria-haspopup="menu" aria-expanded="false"><span class="w-avatar" data-w-avatar="김민지"></span><span><span class="w-me-name" style="display:block">김민지</span><span class="w-me-sub">인사팀 · 매니저</span></span>${I('chevronDown')}</button>
 <div class="w-menu align-up" role="menu" style="left:0;right:0"><button class="w-menu-item" role="menuitem">${I('settings')}개인 설정</button><div class="w-menu-sep"></div><button class="w-menu-item" role="menuitem">로그아웃</button></div></div></div></nav>
-<aside class="w-shell-app" aria-label="범위"><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
+<aside class="w-shell-app" id="shell-app-demo" aria-label="범위"><div class="w-side-head"><span class="w-side-title">사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#shell-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
 <main class="w-shell-main"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>
-<div class="w-tabs" role="tablist" style="margin-bottom:16px"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
-<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
-<div class="w-card" style="margin-top:16px"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></main>
+<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
+<div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
+<div class="w-card"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></div></main>
 </div>
-<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · ☰ · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색(필요할 때)</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
+<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
+
+const GAP = (n, label = n) => `<div class="w-gap" style="height:${n}px"><span>${label}</span></div>`
+add('Spacing', '내비게이션', 600, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
+`간격은 4 단위 숫자(\`space-1\` 4 ~ \`space-10\` 40)를 직접 고르지 않고 **자리 이름**(\`tokens.json\` layout)으로 쓴다. 같은 자리는 어느 앱이든 같은 간격이다.
+
+| 자리 | 토큰 | 값 |
+|---|---|---|
+| 본문 좌우 · 위 | \`page-pad-x\` · \`page-pad-top\` | 24 · 20 |
+| 페이지 머리 → 첫 내용 | \`page-head-gap\` | 20 |
+| 페이지 머리 → 탭 줄 | \`page-head-tabs\` | 12 |
+| 탭 줄 → 탭 내용 | \`tabs-gap\` | 20 |
+| 섹션 사이 | \`section-gap\` | 32 |
+| 섹션 소제목 → 내용 | \`section-title-gap\` | 12 |
+| 같은 섹션 안 카드 · KPI 줄 · 표 사이(가로 · 세로) | \`block-gap\` | 16 |
+| 카드 안쪽 | \`card-pad\` | 20(좁은 카드 · 패널 16) |
+| 카드 머리 → 내용 | \`card-head-gap\` | 16 |
+| 폼 필드 사이 · 라벨 → 입력 | \`field-gap\` · \`label-gap\` | 16 · 6 |
+| 나란한 버튼 · 칩 사이 · 아이콘 → 글자 | \`inline-gap\` · \`icon-gap\` | 8 · 6 |
+
+**원칙**
+- 가까울수록 한 묶음이다: 라벨 6 < 카드 안 16 = 카드 사이 16 < 머리 아래 20 < 섹션 사이 32. 묶음이 클수록 간격이 크다.
+- 섹션을 나눌 때 선 · 바탕색을 더하지 않고 간격(32)과 소제목으로 나눈다.
+- 카드 사이 간격은 가로 · 세로 모두 16. 카드 안쪽(20)보다 작거나 같게 둔다(카드 밖이 안보다 넓으면 카드가 흩어져 보인다).
+- 화면 CSS 에 \`margin-top: 16px\` 같은 숫자를 쓰지 않고 \`w-blocks\` · \`w-section\` 같은 틀(또는 토큰)을 쓴다.
+
+${refLine(['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'])}`,
+`<div class="w-spacing-page"><div style="height:20px"></div>
+<div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>${GAP(12)}
+<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>${GAP(20)}
+<h2 class="w-section-title" style="margin:0">요약</h2>${GAP(12)}
+<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
+<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div>${GAP(32)}
+<h2 class="w-section-title" style="margin:0">손익</h2>${GAP(12)}
+<div class="w-card"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>`)
 
 add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이드바(회색)', ['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'],
 `화면 목록을 담는 왼쪽 메뉴. **두 종류**이고 바탕색이 다르다(2026-12-09 결정).
@@ -649,7 +832,11 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 - 화살표는 부품이 그린다(\`aria-expanded\` 가 있는 줄). 화면이 ▸ · ▾ 글자나 다른 아이콘을 넣지 않는다. 개수 배지가 있으면 배지 → 화살표 순서.
 - 줄 전체가 펼침 단추다(화살표만 누르는 게 아님). 하위 메뉴 중 지금 화면이 있으면 처음부터 펼쳐 둔다.
 - 본문 안의 트리(OrgTree · 범위 트리처럼 깊이가 3단 이상)는 화살표를 **왼쪽**에 둔다. 깊이마다 들여쓰기가 달라 오른쪽 끝에 두면 어느 줄의 화살표인지 흐려지기 때문이다.
-- 사이드바 전체 접기는 상단바 맨 앞 단추 하나(폭 1024 미만은 ☰ 서랍)로만 한다. 사이드바 안에 « » 접기 단추를 따로 두지 않는다.
+**접기 버튼(2026-12-09)**
+- 아이콘은 lucide \`PanelLeft\` 하나(18, 고스트 아이콘 버튼 32). 이름은 "사이드바 접기" / "사이드바 펼치기", \`aria-expanded\` · \`aria-controls\`. « » · ☰ · 화살표로 접기를 나타내지 않는다.
+- **셸 사이드바**: 상단바 맨 앞(로고 왼쪽). 단축키 ⌘B(Windows Ctrl+B). 접으면 아이콘 줄 72. 폭 1024 미만에서는 같은 자리가 ☰(\`Menu\`)로 바뀌어 서랍을 연다.
+- **앱 사이드바**: 사이드바 머리 줄(앱 · 영역 이름) **오른쪽 끝**. 접으면 폭 52 줄로 줄고, 버튼은 **같은 높이 · 같은 자리**에 남는다(버튼이 옮겨 다니지 않게). 본문 머리에 펼치기 버튼을 따로 두지 않는다.
+- 접고 편 상태는 사람마다 기억한다(브라우저 저장). OS 안에 넣은 앱도 앱 사이드바 버튼 규칙을 그대로 쓴다.
 
 ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'])}`,
 `<div style="padding:12px 16px 8px">${ref("shadcn/ui Sidebar","WOS 메뉴 밀도 B 안 2026-11-10","Wyatt 2026-12-09 사이드바 두 종류").replace(/^/,"")}</div><div style="display:flex;height:400px;border-top:1px solid var(--border)"><div class="w-side" style="width:200px"><div class="w-side-head">${I('chart', 'w-ico-md')}BM</div>
@@ -660,7 +847,7 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 <div class="w-side-group">설정</div>
 <button class="w-nav-item">${I('bell', 'w-ico-md')}알림<span class="w-count tone-alert">4</span></button>
 <button class="w-nav-item">${I('settings', 'w-ico-md')}설정</button><div style="margin-top:auto" class="w-label">셸 사이드바 · 흰색</div></div>
-<div class="w-side is-app" style="width:180px"><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
+<div class="w-side is-app" id="side-app-demo" style="width:180px"><div class="w-side-head"><span class="w-side-title">${I('globe', 'w-ico-md')}사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#side-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
 <div style="flex:1;padding:20px 24px;background:var(--surface-page)"><h1 class="w-page-title">’27년 사업계획</h1><div class="w-card" style="margin-top:16px"><span class="w-label">본문 바탕 = 앱 사이드바와 같은 회색, 카드만 흰색</span></div></div></div>`, { stage: false })
 
 const sections = [['s1', '요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익']]
@@ -731,7 +918,7 @@ add('AppHeader', '내비게이션', 202, '앱 상단바', ['shadcn/ui Blocks · 
 
 ${refLine(['shadcn/ui Blocks · Dashboard', 'HR Header', 'WOS 셸 상단바'])}`,
 `<div style="border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;max-width:880px"><div class="w-topbar"><span class="w-topbar-brand"><img src="${B.hr}" alt="wyatt HR"></span>
-<div class="w-topbar-tools"><div class="w-input-wrap" style="width:220px">${I('search')}<input class="w-input size-sm" placeholder="사람 · 메뉴 찾기"></div>
+<div class="w-topbar-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="사람 · 메뉴 찾기" aria-label="검색"></span>
 <span class="w-icon-dot"><button class="w-btn is-ghost is-icon size-sm" aria-label="알림 3건">${I('bell')}</button><span class="w-count tone-alert is-overlay">3</span></span>
 <span class="w-avatar" aria-label="김민지">김</span></div></div>
 <div style="height:64px;background:var(--surface-page)"></div></div>`)

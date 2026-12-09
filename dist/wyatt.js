@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Chart"},{"name":"Notice"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
 /* Wyatt 디자인 시스템 동작. React 없이 data-w-* 속성을 읽어 붙인다: Wyatt.init(root). 화면 앱은 같은 동작을 shadcn/Radix 부품으로 낸다. */
 (function () {
   'use strict';
@@ -123,6 +123,113 @@
       });
     });
   }
+  /* Map: 권역 확대(viewBox 360ms) · 툴팁 · 고르기(표와 같이) */
+  function maps(root) {
+    all(root, '[data-w-map]').forEach(function (card) {
+      var svg = card.querySelector('.w-map'), tip = card.querySelector('.w-map-tip'), frame = card.querySelector('.w-map-frame');
+      if (!svg) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, anim = 0;
+      function vb() { return svg.getAttribute('viewBox').split(/\s+/).map(Number); }
+      function ease(t) { return 1 - Math.pow(1 - t, 3); }
+      card.querySelectorAll('[data-w-map-box]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var from = vb(), to = btn.getAttribute('data-w-map-box').split(/\s+/).map(Number), t0 = 0;
+          cancelAnimationFrame(anim);
+          if (reduce) { svg.setAttribute('viewBox', to.join(' ')); return; }
+          function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 360), e = ease(k);
+            svg.setAttribute('viewBox', from.map(function (f, i) { return f + (to[i] - f) * e; }).join(' '));
+            if (k < 1) anim = requestAnimationFrame(step); }
+          anim = requestAnimationFrame(step);
+        });
+      });
+      function show(p, x, y) {
+        tip.innerHTML = p.getAttribute('data-name') + ' <b>' + Number(p.getAttribute('data-value')).toLocaleString('en-US') + '억</b>';
+        tip.hidden = false; tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      }
+      function at(p) { var r = p.getBoundingClientRect(), f = frame.getBoundingClientRect(); return [r.left - f.left + r.width / 2, r.top - f.top]; }
+      function pick(code) {
+        all(svg, 'path.is-selected').forEach(function (p) { p.classList.remove('is-selected'); });
+        all(card, '.w-map-table tr[data-state]').forEach(function (r) { r.removeAttribute('data-state'); });
+        var p = svg.querySelector('path[data-code="' + code + '"]'), row = card.querySelector('.w-map-table tr[data-code="' + code + '"]');
+        if (p) { p.classList.add('is-selected'); p.parentNode.appendChild(p); }
+        if (row) row.setAttribute('data-state', 'selected');
+      }
+      all(svg, 'path[data-code]').forEach(function (p) {
+        p.addEventListener('mousemove', function (e) { var f = frame.getBoundingClientRect(); show(p, e.clientX - f.left, e.clientY - f.top); });
+        p.addEventListener('mouseleave', function () { tip.hidden = true; });
+        p.addEventListener('focus', function () { var a = at(p); show(p, a[0], a[1]); });
+        p.addEventListener('blur', function () { tip.hidden = true; });
+        p.addEventListener('click', function () { pick(p.getAttribute('data-code')); });
+        p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.getAttribute('data-code')); } });
+      });
+      all(card, '.w-map-table tr[data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); });
+    });
+  }
+  /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
+  function segs(root) {
+    all(root, '.w-seg').forEach(function (g) {
+      if (g.querySelector('.w-seg-thumb')) return;
+      var thumb = document.createElement('span'); thumb.className = 'w-seg-thumb'; thumb.setAttribute('aria-hidden', 'true');
+      g.insertBefore(thumb, g.firstChild); g.classList.add('has-thumb');
+      function place(still) {
+        var b = g.querySelector('button[aria-pressed="true"]');
+        if (!b) { thumb.style.width = '0'; return; }
+        if (still) g.classList.add('is-settling');
+        thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+        if (still) { void thumb.offsetWidth; g.classList.remove('is-settling'); }
+      }
+      place(true);
+      g.addEventListener('click', function () { setTimeout(function () { place(false); }, 0); });
+      if (window.ResizeObserver) new ResizeObserver(function () { place(true); }).observe(g);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+    });
+  }
+  /* 사이드바 접기: data-w-collapse="#대상" 버튼이 대상에 is-collapsed 를 켜고 끈다 */
+  function collapses(root) {
+    all(root, '[data-w-collapse]').forEach(function (btn) {
+      var target = root.querySelector(btn.getAttribute('data-w-collapse')); if (!target) return;
+      if (target.id) btn.setAttribute('aria-controls', target.id);
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? '사이드바 접기' : '사이드바 펼치기');
+        target.classList.toggle('is-collapsed', !open);
+      });
+    });
+  }
+  /* 표 정렬: data-w-sort 표의 머리글 버튼. 숫자는 내림차순 먼저 */
+  function sorts(root) {
+    all(root, 'table[data-w-sort]').forEach(function (tbl) {
+      var ths = all(tbl, 'thead th'), body = tbl.tBodies[0], base = Array.prototype.slice.call(body.rows);
+      var wrap = tbl.closest('.w-table-wrap');
+      if (wrap) wrap.addEventListener('scroll', function () { wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0); });
+      var ICON = { none: 'M7 15l5 5 5-5M7 9l5-5 5 5', ascending: 'M12 19V5M5 12l7-7 7 7', descending: 'M12 5v14M19 12l-7 7-7-7' };
+      ths.forEach(function (th, ci) {
+        var btn = th.querySelector('.w-sort'); if (!btn) return;
+        btn.addEventListener('click', function () {
+          var num = th.classList.contains('is-num'), cur = th.getAttribute('aria-sort') || 'none';
+          var order = num ? ['descending', 'ascending', 'none'] : ['ascending', 'descending', 'none'];
+          var next = cur === 'none' ? order[0] : order[(order.indexOf(cur) + 1) % 3];
+          ths.forEach(function (o) { if (o.hasAttribute('aria-sort')) { o.setAttribute('aria-sort', 'none'); var p = o.querySelector('.w-sort-ico path'); if (p) p.setAttribute('d', ICON.none); } });
+          th.setAttribute('aria-sort', next); var ip = th.querySelector('.w-sort-ico path'); if (ip) ip.setAttribute('d', ICON[next]);
+          var rows = base.slice();
+          if (next !== 'none') {
+            var val = function (r) { var t = r.cells[ci].textContent.trim(); return num ? parseFloat(t.replace(/[^0-9.\-−]/g, '').replace('−', '-')) || 0 : t; };
+            rows.sort(function (a, z) { var x = val(a), y = val(z), d = num ? x - y : String(x).localeCompare(String(y), 'ko'); return next === 'ascending' ? d : -d; });
+          }
+          rows.forEach(function (r) { body.appendChild(r); });
+        });
+      });
+    });
+  }
+  /* 파일 상자: 끌어 올리면 is-over, Enter · Space 로 파일 고르기 */
+  function drops(root) {
+    all(root, '[data-w-drop]').forEach(function (d) {
+      ['dragenter', 'dragover'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.add('is-over'); }); });
+      ['dragleave', 'drop'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.remove('is-over'); }); });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var i = d.querySelector('input[type=file]'); if (i) i.click(); } });
+    });
+  }
   function navs(root) {
     all(root, '.w-nav-item[aria-expanded]').forEach(function (btn) {
       var sub = btn.nextElementSibling;
@@ -234,7 +341,7 @@
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };

@@ -4,16 +4,26 @@
   "private": true,
   "description": "Wyatt 업무 앱 공통 디자인 시스템: 토큰 · 글꼴 · 부품 모양 · 문구 규칙",
   "license": "UNLICENSED",
-  "files": ["dist", "design-system/tokens.json"],
+  "files": [
+    "dist",
+    "design-system/tokens.json",
+    "design-system/assets/map"
+  ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./wyatt.css": "./dist/wyatt.css",
     "./wyatt.js": "./dist/wyatt.js",
+    "./chart-theme": {
+      "types": "./dist/chart-theme.d.ts",
+      "default": "./dist/chart-theme.js"
+    },
     "./tokens.json": "./design-system/tokens.json",
-    "./fonts/*": "./dist/fonts/*"
+    "./fonts/*": "./dist/fonts/*",
+    "./map/world-110m.json": "./design-system/assets/map/world-110m.json"
   },
   "scripts": {
     "build": "node scripts/gen-components.mjs && python3 scripts/build.py"
-  }
+  },
+  "type": "module"
 }

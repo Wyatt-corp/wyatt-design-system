@@ -194,3 +194,88 @@ open('dist/theme.css', 'w').write(head + '@import "./tokens.css";\n' + '\n'.join
 shutil.copy(P + 'components/bundle.css', 'dist/wyatt.css')
 shutil.copy(P + 'components/bundle.js', 'dist/wyatt.js')
 print('dist: tokens.css · theme.css · wyatt.css · wyatt.js · fonts')
+
+# ── dist/chart-theme.js: Recharts · Vega-Lite 테마(tokens.json 에서 만든다) ──
+def _tok(name):
+    m = {x['name']: x['value'] for x in t['color']['tokens']}
+    v = m[name]
+    v = v if isinstance(v, str) else list(v.values())[0]
+    while isinstance(v, str) and v.startswith('{'):
+        v = m[v.strip('{}')]; v = v if isinstance(v, str) else list(v.values())[0]
+    return v
+_series = [f'chart-{i}' for i in range(1, 7)]
+_share = [f'chart-share-{i}' for i in range(1, 9)]
+_font = t['type']['families']['sans']
+_vals = {n: _tok(n) for n in _series + _share + ['chart-compare', 'chart-grid', 'chart-year-past', 'chart-year-prev', 'chart-year-current', 'chart-year-next', 'up', 'down', 'foreground', 'muted-foreground', 'border', 'muted', 'background', 'destructive']}
+J = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
+theme = f'''// Wyatt 차트 테마 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py
+// 화면 차트 = Recharts(shadcn/ui Chart), AI · 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
+
+/** CSS 변수로 칠하는 색(Recharts · SVG). 순서대로 계열에 쓴다. */
+export const chartColors = {J({
+  'series': [f'var(--{n})' for n in _series],
+  'compare': 'var(--chart-compare)', 'grid': 'var(--chart-grid)', 'up': 'var(--up)', 'down': 'var(--down)',
+  'year': {'past': 'var(--chart-year-past)', 'prev': 'var(--chart-year-prev)', 'current': 'var(--chart-year-current)', 'next': 'var(--chart-year-next)'},
+  'share': [f'var(--{n})' for n in _share],
+})}
+
+/** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
+export const chartValues = {J(_vals)}
+
+const tick = {{ fontSize: 12, fill: 'var(--muted-foreground)' }}
+
+/** Recharts 부품에 펼쳐 넣는 기본 props: <XAxis {{...rechartsTheme.xAxis}} /> */
+export const rechartsTheme = {{
+  grid: {{ vertical: false, stroke: 'var(--chart-grid)' }},
+  xAxis: {{ axisLine: {{ stroke: 'var(--border)' }}, tickLine: false, tick, tickMargin: 8 }},
+  yAxis: {{ axisLine: false, tickLine: false, tick, tickMargin: 4, width: 48, tickCount: 5, tickFormatter: (v) => Number(v).toLocaleString('en-US') }},
+  tooltip: {{
+    isAnimationActive: false,
+    cursor: {{ fill: 'var(--muted)' }},
+    contentStyle: {{ background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 12 }},
+    labelStyle: {{ fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 }},
+    itemStyle: {{ padding: 0, color: 'var(--secondary-foreground)' }},
+    formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
+  }},
+  lineCursor: {{ stroke: 'var(--border)', strokeWidth: 1 }},
+  legend: {{ verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: {{ fontSize: 12, color: 'var(--muted-foreground)', paddingBottom: 8 }} }},
+  bar: {{ radius: [4, 4, 0, 0], maxBarSize: 48, isAnimationActive: false }},
+  barChart: {{ barCategoryGap: '40%' }},
+  line: {{ type: 'monotone', strokeWidth: 2, dot: false, activeDot: {{ r: 4 }}, isAnimationActive: false }},
+  area: {{ type: 'monotone', strokeWidth: 2, fillOpacity: 0.12, isAnimationActive: false }},
+  compareLine: {{ stroke: 'var(--chart-compare)', strokeDasharray: '4 4', strokeWidth: 1.5, dot: false, isAnimationActive: false }},
+  height: {{ default: 240, small: 160 }},
+}}
+
+/** shadcn/ui ChartContainer 의 config: chartConfig({{ sales: '매출', target: '목표' }}) */
+export function chartConfig(labels) {{
+  return Object.fromEntries(Object.entries(labels).map(([key, label], i) => [key, {{ label, color: chartColors.series[i % chartColors.series.length] }}]))
+}}
+
+/** vega-embed 의 config: vegaEmbed(el, spec, {{ config: vegaLiteConfig, actions: false }}) */
+export const vegaLiteConfig = {J({
+  'font': _font, 'background': 'transparent', 'padding': 0,
+  'view': {'stroke': None},
+  'axis': {'labelFont': _font, 'titleFont': _font, 'labelFontSize': 12, 'titleFontSize': 12, 'labelColor': _vals['muted-foreground'], 'titleColor': _vals['muted-foreground'], 'titleFontWeight': 500, 'gridColor': _vals['chart-grid'], 'domainColor': _vals['border'], 'ticks': False, 'labelPadding': 8},
+  'axisX': {'grid': False},
+  'axisY': {'domain': False, 'tickCount': 5, 'format': ','},
+  'legend': {'orient': 'top', 'direction': 'horizontal', 'labelFont': _font, 'labelFontSize': 12, 'labelColor': _vals['muted-foreground'], 'symbolType': 'circle', 'symbolSize': 64, 'title': None},
+  'title': {'font': _font, 'fontSize': 16, 'fontWeight': 653, 'color': _vals['foreground'], 'anchor': 'start'},
+  'range': {'category': [_vals[n] for n in _series], 'ordinal': [_vals[n] for n in _share], 'diverging': [_vals['down'], _vals['background'], _vals['up']]},
+  'bar': {'cornerRadiusTopLeft': 4, 'cornerRadiusTopRight': 4, 'maxBandSize': 48},
+  'line': {'strokeWidth': 2},
+  'point': {'size': 32, 'filled': True},
+  'rule': {'color': _vals['chart-compare'], 'strokeDash': [4, 4]},
+  'text': {'font': _font, 'fontSize': 12, 'color': _vals['foreground']},
+  'tooltip': {'content': 'data'},
+})}
+'''
+open('dist/chart-theme.js', 'w').write(theme)
+open('dist/chart-theme.d.ts', 'w').write('''// Wyatt 차트 테마 타입
+export declare const chartColors: { series: string[]; compare: string; grid: string; up: string; down: string; year: { past: string; prev: string; current: string; next: string }; share: string[] }
+export declare const chartValues: Record<string, string>
+export declare const rechartsTheme: Record<string, any>
+export declare function chartConfig(labels: Record<string, string>): Record<string, { label: string; color: string }>
+export declare const vegaLiteConfig: Record<string, any>
+''')
+print('dist: chart-theme.js · chart-theme.d.ts')
