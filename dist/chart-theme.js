@@ -1,7 +1,7 @@
 // Wyatt 차트 테마 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py
-// 화면 차트 = Recharts(shadcn/ui Chart), AI · 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
+// 화면 차트 = Recharts(shadcn/ui Chart), AI, 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
 
-/** CSS 변수로 칠하는 색(Recharts · SVG). 순서대로 계열에 쓴다. */
+/** CSS 변수로 칠하는 색(Recharts, SVG). 순서대로 계열에 쓴다. */
 export const chartColors = {
   "series": [
     "var(--chart-1)",
@@ -33,7 +33,7 @@ export const chartColors = {
   ]
 }
 
-/** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
+/** 값 그대로(canvas, Vega-Lite, 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
 export const chartValues = {
   "chart-1": "#81988a",
   "chart-2": "#eba366",
@@ -53,7 +53,7 @@ export const chartValues = {
   "chart-grid": "oklch(0.922 0 0)",
   "chart-rank-1": "#4f6858",
   "chart-rank-2": "#81988a",
-  "chart-rank-3": "#b3c2b8",
+  "chart-rank-3": "#adbdb2",
   "chart-rank-rest": "#d4d8db",
   "up": "#2563eb",
   "down": "#dc2626",
@@ -62,7 +62,7 @@ export const chartValues = {
   "border": "oklch(0.922 0 0)",
   "muted": "oklch(0.97 0 0)",
   "background": "oklch(1 0 0)",
-  "destructive": "oklch(0.561 0.23 28.5)"
+  "destructive": "#dc2626"
 }
 
 const tick = { fontSize: 14, fill: 'var(--muted-foreground)' }
