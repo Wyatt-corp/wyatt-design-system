@@ -228,6 +228,18 @@
   
 --icon-md:18px;
   
+--topbar-height:56px;
+  
+--sidebar-width:256px;
+  
+--sidebar-collapsed:72px;
+  
+--app-sidebar-width:220px;
+  
+--app-sidebar-collapsed:52px;
+  
+--toc-width:180px;
+  
 --toc-min-width:1280px;
   
 --phone-max-width:600px;

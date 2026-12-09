@@ -211,7 +211,8 @@ ${refLine(['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 
 add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'],
 `같은 화면 안에서 **다른 내용**(하위 화면 · 목록)으로 옮겨 가는 밑줄 탭. 한 가지 모양만 쓴다.
 
-- 예: 사업계획 / 손익 계산기, 목록 / 승인 대기, sell-out / sell-in.
+- 예: 목록 / 승인 대기 / 완료, sell-out / sell-in, 구성원 / 조직.
+- **탭으로 나누지 않는 것**: 한 문서의 이어지는 부분(사업계획의 요약 · 매출 · 손익 · 손익 계산기 등)은 탭이 아니라 **한 페이지에 세로로 이어 두고 오른쪽 목차**(TableOfContents)로 옮겨 간다. 탭은 서로 따로 쓰는 하위 화면이 둘 이상일 때만.
 - 글자 14 medium, 고른 탭만 전경색 글자 + 2px 전경색 밑줄, 나머지는 흐린 글자, 줄 아래 1px 구분선.
 - 탭 옆 개수는 CountBadge(neutral).
 - 같은 데이터를 다르게 보는 것이면 SegmentedControl 이다(탭으로 만들지 않는다).
@@ -219,8 +220,8 @@ add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer Underlin
 - ← → 키로 옮긴다.
 
 ${refLine(['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'])}`,
-`<div><div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true" aria-controls="t1">사업계획</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t2" tabindex="-1">손익 계산기</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t3" tabindex="-1">승인 대기 <span class="w-count tone-neutral">3</span></button></div>
-<div class="w-tab-panel" id="t1" role="tabpanel">사업계획 내용 자리.</div><div class="w-tab-panel" id="t2" role="tabpanel" hidden>손익 계산기 내용 자리.</div><div class="w-tab-panel" id="t3" role="tabpanel" hidden>승인 대기 3건.</div></div>`)
+`<div><div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true" aria-controls="t1">목록</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t2" tabindex="-1">완료</button><button class="w-tab" role="tab" aria-selected="false" aria-controls="t3" tabindex="-1">승인 대기 <span class="w-count tone-neutral">3</span></button></div>
+<div class="w-tab-panel" id="t1" role="tabpanel">진행 중인 요청 12건.</div><div class="w-tab-panel" id="t2" role="tabpanel" hidden>완료한 요청 48건.</div><div class="w-tab-panel" id="t3" role="tabpanel" hidden>승인 대기 3건.</div></div>`)
 
 add('FilterChips', '선택', 204, '목록 필터', ['Material 3 Filter chips', 'WOS 칩 .wos-chips'],
 `도구 줄 · 필터 영역에서 목록을 **걸러 내는** 짧은 선택지(대략 6개 이하). 여러 개를 함께 고를 수 있다.
@@ -757,7 +758,20 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 - 1024 미만: 셸 사이드바를 숨기고 ☰ 로 서랍을 연다. 앱 사이드바는 본문 위 선택 상자(Select · Combobox)로 바뀐다.
 - 1280 미만: 목차 열을 숨기고 PageHeader 오른쪽 "목차" 버튼.
 
-**OS 안에 넣은 앱(iframe)**: ① · ② · ④ · ⑤ 를 그리지 않는다(OS 셸이 그린다). ⑥ 앱 사이드바부터 그린다.
+**OS 안에 넣은 앱(iframe, 2026-12-09)**
+
+OS 셸이 이미 그리는 것은 앱이 다시 그리지 않는다. 같은 것이 두 번 보이면(프로필 두 개 · 로고 두 개 · 메뉴 세 겹) 어느 쪽이 진짜인지 헷갈린다.
+
+| 자리 | OS 안(iframe) | 단독으로 열 때 |
+|---|---|---|
+| ① 상단바 · 로고 · ② 도구 · ③ 알림 | 그리지 않는다 | 그린다 |
+| ④ 셸 사이드바 | 그리지 않는다 | 그린다 |
+| ⑤ **프로필 · 계정 메뉴 · 로그아웃** | **그리지 않는다**. 앱 사이드바 아래에도 두지 않는다(로그인 · 로그아웃은 OS 가 한다) | 셸 사이드바 맨 아래 |
+| ⑥ 앱 사이드바 | 그린다. 맨 아래는 앱 설정 메뉴(설정 등)까지만 | 그린다 |
+| ⑦ 본문 · ⑧ 목차 | 그린다 | 그린다 |
+
+- OS 안인지는 \`window.self !== window.top\` 또는 OS 가 붙이는 \`?embed=os\` 로 안다. 둘 중 하나면 위 표의 "OS 안" 모양.
+- 사람 정보가 필요한 화면(내 정보 · 권한)은 본문 안 화면으로 둔다. 사이드바 아래 이름 줄로 두지 않는다.
 
 ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Blocks', 'Atlassian Page layout'])}`,
 `<div class="w-shell" style="position:relative">
@@ -826,6 +840,17 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 - 묶음 머리 12 굵게 흐림. 개수는 줄 끝 CountBadge.
 - **OS 안에 넣은(iframe) 앱은 자기 셸 사이드바를 숨긴다**. 앱 사이드바(나라 목록 등)만 남겨 메뉴가 세 겹이 되지 않게 한다.
 
+**폭(모든 앱 고정, 2026-12-09)**
+
+| 사이드바 | 펼침 | 접음 | 토큰 |
+|---|---|---|---|
+| 셸 사이드바(흰색) | 256 | 72(아이콘 줄) | \`sidebar-width\` · \`sidebar-collapsed\` |
+| 앱 사이드바(회색) | 220 | 52 | \`app-sidebar-width\` · \`app-sidebar-collapsed\` |
+
+- 앱 · 화면마다 폭을 바꾸지 않는다. 끌어서 폭 바꾸기(리사이즈 손잡이)도 두지 않는다.
+- 메뉴 이름이 길면 한 줄 말줄임 + Tooltip(폭을 늘리지 않는다). 메뉴 이름은 한글 10자 안팎으로 짓는다.
+- 상단바 높이 56(\`topbar-height\`), 오른쪽 목차 열 180(\`toc-width\`)도 같은 방식으로 고정.
+
 **펼침 화살표(2026-12-09 통일)**
 - 하위 메뉴가 있는 줄은 **항상 오른쪽 끝에 화살표**(lucide \`ChevronRight\` 16 · 흐린 회색)를 둔다. 접힘 → 오른쪽, 펼침 → 아래(90° 회전). 셸 사이드바 · 앱 사이드바 모두 같다.
 - 하위 메뉴가 없는 줄에는 화살표를 두지 않는다. 화살표가 곧 "누르면 펼친다"는 표시다.
@@ -850,21 +875,41 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 <div class="w-side is-app" id="side-app-demo" style="width:180px"><div class="w-side-head"><span class="w-side-title">${I('globe', 'w-ico-md')}사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#side-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
 <div style="flex:1;padding:20px 24px;background:var(--surface-page)"><h1 class="w-page-title">’27년 사업계획</h1><div class="w-card" style="margin-top:16px"><span class="w-label">본문 바탕 = 앱 사이드바와 같은 회색, 카드만 흰색</span></div></div></div>`, { stage: false })
 
-const sections = [['s1', '요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익']]
-add('TableOfContents', '내비게이션', 460, '페이지 안 목차', ['GitHub Docs · MDN “On this page”', 'Atlassian Page layout'],
+const sections = [['s1', '요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익'], ['s6', '5. 손익 계산기']]
+const skelCard = (n) => Array.from({ length: n }, () => '<div class="w-card" style="margin-bottom:12px"><span class="w-skel" style="height:12px;width:60%" aria-hidden="true"></span><span class="w-skel" style="height:48px" aria-hidden="true"></span></div>').join('')
+const tocBody = {
+  s1: `<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0%</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">’26년 84억 <span class="w-delta is-down">−9억</span></span></div></div>`,
+  s2: `<div class="w-table-wrap"><table class="w-table"><thead><tr><th>브랜드</th><th class="is-num">’26년(E)</th><th class="is-num">’27년(T)</th></tr></thead><tbody><tr><td>브랜드 A</td><td class="is-num">700</td><td class="is-num">880</td></tr><tr><td>브랜드 B</td><td class="is-num">340</td><td class="is-num">420</td></tr><tr><td>브랜드 C</td><td class="is-num">160</td><td class="is-num">200</td></tr></tbody></table></div>`,
+  s3: skelCard(2), s4: skelCard(2), s5: skelCard(2),
+  s6: `<div class="w-notice">${I('info')}<div><div class="w-notice-title">가정으로 따져 보는 계산기</div><div class="w-muted">여기서 바꾼 값은 위 계획 숫자를 바꾸지 않습니다.</div></div></div><div class="w-card" style="margin-top:12px"><div class="w-row" style="gap:16px;align-items:flex-end;flex-wrap:wrap"><label class="w-field"><span class="w-field-label">매출(억원)</span><input class="w-input w-num" value="1,500" style="width:140px;text-align:right" inputmode="decimal"></label><label class="w-field"><span class="w-field-label">마케팅비율(%)</span><input class="w-input w-num" value="26" style="width:120px;text-align:right" inputmode="decimal"></label><div class="w-kpi" style="margin-left:auto"><span class="w-kpi-name">예상 영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div></div>`,
+}
+add('TableOfContents', '내비게이션', 620, '한 페이지 + 오른쪽 목차(탭 대신)', ['GitHub Docs · MDN “On this page”', 'Atlassian Page layout', 'Notion 목차 블록'],
 `한 페이지 안의 구역으로 옮겨 가는 목차. **보고서형 화면**(큰 구역 4개 이상, 세로로 길게 읽는 화면)에만 둔다. 대시보드형에는 두지 않는다.
 
+**탭으로 나눌지, 한 페이지에 이어 둘지(2026-12-09 결정)**
+
+| 경우 | 모양 | 예 |
+|---|---|---|
+| 한 문서의 이어지는 부분(위에서 아래로 읽는다) | **한 페이지 + 오른쪽 목차** | 사업계획(요약 · 매출 · 전략 · 비용 · 손익 · 손익 계산기), 월간 보고 |
+| 서로 따로 쓰는 하위 화면(목록이 다르다) | Tabs | 목록 / 승인 대기 / 완료, 구성원 / 조직 |
+| 같은 데이터를 다르게 보기 | SegmentedControl | 월별 / 분기별, 금액 / 비중 |
+
+- 문서 안의 도구(손익 계산기 같은 "가정해 보는" 계산)는 **맨 끝 구역**에 두고 목차에도 넣는다. 구역 첫머리에 Notice 로 "여기서 바꾼 값은 위 계획 숫자를 바꾸지 않습니다" 를 적고, 계산기 입력이 위 구역 숫자를 바꾸지 않게 한다.
+- 구역 제목은 번호 + 명사(\`1. 매출 목표\`), 페이지 머리 바로 아래 첫 구역은 \`요약\`.
+
+**목차 모양**
 - **자리**: 본문 **오른쪽 열**(폭 180), 위쪽에 맞춰 스크롤을 따라온다(sticky, 머리 아래 16). 화면 세로 가운데 고정 · 왼쪽 메뉴 아래는 쓰지 않는다.
 - **내용**: 구역 제목(h2)만, 필요하면 h3 까지. 8 ~ 12개 이하, 글자는 구역 제목과 똑같이.
-- **동작**: 지금 읽는 구역을 \`nav-selected\` 바탕 + 굵게로 표시(스크롤 스파이), 누르면 부드럽게 이동하고 주소에 \`#구역\` 을 남긴다.
+- **동작**: 지금 읽는 구역을 \`nav-selected\` 바탕 + 굵게로 표시(스크롤 스파이), 누르면 부드럽게 이동하고 주소에 \`#구역\` 을 남긴다(링크로 바로 그 구역을 열 수 있다).
 - **좁은 화면**(\`toc-min-width\` 1280 미만): 목차 열을 숨기고 페이지 머리 오른쪽 "목차" 버튼(DropdownMenu)으로 연다.
 - OS 안에 넣은 앱도 같은 자리 · 같은 모양.
 
-${refLine(['GitHub Docs · MDN “On this page”', 'Atlassian Page layout'])}`,
-`<div data-w-scroll style="height:380px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-page);padding:20px">
-<div class="w-doc"><div>${sections.map(([id, t], i) => `<section id="${id}"><h2>${t}</h2>${Array.from({ length: i === 4 ? 2 : 3 }, () => '<div class="w-card" style="margin-bottom:12px"><span class="w-skel" style="height:12px;width:70%" aria-hidden="true"></span><span class="w-skel" style="height:56px" aria-hidden="true"></span></div>').join('')}</section>`).join('')}</div>
+${refLine(['GitHub Docs · MDN “On this page”', 'Atlassian Page layout', 'Notion 목차 블록'])}`,
+`<div data-w-scroll style="height:540px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-page);padding:20px 24px">
+<div class="w-page-head"><h1 class="w-page-title">’27 사업계획</h1></div>
+<div class="w-doc"><div>${sections.map(([id, t]) => `<section id="${id}"><h2>${t}</h2>${tocBody[id]}</section>`).join('')}</div>
 <nav class="w-toc" data-w-toc aria-label="이 페이지 목차"><div class="w-toc-title">목차</div>${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav></div></div>
-<span class="w-label">스크롤 · 목차 클릭으로 이동, 지금 구역 표시</span>`, { gray: false })
+<span class="w-label">탭 없이 한 페이지. 스크롤하거나 목차를 누르면 이동하고, 지금 구역이 표시됩니다. 예시 값은 지어낸 값입니다.</span>`, { gray: false })
 
 add('Pagination', '내비게이션', 150, '쪽 이동', ['shadcn/ui Pagination'],
 `긴 목록을 쪽으로 나눌 때 표 아래 오른쪽. 앞 · 뒤 버튼 + 쪽 번호 + 총 개수.

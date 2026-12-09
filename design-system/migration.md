@@ -39,6 +39,7 @@
 - Tailwind 단계를 덮어쓴 크기(`text-xs` 13 · `text-sm` 15) → 역할 스타일(12 · 14).
 - 임의 크기 `text-[10px]` · `text-[11px]` → `body-sm` 12.
 - 글꼴 Pretendard → Noto Sans KR.
+- OS 안(iframe)에서 앱 사이드바 맨 아래 프로필 줄(이름 · 계정 메뉴)이 OS 프로필과 겹쳐 보임 → OS 안이면 프로필 줄을 그리지 않음(사이드바는 설정 · 개발자 설정까지).
 
 ### OS 전체
 - 위 공통 결정을 `packages/wos-shadcn/src/styles/colors.css` · `globals.css` 와 `docs/design-guidelines.md` · `AGENTS.md` 에 반영한다. Astryx(/next) 화면 테마는 담당자와 맞춘다.
