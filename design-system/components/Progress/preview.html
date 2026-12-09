@@ -1,0 +1,16 @@
+<!-- @dsCard group="피드백" height=242 subtitle="진행 막대, 오래 걸리는 작업" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref">참고 shadcn/ui Progress, Atlassian Progress bar, WOS 로딩 규칙 2026-11-09</div>
+<div class="w-col" style="gap:20px;max-width:480px">
+<div class="w-progress"><div class="w-progress-head"><span>엑셀 반영 중</span><span>120 / 480행, 25%</span></div><div class="w-progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="엑셀 반영"><i style="width:25%"></i></div><span class="w-label">약 2분 남음, 닫아도 계속됩니다(끝나면 알림)</span></div>
+<div class="w-progress"><div class="w-progress-head"><span>반영 끝</span><span>480 / 480행</span></div><div class="w-progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="반영 끝"><i style="width:100%"></i></div></div>
+<div class="w-progress is-danger"><div class="w-progress-head"><span>12행 실패, 품번 없음</span><button class="w-btn is-link size-sm"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>실패 행 내려받기</button></div><div class="w-progress-bar" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100" aria-label="반영 실패"><i style="width:97%"></i></div></div>
+</div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

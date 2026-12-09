@@ -14,8 +14,8 @@ for fam,v in t.items():
     for x in v['tokens']: css.append(f'--{x["name"]}:{cv(x["value"])};')
 for k,v in t['type']['families'].items(): css.append(f'--font-{k}:{v};')
 css.append('}')
-font=base64.b64encode(open(P+'fonts/noto-sans-kr-variable.woff2','rb').read()).decode()
-css.insert(0,f'@font-face{{font-family:"Noto Sans KR";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:100 900;font-display:swap}}')
+font=base64.b64encode(open(P+'fonts/pretendard-variable.woff2','rb').read()).decode()
+css.insert(0,f'@font-face{{font-family:"Pretendard Variable";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:45 920;font-display:swap}}')
 tokcss='\n'.join(css)
 bcss=open(P+'components/bundle.css').read()
 bjs=open(P+'components/bundle.js').read()
@@ -72,10 +72,10 @@ def sw(x):
 cols=t['color']['tokens']
 def pick(pred): return ''.join(sw(x) for x in cols if pred(x['name']))
 colorsec=f'''
-<h3 class="sc-h3">바탕 · 글자 · 선</h3><div class="sc-sws">{pick(lambda n:n in('background','surface-page','sidebar','foreground','secondary-foreground','muted','muted-foreground','accent','border','input','ring','nav-selected','nav-hover','app-sidebar'))}</div>
-<h3 class="sc-h3">브랜드</h3><div class="sc-sws">{pick(lambda n:n.startswith('brand') and not n.startswith('brand-u') and not n.startswith('brand-d') and not n.startswith('brand-t') or n=='primary-foreground')}</div>
-<h3 class="sc-h3">상태</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('success','info','warning','destructive') or n.startswith('signal'))}</div>
-<h3 class="sc-h3">증감 · 늘면 빨강 · 줄면 파랑</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
+<h3 class="sc-h3">바탕, 글자, 선</h3><div class="sc-sws">{pick(lambda n:n in('background','surface-page','sidebar','foreground','secondary-foreground','muted','muted-foreground','accent','border','input','ring','nav-selected','nav-hover','app-sidebar'))}</div>
+<h3 class="sc-h3">초록(세이지 하나)</h3><div class="sc-sws">{pick(lambda n:n.startswith('primary'))}</div>
+<h3 class="sc-h3">상태</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('warning','destructive'))}</div>
+<h3 class="sc-h3">증감, 늘면 파랑, 줄면 빨강</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
 <h3 class="sc-h3">차트</h3><div class="sc-sws">{pick(lambda n:n.startswith('chart'))}</div>
 <h3 class="sc-h3">브랜드 구분색(차트 전용)</h3><div class="sc-sws">{pick(lambda n:n in('brand-unove','brand-drforhair','brand-tangleangel'))}</div>'''
 rows=[]
@@ -93,11 +93,11 @@ def bars(fam,kind):
     return ''.join(out)
 sizes=''.join(f'<div class="sc-tok"><b>{x["name"]}</b><span>{x["value"]}</span></div>' for x in t['size']['tokens'])
 shadows=''.join(f'<div class="sc-tok"><i style="display:inline-block;width:64px;height:40px;background:var(--background);border-radius:8px;box-shadow:var(--{x["name"]})"></i><b>{x["name"]}</b></div>' for x in t['shadow']['tokens'])
-found=[('f-color','색',colorsec),('f-type','글자 · Noto Sans KR',typesec),('f-space','간격 · 크기 · 모서리 · 그림자',f'<h3 class="sc-h3">간격</h3><div class="sc-toks">{bars("spacing","w")}</div><h3 class="sc-h3">크기</h3><div class="sc-toks">{sizes}</div><h3 class="sc-h3">모서리</h3><div class="sc-toks">{bars("radius","r")}</div><h3 class="sc-h3">그림자</h3><div class="sc-toks">{shadows}</div>')]
-choose='''<div class="w-table-wrap"><table class="w-table"><thead><tr><th>용도</th><th>부품</th></tr></thead><tbody><tr><td>보기 전환(2 ~ 5개, 즉시 반영)</td><td><a href="#c-SegmentedControl">SegmentedControl</a></td></tr><tr><td>하위 화면 이동</td><td><a href="#c-Tabs">Tabs</a></td></tr><tr><td>즉시 적용 설정</td><td><a href="#c-Switch">Switch</a></td></tr><tr><td>폼 켜고 끄기 · 다중 선택</td><td><a href="#c-Checkbox">Checkbox</a></td></tr><tr><td>폼 단일 선택(2 ~ 5개, 전부 표시)</td><td><a href="#c-RadioGroup">RadioGroup</a></td></tr><tr><td>단일 선택(6개 이상 · 좁은 자리)</td><td><a href="#c-Select">Select</a></td></tr><tr><td>긴 목록 검색 선택(사람 · 조직)</td><td><a href="#c-Combobox">Combobox</a></td></tr><tr><td>목록 필터(다중)</td><td><a href="#c-FilterChips">FilterChips</a></td></tr><tr><td>도구 켜고 끄기</td><td><a href="#c-ToggleButton">ToggleButton</a></td></tr><tr><td>자세한 내용 접기 · 펼치기(토글)</td><td><a href="#c-Collapsible">Collapsible</a></td></tr><tr><td>동작 목록</td><td><a href="#c-DropdownMenu">DropdownMenu</a></td></tr><tr><td>날짜 · 기간</td><td><a href="#c-DatePicker">DatePicker</a></td></tr></tbody></table></div>'''
+found=[('f-color','색',colorsec),('f-type','글자, Pretendard',typesec),('f-space','간격, 크기, 모서리, 그림자',f'<h3 class="sc-h3">간격</h3><div class="sc-toks">{bars("spacing","w")}</div><h3 class="sc-h3">크기</h3><div class="sc-toks">{sizes}</div><h3 class="sc-h3">모서리</h3><div class="sc-toks">{bars("radius","r")}</div><h3 class="sc-h3">그림자</h3><div class="sc-toks">{shadows}</div>')]
+choose='''<div class="w-table-wrap"><table class="w-table"><thead><tr><th>용도</th><th>부품</th></tr></thead><tbody><tr><td>보기 전환(2 ~ 5개, 즉시 반영)</td><td><a href="#c-SegmentedControl">SegmentedControl</a></td></tr><tr><td>하위 화면 이동</td><td><a href="#c-Tabs">Tabs</a></td></tr><tr><td>즉시 적용 설정</td><td><a href="#c-Switch">Switch</a></td></tr><tr><td>폼 켜고 끄기, 다중 선택</td><td><a href="#c-Checkbox">Checkbox</a></td></tr><tr><td>폼 단일 선택(2 ~ 5개, 전부 표시)</td><td><a href="#c-RadioGroup">RadioGroup</a></td></tr><tr><td>단일 선택(6개 이상, 좁은 자리)</td><td><a href="#c-Select">Select</a></td></tr><tr><td>긴 목록 검색 선택(사람, 조직)</td><td><a href="#c-Combobox">Combobox</a></td></tr><tr><td>목록 필터(다중)</td><td><a href="#c-FilterChips">FilterChips</a></td></tr><tr><td>도구 켜고 끄기</td><td><a href="#c-ToggleButton">ToggleButton</a></td></tr><tr><td>자세한 내용 접기, 펼치기(토글)</td><td><a href="#c-Collapsible">Collapsible</a></td></tr><tr><td>동작 목록</td><td><a href="#c-DropdownMenu">DropdownMenu</a></td></tr><tr><td>날짜, 기간</td><td><a href="#c-DatePicker">DatePicker</a></td></tr></tbody></table></div>'''
 found.append(('f-choose','용도별 컨트롤',choose))
-found.append(('f-write','말투 · 라벨 · 이름',md2html(open(P+'writing.md').read())))
-toc=['<a href="#f-color">색</a>','<a href="#f-type">글자</a>','<a href="#f-space">간격 · 크기</a>','<a href="#f-choose">용도별 컨트롤</a>','<a href="#f-write">말투 · 라벨 · 이름</a>']
+found.append(('f-write','말투, 라벨, 이름',md2html(open(P+'writing.md').read())))
+toc=['<a href="#f-color">색</a>','<a href="#f-type">글자</a>','<a href="#f-space">간격, 크기</a>','<a href="#f-choose">용도별 컨트롤</a>','<a href="#f-write">말투, 라벨, 이름</a>']
 sec=[]
 for i,(id_,ti,b) in enumerate(found): sec.append(f'<section id="{id_}" class="sc-sec"><h2 class="sc-h2">{ti}</h2>{b}</section>')
 for gname in groups:
@@ -140,7 +140,7 @@ body{{margin:0;background:var(--surface-page);color:var(--foreground);font-famil
 @media (max-width:1279px){{.sc-wrap{{grid-template-columns:minmax(0,1fr)}}.sc-toc{{display:none}}}}
 </style></head>
 <body>
-<div class="sc-top"><div class="sc-top-in"><b>Wyatt 디자인 한눈에 보기</b><span class="w-badge tone-neutral">부품 {len(comps)}개</span><span class="w-badge tone-neutral">Noto Sans KR</span><span style="margin-left:auto" class="w-label">원본: Wyatt 디자인 시스템</span></div></div>
+<div class="sc-top"><div class="sc-top-in"><b>Wyatt 디자인 한눈에 보기</b><span class="w-badge tone-neutral">부품 {len(comps)}개</span><span class="w-badge tone-neutral">Pretendard</span><span style="margin-left:auto" class="w-label">원본: Wyatt 디자인 시스템</span></div></div>
 <div class="sc-wrap">
 <main>{''.join(sec)}</main>
 <nav class="w-toc sc-toc" aria-label="이 페이지 목차"><div class="w-toc-title">목차</div>{''.join(toc)}</nav>
@@ -165,13 +165,13 @@ print(len(page)//1024,'KB',len(comps))
 # ── dist: 앱이 가져다 쓰는 파일 ──
 import shutil
 os.makedirs('dist/fonts', exist_ok=True)
-shutil.copy(P + 'fonts/noto-sans-kr-variable.woff2', 'dist/fonts/')
+shutil.copy(P + 'fonts/pretendard-variable.woff2', 'dist/fonts/')
 shutil.copy(P + 'fonts/OFL.txt', 'dist/fonts/')
 head = '/* Wyatt 디자인 시스템 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py */\n'
 root = [l for l in css if not l.startswith('@font-face')]
-face = '@font-face{font-family:"Noto Sans KR";src:url("./fonts/noto-sans-kr-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}'
+face = '@font-face{font-family:"Pretendard Variable";src:url("./fonts/pretendard-variable.woff2") format("woff2");font-weight:45 920;font-display:swap}'
 open('dist/tokens.css', 'w').write(head + face + '\n' + '\n'.join(root).replace(';', ';\n  ').replace('{', '{\n  ') + '\n')
-# Tailwind v4: 유틸리티 이름(bg-brand · text-heading-lg · rounded-radius-md 대신 rounded-md)을 토큰에 잇는다
+# Tailwind v4: 유틸리티 이름(bg-brand, text-heading-lg, rounded-radius-md 대신 rounded-md)을 토큰에 잇는다
 th = ['@theme inline {']
 for x in t['color']['tokens']:
     th.append(f'  --color-{x["name"]}: var(--{x["name"]});')
@@ -193,9 +193,9 @@ th.append('}')
 open('dist/theme.css', 'w').write(head + '@import "./tokens.css";\n' + '\n'.join(th) + '\n')
 shutil.copy(P + 'components/bundle.css', 'dist/wyatt.css')
 shutil.copy(P + 'components/bundle.js', 'dist/wyatt.js')
-print('dist: tokens.css · theme.css · wyatt.css · wyatt.js · fonts')
+print('dist: tokens.css, theme.css, wyatt.css, wyatt.js, fonts')
 
-# ── dist/chart-theme.js: Recharts · Vega-Lite 테마(tokens.json 에서 만든다) ──
+# ── dist/chart-theme.js: Recharts, Vega-Lite 테마(tokens.json 에서 만든다) ──
 def _tok(name):
     m = {x['name']: x['value'] for x in t['color']['tokens']}
     v = m[name]
@@ -206,23 +206,23 @@ def _tok(name):
 _series = [f'chart-{i}' for i in range(1, 7)]
 _share = [f'chart-share-{i}' for i in range(1, 9)]
 _font = t['type']['families']['sans']
-_vals = {n: _tok(n) for n in _series + _share + ['chart-compare', 'chart-grid', 'chart-year-past', 'chart-year-prev', 'chart-year-current', 'chart-year-next', 'up', 'down', 'foreground', 'muted-foreground', 'border', 'muted', 'background', 'destructive']}
+_vals = {n: _tok(n) for n in _series + _share + ['chart-compare', 'chart-grid', 'chart-rank-1', 'chart-rank-2', 'chart-rank-3', 'chart-rank-rest', 'up', 'down', 'foreground', 'muted-foreground', 'border', 'muted', 'background', 'destructive']}
 J = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
 theme = f'''// Wyatt 차트 테마 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py
-// 화면 차트 = Recharts(shadcn/ui Chart), AI · 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
+// 화면 차트 = Recharts(shadcn/ui Chart), AI, 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
 
-/** CSS 변수로 칠하는 색(Recharts · SVG). 순서대로 계열에 쓴다. */
+/** CSS 변수로 칠하는 색(Recharts, SVG). 순서대로 계열에 쓴다. */
 export const chartColors = {J({
   'series': [f'var(--{n})' for n in _series],
   'compare': 'var(--chart-compare)', 'grid': 'var(--chart-grid)', 'up': 'var(--up)', 'down': 'var(--down)',
-  'year': {'past': 'var(--chart-year-past)', 'prev': 'var(--chart-year-prev)', 'current': 'var(--chart-year-current)', 'next': 'var(--chart-year-next)'},
+  'rank': {'1': 'var(--chart-rank-1)', '2': 'var(--chart-rank-2)', '3': 'var(--chart-rank-3)', 'rest': 'var(--chart-rank-rest)'},
   'share': [f'var(--{n})' for n in _share],
 })}
 
-/** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
+/** 값 그대로(canvas, Vega-Lite, 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
 export const chartValues = {J(_vals)}
 
-const tick = {{ fontSize: 12, fill: 'var(--muted-foreground)' }}
+const tick = {{ fontSize: 14, fill: 'var(--muted-foreground)' }}
 
 /** Recharts 부품에 펼쳐 넣는 기본 props: <XAxis {{...rechartsTheme.xAxis}} /> */
 export const rechartsTheme = {{
@@ -232,13 +232,13 @@ export const rechartsTheme = {{
   tooltip: {{
     isAnimationActive: false,
     cursor: {{ fill: 'var(--muted)' }},
-    contentStyle: {{ background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 12 }},
+    contentStyle: {{ background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 14 }},
     labelStyle: {{ fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 }},
     itemStyle: {{ padding: 0, color: 'var(--secondary-foreground)' }},
     formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
   }},
   lineCursor: {{ stroke: 'var(--border)', strokeWidth: 1 }},
-  legend: {{ verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: {{ fontSize: 12, color: 'var(--muted-foreground)', paddingBottom: 8 }} }},
+  legend: {{ verticalAlign: 'top', align: 'left', iconType: 'circle', iconSize: 8, wrapperStyle: {{ fontSize: 14, color: 'var(--muted-foreground)', paddingBottom: 8 }} }},
   bar: {{ radius: [4, 4, 0, 0], maxBarSize: 48, isAnimationActive: false }},
   barChart: {{ barCategoryGap: '40%' }},
   line: {{ type: 'monotone', strokeWidth: 2, dot: false, activeDot: {{ r: 4 }}, isAnimationActive: false }},
@@ -256,17 +256,17 @@ export function chartConfig(labels) {{
 export const vegaLiteConfig = {J({
   'font': _font, 'background': 'transparent', 'padding': 0,
   'view': {'stroke': None},
-  'axis': {'labelFont': _font, 'titleFont': _font, 'labelFontSize': 12, 'titleFontSize': 12, 'labelColor': _vals['muted-foreground'], 'titleColor': _vals['muted-foreground'], 'titleFontWeight': 500, 'gridColor': _vals['chart-grid'], 'domainColor': _vals['border'], 'ticks': False, 'labelPadding': 8},
+  'axis': {'labelFont': _font, 'titleFont': _font, 'labelFontSize': 14, 'titleFontSize': 14, 'labelColor': _vals['muted-foreground'], 'titleColor': _vals['muted-foreground'], 'titleFontWeight': 500, 'gridColor': _vals['chart-grid'], 'domainColor': _vals['border'], 'ticks': False, 'labelPadding': 8},
   'axisX': {'grid': False},
   'axisY': {'domain': False, 'tickCount': 5, 'format': ','},
-  'legend': {'orient': 'top', 'direction': 'horizontal', 'labelFont': _font, 'labelFontSize': 12, 'labelColor': _vals['muted-foreground'], 'symbolType': 'circle', 'symbolSize': 64, 'title': None},
-  'title': {'font': _font, 'fontSize': 16, 'fontWeight': 653, 'color': _vals['foreground'], 'anchor': 'start'},
+  'legend': {'orient': 'top', 'direction': 'horizontal', 'labelFont': _font, 'labelFontSize': 14, 'labelColor': _vals['muted-foreground'], 'symbolType': 'circle', 'symbolSize': 64, 'title': None},
+  'title': {'font': _font, 'fontSize': 18, 'fontWeight': 653, 'color': _vals['foreground'], 'anchor': 'start'},
   'range': {'category': [_vals[n] for n in _series], 'ordinal': [_vals[n] for n in _share], 'diverging': [_vals['down'], _vals['background'], _vals['up']]},
   'bar': {'cornerRadiusTopLeft': 4, 'cornerRadiusTopRight': 4, 'maxBandSize': 48},
   'line': {'strokeWidth': 2},
   'point': {'size': 32, 'filled': True},
   'rule': {'color': _vals['chart-compare'], 'strokeDash': [4, 4]},
-  'text': {'font': _font, 'fontSize': 12, 'color': _vals['foreground']},
+  'text': {'font': _font, 'fontSize': 14, 'color': _vals['foreground']},
   'tooltip': {'content': 'data'},
 })}
 '''
@@ -278,4 +278,4 @@ export declare const rechartsTheme: Record<string, any>
 export declare function chartConfig(labels: Record<string, string>): Record<string, { label: string; color: string }>
 export declare const vegaLiteConfig: Record<string, any>
 ''')
-print('dist: chart-theme.js · chart-theme.d.ts')
+print('dist: chart-theme.js, chart-theme.d.ts')

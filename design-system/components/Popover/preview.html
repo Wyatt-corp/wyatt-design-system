@@ -1,0 +1,14 @@
+<!-- @dsCard group="오버레이" height=359 subtitle="필터 묶음, 짧은 설정 창" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="w-stage" style="position:relative">
+<div class="w-ref">참고 shadcn/ui Popover, Radix Popover, Linear 필터</div>
+<div style="height:250px"><div class="w-dd is-open" data-w-dd><button class="w-btn is-outline size-sm" aria-haspopup="dialog" aria-expanded="true"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg>필터 <span class="w-count tone-neutral">2</span></button>
+<div class="w-pop" role="dialog" aria-label="필터"><div class="w-pop-title">필터</div><div class="w-col" style="gap:12px"><div class="w-col" style="gap:6px"><span class="w-field-label">권역</span><label class="w-choice"><input type="checkbox" class="w-check" checked> 국내</label><label class="w-choice"><input type="checkbox" class="w-check" checked> 일본</label><label class="w-choice"><input type="checkbox" class="w-check"> 미국</label></div></div>
+<div class="w-pop-foot"><button class="w-btn is-link size-sm">초기화</button><button class="w-btn size-sm">적용</button></div></div></div></div>
+</div>
+<script>Wyatt.init(document.getElementById('root'))</script>
+</body>
+</html>

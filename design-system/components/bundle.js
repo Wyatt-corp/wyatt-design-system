@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"Sheet"},{"name":"Form"},{"name":"Permission"},{"name":"DataStamp"},{"name":"Progress"},{"name":"Popover"},{"name":"Stepper"},{"name":"Kbd"},{"name":"CommandPalette"},{"name":"Print"},{"name":"Slider"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
 /* Wyatt 디자인 시스템 동작. React 없이 data-w-* 속성을 읽어 붙인다: Wyatt.init(root). 화면 앱은 같은 동작을 shadcn/Radix 부품으로 낸다. */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     all(root, '.w-dd.is-open').forEach(function (d) { if (d !== except) { d.classList.remove('is-open'); var t = d.querySelector('[aria-expanded]'); if (t) t.setAttribute('aria-expanded', 'false'); } });
   }
 
-  /* 한 개 고르기 묶음(세그먼트 · 한 개 칩): aria-pressed */
+  /* 한 개 고르기 묶음(세그먼트, 한 개 칩): aria-pressed */
   function pressGroup(root) {
     all(root, '[data-w-single]').forEach(function (g) {
       g.addEventListener('click', function (e) {
@@ -59,7 +59,7 @@
     });
   }
 
-  /* 드롭다운 · 선택 상자 · 날짜 고르기 공통 열고 닫기 */
+  /* 드롭다운, 선택 상자, 날짜 고르기 공통 열고 닫기 */
   /* Combobox: data-w-combo 안의 input 으로 .w-combo-opt 를 거르고, 고르면 .w-combo-value 로 바꾼다 */
   function combos(root) {
     all(root, '[data-w-combo]').forEach(function (box) {
@@ -103,15 +103,15 @@
   }
   /* 아바타 색조: OS person-avatar 와 같은 해시(이름의 문자 코드 ×31 누적, 8로 나눈 나머지) */
   W.avatarTone = function (name) {
-    var h = 0, s = String(name).split(' · ')[0].trim();
+    var h = 0, s = String(name).split(', ')[0].trim();
     for (var i = 0; i < s.length; i++) { var cp = s.codePointAt(i); h = (h * 31 + cp) | 0; if (cp > 0xffff) i++; }
     return Math.abs(h) % 8;
   };
   function avatars(root) {
     all(root, '[data-w-avatar]').forEach(function (el) {
       var n = el.getAttribute('data-w-avatar'); el.setAttribute('data-tone', W.avatarTone(n));
-      if (!el.textContent.trim()) el.textContent = Array.from(n.split(' · ')[0].trim())[0] || '';
-      el.setAttribute('title', n.split(' · ')[0]);
+      if (!el.textContent.trim()) el.textContent = Array.from(n.split(', ')[0].trim())[0] || '';
+      el.setAttribute('title', n.split(', ')[0]);
     });
   }
   /* data-w-replay="선택자": 그 요소의 진입 움직임을 다시 재생한다(미리보기용) */
@@ -123,7 +123,7 @@
       });
     });
   }
-  /* Map: 권역 확대(viewBox 360ms) · 툴팁 · 고르기(표와 같이) */
+  /* Map: 권역 확대(viewBox 360ms), 툴팁, 고르기(표와 같이) */
   function maps(root) {
     all(root, '[data-w-map]').forEach(function (card) {
       var svg = card.querySelector('.w-map'), tip = card.querySelector('.w-map-tip'), frame = card.querySelector('.w-map-frame');
@@ -149,8 +149,8 @@
       function at(p) { var r = p.getBoundingClientRect(), f = frame.getBoundingClientRect(); return [r.left - f.left + r.width / 2, r.top - f.top]; }
       function pick(code) {
         all(svg, 'path.is-selected').forEach(function (p) { p.classList.remove('is-selected'); });
-        all(card, '.w-map-table tr[data-state]').forEach(function (r) { r.removeAttribute('data-state'); });
-        var p = svg.querySelector('path[data-code="' + code + '"]'), row = card.querySelector('.w-map-table tr[data-code="' + code + '"]');
+        all(card, '.w-map-rank [data-state]').forEach(function (r) { r.removeAttribute('data-state'); });
+        var p = svg.querySelector('path[data-code="' + code + '"]'), row = card.querySelector('.w-map-rank [data-code="' + code + '"]');
         if (p) { p.classList.add('is-selected'); p.parentNode.appendChild(p); }
         if (row) row.setAttribute('data-state', 'selected');
       }
@@ -162,13 +162,13 @@
         p.addEventListener('click', function () { pick(p.getAttribute('data-code')); });
         p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.getAttribute('data-code')); } });
       });
-      all(card, '.w-map-table tr[data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); });
+      all(card, '.w-map-rank [data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.getAttribute('data-code')); } }); });
     });
   }
   /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
   function segs(root) {
     all(root, '.w-seg').forEach(function (g) {
-      if (g.querySelector('.w-seg-thumb')) return;
+      if (g.classList.contains('is-plain') || g.querySelector('.w-seg-thumb')) return;
       var thumb = document.createElement('span'); thumb.className = 'w-seg-thumb'; thumb.setAttribute('aria-hidden', 'true');
       g.insertBefore(thumb, g.firstChild); g.classList.add('has-thumb');
       function place(still) {
@@ -222,7 +222,7 @@
       });
     });
   }
-  /* 파일 상자: 끌어 올리면 is-over, Enter · Space 로 파일 고르기 */
+  /* 파일 상자: 끌어 올리면 is-over, Enter, Space 로 파일 고르기 */
   function drops(root) {
     all(root, '[data-w-drop]').forEach(function (d) {
       ['dragenter', 'dragover'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.add('is-over'); }); });
@@ -264,34 +264,72 @@
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(root); all(root, '.w-scrim.is-open').forEach(function (s) { s.classList.remove('is-open'); }); } });
   }
 
-  /* 달력: data-w-cal="2026-12" data-selected="2026-12-09" data-today="2026-12-09" */
+  /* 달력: data-w-cal="2026-12" data-selected="2026-12-09" data-today="2026-12-09"
+     data-mode="day|month|year"(기본 day), data-units="day,month,year" 면 위에 일 / 월 / 년 단위 바꾸기,
+     data-max="2026-12" 면 그 뒤 달, 해는 고를 수 없다 */
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var UNIT = { day: '일', month: '월', year: '년' };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function calendars(root) {
     all(root, '[data-w-cal]').forEach(function (cal) {
       var ym = cal.getAttribute('data-w-cal').split('-');
-      var y = +ym[0], m = +ym[1] - 1;
+      var y = +ym[0], m = +(ym[1] || 1) - 1;
       var sel = cal.getAttribute('data-selected') || '';
       var today = cal.getAttribute('data-today') || '';
+      var mode = cal.getAttribute('data-mode') || 'day';
+      var units = (cal.getAttribute('data-units') || '').split(',').filter(Boolean);
+      var max = cal.getAttribute('data-max') || '';
+      function nav(label) {
+        return '<div class="w-cal-head"><button class="w-btn is-ghost is-icon size-sm" data-nav="-1" aria-label="이전">' + svg('chevronLeft') + '</button><span class="w-num">' + label + '</span><button class="w-btn is-ghost is-icon size-sm" data-nav="1" aria-label="다음">' + svg('chevronRight') + '</button></div>';
+      }
+      function cell(key, text, extra) {
+        var off = max && key.slice(0, max.length) > max;
+        return '<button class="w-cal-day' + (extra || '') + '" data-day="' + key + '" aria-selected="' + (key === sel.slice(0, key.length) && sel.length === key.length) + '"' + (off ? ' disabled' : '') + '>' + text + '</button>';
+      }
       function draw() {
-        var first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
-        var h = '<div class="w-cal-head"><button class="w-btn is-ghost is-icon size-sm" data-nav="-1" aria-label="이전 달">' + svg('chevronLeft') + '</button><span class="w-num">' + y + '년 ' + (m + 1) + '월</span><button class="w-btn is-ghost is-icon size-sm" data-nav="1" aria-label="다음 달">' + svg('chevronRight') + '</button></div><div class="w-cal-grid" role="grid">';
-        DOW.forEach(function (d) { h += '<div class="w-cal-dow">' + d + '</div>'; });
-        for (var i = 0; i < 42; i++) {
-          var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-          var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-          var cls = 'w-cal-day' + (d.getMonth() !== m ? ' is-out' : '') + (key === today ? ' is-today' : '') + (d.getDay() === 0 && d.getMonth() === m ? ' is-sun' : '');
-          h += '<button class="' + cls + '" data-day="' + key + '" aria-selected="' + (key === sel) + '">' + d.getDate() + '</button>';
+        var h = '';
+        if (units.length) {
+          h += '<div class="w-cal-units"><span class="w-cal-title">기간 설정</span><div class="w-seg size-sm" role="group" aria-label="기간 단위">';
+          units.forEach(function (u) { h += '<button data-unit="' + u + '" aria-pressed="' + (u === mode) + '">' + UNIT[u] + '</button>'; });
+          h += '</div></div>';
+        }
+        if (mode === 'month') {
+          h += nav(y + '년') + '<div class="w-cal-grid is-months">';
+          for (var k = 1; k <= 12; k++) h += cell(y + '-' + pad(k), k + '월', (y + '-' + pad(k)) === today.slice(0, 7) ? ' is-today' : '');
+        } else if (mode === 'year') {
+          var y0 = y - (y % 12);
+          h += nav(y0 + '년 – ' + (y0 + 11) + '년') + '<div class="w-cal-grid is-months">';
+          for (var t = y0; t < y0 + 12; t++) h += cell(String(t), t + '년', String(t) === today.slice(0, 4) ? ' is-today' : '');
+        } else {
+          var first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+          h += nav(y + '년 ' + (m + 1) + '월') + '<div class="w-cal-grid" role="grid">';
+          DOW.forEach(function (d) { h += '<div class="w-cal-dow">' + d + '</div>'; });
+          for (var i = 0; i < 42; i++) {
+            var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+            var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            h += cell(key, d.getDate(), (d.getMonth() !== m ? ' is-out' : '') + (key === today ? ' is-today' : '') + (d.getDay() === 0 && d.getMonth() === m ? ' is-sun' : ''));
+          }
         }
         cal.innerHTML = h + '</div>';
       }
       cal.addEventListener('click', function (e) {
-        var nav = e.target.closest('[data-nav]');
-        if (nav) { m += +nav.getAttribute('data-nav'); if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } draw(); return; }
-        var day = e.target.closest('[data-day]'); if (!day) return;
+        e.stopPropagation();
+        var u = e.target.closest('[data-unit]');
+        if (u) { mode = u.getAttribute('data-unit'); draw(); return; }
+        var nv = e.target.closest('[data-nav]');
+        if (nv) {
+          var step = +nv.getAttribute('data-nav');
+          if (mode === 'month') y += step; else if (mode === 'year') y += step * 12;
+          else { m += step; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } }
+          draw(); return;
+        }
+        var day = e.target.closest('[data-day]'); if (!day || day.disabled) return;
         sel = day.getAttribute('data-day'); draw();
         var dd = cal.closest('[data-w-dd]');
-        if (dd) { var v = dd.querySelector('.w-select-value'); v.textContent = sel.replace(/-/g, '. ').replace(/$/, '.'); v.classList.remove('is-placeholder'); dd.classList.remove('is-open'); }
+        if (dd) {
+          var p = sel.split('-'), txt = p.length === 3 ? p.join('. ') + '.' : p.length === 2 ? p[0] + '년 ' + (+p[1]) + '월' : p[0] + '년';
+          var v = dd.querySelector('.w-select-value'); v.textContent = txt; v.classList.remove('is-placeholder'); dd.classList.remove('is-open');
+        }
       });
       draw();
     });
@@ -318,35 +356,91 @@
     });
   }
 
-  /* 목차: data-w-toc 의 a[href="#id"] 와 스크롤 칸(data-w-scroll)의 section */
+  /* 목차(본문 위 가로): data-w-toc 의 a[href="#id"] 와 스크롤 칸(data-w-scroll)의 section.
+     머리(.w-doc-head)가 위에 붙어 있으니 그 높이만큼 아래에서 구역을 잰다. */
   function tocs(root) {
     all(root, '[data-w-toc]').forEach(function (toc) {
       var scroller = root.querySelector('[data-w-scroll]') || document.scrollingElement;
+      var head = toc.closest('.w-doc-head') || toc;
       var links = all(toc, 'a[href^="#"]');
+      function topOf() { return scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top; }
+      function line() { return head.getBoundingClientRect().bottom + 8; }
       function spy() {
-        var top = scroller.getBoundingClientRect ? scroller.getBoundingClientRect().top : 0, cur = links[0];
-        links.forEach(function (a) { var s = root.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top - top <= 48) cur = a; });
+        var y = line(), cur = links[0];
+        links.forEach(function (a) { var s = root.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top <= y + 40) cur = a; });
         if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) cur = links[links.length - 1];
         links.forEach(function (a) { a.setAttribute('aria-current', a === cur ? 'true' : 'false'); });
+        var l = cur.offsetLeft, r = l + cur.offsetWidth;
+        if (l < toc.scrollLeft) toc.scrollLeft = l - 16; else if (r > toc.scrollLeft + toc.clientWidth) toc.scrollLeft = r - toc.clientWidth + 16;
       }
       links.forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault(); var s = root.querySelector(a.getAttribute('href')); if (!s) return;
-          scroller.scrollTo({ top: s.offsetTop - 8, behavior: 'smooth' });
+          var to = scroller.scrollTop + s.getBoundingClientRect().top - topOf() - (head.getBoundingClientRect().bottom - topOf()) - 4;
+          scroller.scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          if (history.replaceState && scroller === document.scrollingElement) history.replaceState(null, '', a.getAttribute('href'));
         });
       });
-      scroller.addEventListener('scroll', spy, { passive: true }); spy();
+      (scroller === document.scrollingElement ? window : scroller).addEventListener('scroll', spy, { passive: true }); spy();
+    });
+  }
+
+
+  /* 표의 펼치는 행(▸ → ▾) */
+  function groups(root) {
+    all(root, '.w-table .is-group').forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+    });
+  }
+
+  /* 기간 열 접기(분기 ▸ 월) */
+  function quarters(root) {
+    all(root, '.w-table .is-quarter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.closest('table'), q = b.getAttribute('data-q'), open = (t.getAttribute('data-open') || '').split(' ').filter(Boolean), i = open.indexOf(q);
+        if (i < 0) open.push(q); else open.splice(i, 1);
+        t.setAttribute('data-open', open.join(' ')); b.setAttribute('aria-expanded', i < 0 ? 'true' : 'false');
+      });
+    });
+  }
+
+  /* 슬라이더 ↔ 숫자 칸 */
+  function sliders(root) {
+    all(root, '[data-w-slider]').forEach(function (s) {
+      var r = s.querySelector('input[type=range]'), n = s.querySelector('.w-input'), out = s.querySelector('.w-slider-out');
+      function set(v) { v = Math.max(+r.min, Math.min(+r.max, +v || 0)); r.value = v; n.value = v; r.style.setProperty('--p', ((v - r.min) / (r.max - r.min) * 100) + '%'); if (out) out.textContent = Math.round(1500 * (0.52 - v / 100) - 315 + 286).toLocaleString('en-US'); }
+      r.addEventListener('input', function () { set(r.value); }); n.addEventListener('change', function () { set(n.value); }); set(r.value);
+    });
+  }
+  /* 명령 창 거르기, 화살표 */
+  function cmds(root) {
+    all(root, '[data-w-cmd]').forEach(function (c) {
+      var inp = c.querySelector('input'), items = all(c, '.w-cmd-item'), empty = c.querySelector('.w-cmd-empty');
+      function vis() { return items.filter(function (i) { return !i.hidden; }); }
+      function pick(it) { items.forEach(function (i) { i.setAttribute('aria-selected', i === it ? 'true' : 'false'); }); }
+      inp.addEventListener('input', function () {
+        var q = inp.value.trim().toLowerCase();
+        items.forEach(function (i) { i.hidden = q && i.textContent.toLowerCase().indexOf(q) < 0; });
+        all(c, '.w-cmd-group').forEach(function (g) { g.hidden = !all(g, '.w-cmd-item').some(function (i) { return !i.hidden; }); });
+        empty.hidden = vis().length > 0; pick(vis()[0]);
+      });
+      inp.addEventListener('keydown', function (e) {
+        var v = vis(), k = v.indexOf(c.querySelector('.w-cmd-item[aria-selected=true]'));
+        if (e.key === 'ArrowDown') { e.preventDefault(); pick(v[Math.min(k + 1, v.length - 1)]); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); pick(v[Math.max(k - 1, 0)]); }
+      });
+      items.forEach(function (i) { i.addEventListener('mouseenter', function () { pick(i); }); });
     });
   }
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root); groups(root); quarters(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };
 
-  /* 숫자 표기: 부호 · 화살표(▲ 늘었다 · ▼ 줄었다)를 늘 붙인다. 빼기는 유니코드 마이너스(−) */
+  /* 숫자 표기: 부호, 화살표(▲ 늘었다, ▼ 줄었다)를 늘 붙인다. 빼기는 유니코드 마이너스(−) */
   W.delta = function (n, unit, digits) {
     if (n == null || isNaN(n)) return { cls: 'is-flat', text: '—' };
     var d = digits == null ? 1 : digits, abs = Math.abs(n).toFixed(d);

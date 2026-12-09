@@ -6,4 +6,4 @@
 - 영역: Spinner + "손익 데이터를 불러오고 있습니다".
 - 화면이 직접 회전 아이콘을 돌리지 않는다(이 부품을 쓴다).
 
-**참고한 디자인** `shadcn/ui Spinner`
+참고한 디자인: shadcn/ui Spinner
