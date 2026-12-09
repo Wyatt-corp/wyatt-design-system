@@ -18,6 +18,8 @@
   
 --border:oklch(0.922 0 0);
   
+--card-border:oklch(0.87 0 0);
+  
 --input:oklch(0.922 0 0);
   
 --ring:oklch(0.556 0 0);
@@ -82,9 +84,9 @@
   
 --signal-blue:#1e6fd9;
   
---chart-1:#3f78e6;
+--chart-1:#81988a;
   
---chart-2:#8ccfab;
+--chart-2:#3f78e6;
   
 --chart-3:#eba366;
   
@@ -98,29 +100,29 @@
   
 --chart-grid:oklch(0.922 0 0);
   
---chart-year-past:#ccd3db;
+--chart-rank-1:#4f6858;
   
---chart-year-prev:#8e949c;
+--chart-rank-2:#81988a;
   
---chart-year-current:#2f3439;
+--chart-rank-3:#b3c2b8;
   
---chart-year-next:#6b7280;
+--chart-rank-rest:#d4d8db;
   
---chart-share-1:#2f3439;
+--chart-share-1:#4f6858;
   
---chart-share-2:#4b5563;
+--chart-share-2:#66806f;
   
---chart-share-3:#6b7280;
+--chart-share-3:#81988a;
   
---chart-share-4:#8e949c;
+--chart-share-4:#97aa9d;
   
---chart-share-5:#a3abb6;
+--chart-share-5:#adbdb2;
   
---chart-share-6:#b9bfc8;
+--chart-share-6:#c5d0c9;
   
---chart-share-7:#cfd3d9;
+--chart-share-7:#d6ded9;
   
---chart-share-8:#dde1e6;
+--chart-share-8:#e5eae7;
   
 --brand-unove:#1b253f;
   

@@ -355,6 +355,17 @@
     });
   }
 
+  /* 기간 열 접기(분기 ▸ 월) */
+  function quarters(root) {
+    all(root, '.w-table .is-quarter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.closest('table'), q = b.getAttribute('data-q'), open = (t.getAttribute('data-open') || '').split(' ').filter(Boolean), i = open.indexOf(q);
+        if (i < 0) open.push(q); else open.splice(i, 1);
+        t.setAttribute('data-open', open.join(' ')); b.setAttribute('aria-expanded', i < 0 ? 'true' : 'false');
+      });
+    });
+  }
+
   /* 슬라이더 ↔ 숫자 칸 */
   function sliders(root) {
     all(root, '[data-w-slider]').forEach(function (s) {
@@ -386,7 +397,7 @@
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root); groups(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root); groups(root); quarters(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };

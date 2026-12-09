@@ -195,11 +195,11 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-delta.is-chip.is-flat { background: var(--muted); }
 
 /* 카드 · KPI */
-.w-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--card-head-gap); }
+.w-card { border: 1px solid var(--card-border); border-radius: var(--radius-lg); background: var(--background); padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--card-head-gap); }
 .w-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .w-card-title { margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm); font-weight: var(--weight-bold); display: flex; align-items: baseline; gap: var(--space-2); }
 .w-card-title small { font-size: var(--text-body-sm); font-weight: var(--weight-regular); color: var(--muted-foreground); }
-.w-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); }
+.w-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--card-border); border-radius: var(--radius-lg); background: var(--background); }
 .w-kpi { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: 4px; }
 .w-kpi + .w-kpi { box-shadow: inset 1px 0 0 var(--border); }
 .w-kpi-name { font-size: var(--text-body-sm); line-height: var(--leading-body-sm); color: var(--muted-foreground); font-weight: var(--weight-medium); }
@@ -303,9 +303,11 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-toc a[aria-current='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--foreground); }
 .w-toc a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); border-radius: var(--radius-sm); }
 .w-toc-tools { flex: none; margin-left: auto; display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-4); }
-.w-doc section { padding: var(--space-8) 0; border-top: 1px solid var(--border); scroll-margin-top: var(--doc-head-height, 112px); }
-.w-doc section:first-child { border-top: 0; padding-top: var(--space-6); }
-.w-doc section h2 { margin: 0 0 var(--space-4); font-size: var(--text-heading-md); line-height: var(--leading-heading-md); font-weight: var(--weight-bold); }
+.w-doc section { padding: var(--space-10, 40px) 0; border-top: 1px solid var(--card-border); }
+.w-doc section:first-child { border-top: 0; padding-top: var(--space-5); }
+.w-doc section > h2 { margin: 0 0 var(--space-2); font-size: var(--text-heading-lg); line-height: var(--leading-heading-lg); font-weight: var(--weight-bold); }
+.w-doc section > :not(h2) { margin-left: var(--space-4); }
+.w-doc section > :not(h2) + :not(h2) { margin-top: var(--space-3); }
 
 /* 페이지 번호 */
 .w-pager { display: flex; align-items: center; gap: 4px; }
@@ -668,3 +670,12 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--foreground)
 /* AI 표시 */
 .w-card.is-ai { border: 1.5px solid transparent; background: linear-gradient(135deg, var(--ai-tint-start), var(--ai-tint-end)) padding-box, linear-gradient(135deg, var(--ai-border-start), var(--ai-border-end)) border-box; box-shadow: var(--shadow-ai-glow); }
 .w-ai-badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--ai-badge-start), var(--ai-badge-end)); color: var(--foreground); font-size: var(--text-body-sm); font-weight: var(--weight-medium); }
+
+/* 기간 열 접기: 분기 머리를 누르면 그 분기의 달이 펼쳐진다 */
+.w-table [data-month] { display: none; }
+.w-table[data-open~='1'] [data-month='1'], .w-table[data-open~='2'] [data-month='2'], .w-table[data-open~='3'] [data-month='3'], .w-table[data-open~='4'] [data-month='4'] { display: table-cell; }
+.w-table th[data-month], .w-table td[data-month] { color: var(--muted-foreground); }
+.w-table .is-quarter { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.w-table .is-quarter svg { width: 14px; height: 14px; transition: transform var(--duration-fast); }
+.w-table .is-quarter[aria-expanded='true'] svg { transform: rotate(90deg); }
+.w-table .is-quarter:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); border-radius: var(--radius-sm); }

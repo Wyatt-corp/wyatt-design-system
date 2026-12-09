@@ -206,7 +206,7 @@ def _tok(name):
 _series = [f'chart-{i}' for i in range(1, 7)]
 _share = [f'chart-share-{i}' for i in range(1, 9)]
 _font = t['type']['families']['sans']
-_vals = {n: _tok(n) for n in _series + _share + ['chart-compare', 'chart-grid', 'chart-year-past', 'chart-year-prev', 'chart-year-current', 'chart-year-next', 'up', 'down', 'foreground', 'muted-foreground', 'border', 'muted', 'background', 'destructive']}
+_vals = {n: _tok(n) for n in _series + _share + ['chart-compare', 'chart-grid', 'chart-rank-1', 'chart-rank-2', 'chart-rank-3', 'chart-rank-rest', 'up', 'down', 'foreground', 'muted-foreground', 'border', 'muted', 'background', 'destructive']}
 J = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
 theme = f'''// Wyatt 차트 테마 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py
 // 화면 차트 = Recharts(shadcn/ui Chart), AI · 사용자 차트 = Vega-Lite. 그려지는 애니메이션은 끈다.
@@ -215,7 +215,7 @@ theme = f'''// Wyatt 차트 테마 — design-system/tokens.json 에서 만든 �
 export const chartColors = {J({
   'series': [f'var(--{n})' for n in _series],
   'compare': 'var(--chart-compare)', 'grid': 'var(--chart-grid)', 'up': 'var(--up)', 'down': 'var(--down)',
-  'year': {'past': 'var(--chart-year-past)', 'prev': 'var(--chart-year-prev)', 'current': 'var(--chart-year-current)', 'next': 'var(--chart-year-next)'},
+  'rank': {'1': 'var(--chart-rank-1)', '2': 'var(--chart-rank-2)', '3': 'var(--chart-rank-3)', 'rest': 'var(--chart-rank-rest)'},
   'share': [f'var(--{n})' for n in _share],
 })}
 

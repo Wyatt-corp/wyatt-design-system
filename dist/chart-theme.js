@@ -15,11 +15,11 @@ export const chartColors = {
   "grid": "var(--chart-grid)",
   "up": "var(--up)",
   "down": "var(--down)",
-  "year": {
-    "past": "var(--chart-year-past)",
-    "prev": "var(--chart-year-prev)",
-    "current": "var(--chart-year-current)",
-    "next": "var(--chart-year-next)"
+  "rank": {
+    "1": "var(--chart-rank-1)",
+    "2": "var(--chart-rank-2)",
+    "3": "var(--chart-rank-3)",
+    "rest": "var(--chart-rank-rest)"
   },
   "share": [
     "var(--chart-share-1)",
@@ -35,26 +35,26 @@ export const chartColors = {
 
 /** 값 그대로(canvas · Vega-Lite · 엑셀 내보내기처럼 CSS 변수를 못 읽는 곳). */
 export const chartValues = {
-  "chart-1": "#3f78e6",
-  "chart-2": "#8ccfab",
+  "chart-1": "#81988a",
+  "chart-2": "#3f78e6",
   "chart-3": "#eba366",
   "chart-4": "#8aaee6",
   "chart-5": "#a690e3",
   "chart-6": "#e597b8",
-  "chart-share-1": "#2f3439",
-  "chart-share-2": "#4b5563",
-  "chart-share-3": "#6b7280",
-  "chart-share-4": "#8e949c",
-  "chart-share-5": "#a3abb6",
-  "chart-share-6": "#b9bfc8",
-  "chart-share-7": "#cfd3d9",
-  "chart-share-8": "#dde1e6",
+  "chart-share-1": "#4f6858",
+  "chart-share-2": "#66806f",
+  "chart-share-3": "#81988a",
+  "chart-share-4": "#97aa9d",
+  "chart-share-5": "#adbdb2",
+  "chart-share-6": "#c5d0c9",
+  "chart-share-7": "#d6ded9",
+  "chart-share-8": "#e5eae7",
   "chart-compare": "#b6bec7",
   "chart-grid": "oklch(0.922 0 0)",
-  "chart-year-past": "#ccd3db",
-  "chart-year-prev": "#8e949c",
-  "chart-year-current": "#2f3439",
-  "chart-year-next": "#6b7280",
+  "chart-rank-1": "#4f6858",
+  "chart-rank-2": "#81988a",
+  "chart-rank-3": "#b3c2b8",
+  "chart-rank-rest": "#d4d8db",
   "up": "#dc2626",
   "down": "#2563eb",
   "foreground": "oklch(0.145 0 0)",
@@ -143,22 +143,22 @@ export const vegaLiteConfig = {
   },
   "range": {
     "category": [
+      "#81988a",
       "#3f78e6",
-      "#8ccfab",
       "#eba366",
       "#8aaee6",
       "#a690e3",
       "#e597b8"
     ],
     "ordinal": [
-      "#2f3439",
-      "#4b5563",
-      "#6b7280",
-      "#8e949c",
-      "#a3abb6",
-      "#b9bfc8",
-      "#cfd3d9",
-      "#dde1e6"
+      "#4f6858",
+      "#66806f",
+      "#81988a",
+      "#97aa9d",
+      "#adbdb2",
+      "#c5d0c9",
+      "#d6ded9",
+      "#e5eae7"
     ],
     "diverging": [
       "#2563eb",

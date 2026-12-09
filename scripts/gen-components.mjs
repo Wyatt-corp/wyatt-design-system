@@ -467,7 +467,7 @@ ${refLine(['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'])}`,
 </div>`, { gray: true })
 
 add('Card', '데이터 표시', 230, '내용 묶음 상자', ['shadcn/ui Card', 'WOS 한 변 테두리 금지'],
-`차트 · 표 · 목록 하나를 담는 상자. 네 변 1px border · radius-lg · 안쪽 20 · 회색 페이지 바탕(surface-page) 위 흰 바탕.
+`차트 · 표 · 목록 하나를 담는 상자. 네 변 1px **\`card-border\`**(\`border\` 보다 한 단계 진한 회색, 2026-12-09) · radius-lg · 안쪽 20 · 회색 페이지 바탕(surface-page) 위 흰 바탕.
 
 - 머리: 제목(heading-sm 17) + 옆 흐린 설명(단위 · 기준) + 오른쪽 동작(SegmentedControl · 더 보기).
 - 강조는 아이콘 · 배지 · 제목 · 상자 전체의 옅은 상태 바탕으로. **한 변만 다른 테두리**(왼쪽 색 막대 · 위쪽 두꺼운 선)는 쓰지 않는다.
@@ -478,7 +478,7 @@ ${refLine(['shadcn/ui Card', 'WOS 한 변 테두리 금지'])}`,
 <div style="display:flex;height:10px;border-radius:3px;overflow:hidden"><i style="flex:60;background:var(--chart-share-1)"></i><i style="flex:30;background:var(--chart-share-4)"></i><i style="flex:10;background:var(--chart-share-7)"></i></div>
 <div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-share-1)"></i>브랜드 A 900</span><span><i class="w-swatch" style="background:var(--chart-share-4)"></i>브랜드 B 450</span><span><i class="w-swatch" style="background:var(--chart-share-7)"></i>브랜드 C 150</span></div></div>`, { gray: true })
 
-add('Table', '데이터 표시', 1219, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
+add('Table', '데이터 표시', 1437, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
 `행과 열로 보는 데이터. 모양은 **W-BMS 경영 현황 표**와 같다(2026-12-09 결정). **표 글자는 15**, 보조 줄(YoY 등)만 13. 밀도는 행 높이로만 고른다: 기본 행 46, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 38). 표 칸에 글자 크기를 직접 붙이지 않는다.
 
 **머리글(모든 표가 같다, 밀도와 관계없음)**
@@ -496,6 +496,11 @@ add('Table', '데이터 표시', 1219, '데이터 표', ['shadcn/ui Table', 'Tan
 - 값이 없으면 \`—\` 를 옅게(\`is-empty\`). 0 과 구분한다.
 - 고른 행 · 고른 열(이번 해)은 무채색 muted 바탕. 초록으로 칠하지 않는다.
 - **카드 안 표**: 카드 제목(+ 단위) 바로 아래, 테두리 없이(\`w-table-wrap is-plain\`). 접을 수 있는 표는 제목 앞 ▾ 로 접는다(Collapsible).
+
+**기간 열: 분기로 접고 월로 펼친다(2026-12-09)**
+- 12개월이 넘는 기간 표는 처음에 **분기 열**(1Q ~ 4Q + 연간)로 보인다. 분기 머리 앞 ▸ 를 누르면 그 분기의 3개월 열이 분기 열 왼쪽에 펼쳐지고(흐린 글자), 다시 누르면 접힌다. 여러 분기를 함께 펼칠 수 있다.
+- 펼친 분기는 주소에 남긴다(\`?open=1,3\`). 엑셀 내보내기는 펼침과 관계없이 월 · 분기를 모두 담는다.
+- 같은 데이터를 차트로 볼 때는 카드 오른쪽 SegmentedControl \`월별 | 분기별\` 로 바꾼다.
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
 - 행이 없으면 EmptyState, 불러오는 중이면 Skeleton 행.
 
@@ -529,17 +534,18 @@ ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 <tr class="is-total"><td>영업이익 (억)</td><td class="is-num">35</td><td class="is-num">24</td><td class="is-num">−1</td><td class="is-num">17</td><td class="is-num">24</td><td class="is-num">44</td></tr>
 <tr class="is-sub"><td>YoY</td><td class="is-num">+218.3%</td><td class="is-num">+29.6%</td><td class="is-num is-empty">—</td><td class="is-num is-empty">—</td><td class="is-num">+304.5%</td><td class="is-num is-empty">—</td></tr>
 </tbody></table></div></div>
+<div class="w-card"><div class="w-card-head"><h3 class="w-card-title">’27 월별 계획<small>단위 억 · 분기 머리를 누르면 월이 펼쳐집니다 · 지어낸 값</small></h3></div><div class="w-table-wrap is-plain"><table class="w-table" data-density="compact" data-open="1"><thead><tr><th>항목</th><th class="is-num" data-month="1">1월</th><th class="is-num" data-month="1">2월</th><th class="is-num" data-month="1">3월</th><th class="is-num"><button class="is-quarter" data-q="1" aria-expanded="true">${I('chevronRight')}1Q</button></th><th class="is-num" data-month="2">4월</th><th class="is-num" data-month="2">5월</th><th class="is-num" data-month="2">6월</th><th class="is-num"><button class="is-quarter" data-q="2" aria-expanded="false">${I('chevronRight')}2Q</button></th><th class="is-num" data-month="3">7월</th><th class="is-num" data-month="3">8월</th><th class="is-num" data-month="3">9월</th><th class="is-num"><button class="is-quarter" data-q="3" aria-expanded="false">${I('chevronRight')}3Q</button></th><th class="is-num" data-month="4">10월</th><th class="is-num" data-month="4">11월</th><th class="is-num" data-month="4">12월</th><th class="is-num"><button class="is-quarter" data-q="4" aria-expanded="false">${I('chevronRight')}4Q</button></th><th class="is-num">연간</th></tr></thead><tbody><tr class="is-total"><td>매출</td><td class="is-num" data-month="1">80</td><td class="is-num" data-month="1">95</td><td class="is-num" data-month="1">110</td><td class="is-num">285</td><td class="is-num" data-month="2">120</td><td class="is-num" data-month="2">118</td><td class="is-num" data-month="2">130</td><td class="is-num">368</td><td class="is-num" data-month="3">140</td><td class="is-num" data-month="3">150</td><td class="is-num" data-month="3">160</td><td class="is-num">450</td><td class="is-num" data-month="4">170</td><td class="is-num" data-month="4">180</td><td class="is-num" data-month="4">200</td><td class="is-num">550</td><td class="is-num">1,653</td></tr><tr><td>영업이익</td><td class="is-num" data-month="1">2</td><td class="is-num" data-month="1">4</td><td class="is-num" data-month="1">5</td><td class="is-num">11</td><td class="is-num" data-month="2">6</td><td class="is-num" data-month="2">6</td><td class="is-num" data-month="2">8</td><td class="is-num">20</td><td class="is-num" data-month="3">9</td><td class="is-num" data-month="3">10</td><td class="is-num" data-month="3">12</td><td class="is-num">31</td><td class="is-num" data-month="4">13</td><td class="is-num" data-month="4">15</td><td class="is-num" data-month="4">18</td><td class="is-num">46</td><td class="is-num">108</td></tr></tbody></table></div></div>
 <div class="w-blocks"><div class="w-table-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-sm" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
 <div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드 · 나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
 ${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
 </tbody></table></div><div class="w-label">조밀한 표(글자 15 · 행 38) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
 
-const bars = [['’23', 500, 'past'], ['’24', 700, 'past'], ['’25', 900, 'past'], ['’26(E)', 1200, 'prev'], ['’27(T)', 1500, 'current'], ['’28(T)', 1900, 'next']]
+const bars = [['’23', 500, 'rest'], ['’24', 700, 'rest'], ['’25', 900, 'rest'], ['’26(E)', 1200, '3'], ['’27(T)', 1500, '1'], ['’28(T)', 1900, '2']]
 const barSvg = (() => {
   const W = 520, H = 200, top = 24, base = 170, max = 4000, bw = 44, gap = (W - 40 - bars.length * bw) / bars.length
   let s = `<svg class="w-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 매출 막대 차트">`
   for (const v of [0, 2000, 4000]) { const y = base - (v / max) * (base - top); s += `<line class="grid" x1="40" x2="${W}" y1="${y}" y2="${y}"/><text x="32" y="${y + 4}" text-anchor="end">${v.toLocaleString()}</text>` }
-  bars.forEach(([l, v, k], i) => { const x = 40 + gap / 2 + i * (bw + gap), h = (v / max) * (base - top); if (k === 'current') s += `<rect x="${x - gap / 2 + 4}" y="${top - 8}" width="${bw + gap - 8}" height="${base - top + 8}" fill="var(--muted)"/>`; s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="2" fill="var(--chart-year-${k})"/><text class="val" x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle">${v.toLocaleString()}</text><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle"${k === 'current' ? ' style="fill:var(--foreground);font-weight:653"' : ''}>${l}</text>` })
+  bars.forEach(([l, v, k], i) => { const x = 40 + gap / 2 + i * (bw + gap), h = (v / max) * (base - top); if (k === '1') s += `<rect x="${x - gap / 2 + 4}" y="${top - 8}" width="${bw + gap - 8}" height="${base - top + 8}" fill="var(--muted)"/>`; s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="2" fill="var(--chart-rank-${k})"/><text class="val" x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle">${v.toLocaleString()}</text><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle"${k === '1' ? ' style="fill:var(--foreground);font-weight:653"' : ''}>${l}</text>` })
   return s + '</svg>'
 })()
 const lineSvg = (() => {
@@ -585,9 +591,21 @@ ${refLine(['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비�
 add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'],
 `차트 색은 세 벌이다. 화면이 색 값을 직접 쓰지 않고 토큰만 쓴다.
 
-1. **분류색** \`chart-1\` ~ \`chart-6\`: 서로 다른 계열(브랜드 · 채널 · 나라). 순서대로 쓰고, 7번째부터는 1번부터 다시 쓰되 **점선**으로 구분한다. 계열이 하나면 chart-1.
-2. **연도 단계** \`chart-year-past\` · \`prev\` · \`current\` · \`next\`: 연도 막대. 이번 계획 해(’27(T))가 가장 진하고, 고른 해 뒤에는 muted 띠.
-3. **구성 회색** \`chart-share-1\` ~ \`8\`: 쌓인 막대 · 비중처럼 "나눈 몫"은 무채색 단계로, 큰 항목이 진하다.
+**기준색은 세이지 그린**(\`chart-1\` #81988a, W-BMS 지도 색, 2026-12-09 결정). 막대 · 선 · 폭포 · 지도 · 순위 막대의 기본 칠이다. 차트를 검정 · 진회색으로 칠하지 않는다. 브랜드 초록(#00a055)은 버튼 · 성공 표시 전용이라 차트에 쓰지 않는다.
+
+1. **분류색** \`chart-1\` ~ \`chart-6\`(세이지 · 파랑 · 주황 · 옅은 파랑 · 보라 · 분홍): 서로 다른 계열(브랜드 · 채널 · 나라). 순서대로 쓰고, 7번째부터는 1번부터 다시 쓰되 **점선**으로 구분한다. 계열이 하나면 chart-1.
+2. **연도 중요도** \`chart-rank-1\` · \`2\` · \`3\` · \`rest\`: 연도 막대 · 연도 선. 중요한 해일수록 진한 세이지, 그 밖의 해는 회색이라 주요 색이 잘 보인다. 1순위 해 뒤에는 muted 띠, 눈금 글자도 굵게.
+3. **구성 세이지** \`chart-share-1\` ~ \`8\`: 쌓인 막대 · 비중처럼 "나눈 몫"은 세이지 단계로, 큰 항목이 진하다.
+
+**연도 중요도 순서(매출 트렌드 · 사업계획)**
+
+| 기준 시점 | 1순위(가장 진함) | 2순위 | 3순위 | 회색 |
+|---|---|---|---|---|
+| **10 ~ 12월**(다음 해 계획을 세우는 때) | 내년 | 내후년 | 올해 | 그 밖의 해 |
+| **1 ~ 9월**(올해 계획을 집행하는 때) | 올해 | 내년 | 내후년 | 그 밖의 해 |
+
+- 바뀌는 달은 \`plan-switch-month\`(10)로 정하고, 화면은 오늘 날짜로 고른다. 사업계획 화면처럼 "어느 해 계획인지"가 정해진 화면은 그 계획 해를 1순위로 고정한다.
+- 순서는 색 진하기로만 보인다. 1순위는 막대 위 값 라벨 · 선 두께 2.5, 2 · 3순위는 2, 회색 해는 1.5 · 라벨 없음.
 
 - 비교 · 기준(전년 · 목표선)은 \`chart-compare\` 점선. 격자선은 \`chart-grid\` 1px.
 - 증감이 함께 나오는 차트에서 빨강 · 파랑 계열 색을 분류색으로 쓰지 않는다(up · down 과 헷갈린다). 적자 막대만 빨강 단계.
@@ -634,7 +652,7 @@ vegaEmbed(el, spec, { config: vegaLiteConfig, actions: false })
 
 ${refLine(['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'])}`,
 `<div class="w-palette">${['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6', 'chart-compare'].map((n) => `<div><i style="background:var(--${n})"></i>${n}</div>`).join('')}</div>
-<div class="w-palette">${['chart-year-past', 'chart-year-prev', 'chart-year-current', 'chart-year-next'].map((n) => `<div><i style="background:var(--${n})"></i>${n.replace('chart-', '')}</div>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<div><i style="background:var(--chart-share-${n})"></i>share-${n}</div>`).join('')}</div>
+<div class="w-palette">${['chart-rank-1', 'chart-rank-2', 'chart-rank-3', 'chart-rank-rest'].map((n) => `<div><i style="background:var(--${n})"></i>${n.replace('chart-', '')}</div>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<div><i style="background:var(--chart-share-${n})"></i>share-${n}</div>`).join('')}</div>
 <div class="w-row" style="gap:16px;align-items:stretch"><div class="w-card" style="flex:1;min-width:300px"><div class="w-card-head"><h3 class="w-card-title">연도별 매출<small>단위 억원</small></h3></div>${barSvg}</div>
 <div class="w-card" style="flex:1;min-width:300px"><div class="w-card-head"><h3 class="w-card-title">채널별 추이<small>단위 억원</small></h3></div><div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-1)"></i>자사몰</span><span><i class="w-swatch" style="background:var(--chart-2)"></i>올리브영</span><span><i class="w-swatch" style="background:var(--chart-3)"></i>쿠팡</span><span><i class="w-swatch" style="background:var(--chart-compare)"></i>전년</span></div>${lineSvg}</div></div>
 <div class="w-row" style="gap:16px;align-items:flex-start"><div class="w-chart-tip"><b>’27(T)</b><span><i style="background:var(--chart-1)"></i>자사몰<em>620</em></span><span><i style="background:var(--chart-2)"></i>올리브영<em>480</em></span><span><i style="background:var(--chart-3)"></i>쿠팡<em>400</em></span><span class="is-sum">합계<em>1,500억 <span class="w-delta is-up">+25%</span></em></span></div><span class="w-label">툴팁 견본: 머리 = x 값, 줄마다 색 점 · 이름 · 값(오른쪽), 증감은 마지막 줄.</span></div>`, { gray: true })
@@ -1097,6 +1115,7 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 - **셸 사이드바**: 상단바 맨 앞(로고 왼쪽). 단축키 ⌘B(Windows Ctrl+B). 접으면 아이콘 줄 72. 폭 1024 미만에서는 같은 자리가 ☰(\`Menu\`)로 바뀌어 서랍을 연다.
 - **앱 사이드바**: 사이드바 머리 줄(앱 · 영역 이름) **오른쪽 끝**. 접으면 폭 52 줄로 줄고, 버튼은 **같은 높이 · 같은 자리**에 남는다(버튼이 옮겨 다니지 않게). 본문 머리에 펼치기 버튼을 따로 두지 않는다.
 - 접고 편 상태는 사람마다 기억한다(브라우저 저장). OS 안에 넣은 앱도 앱 사이드바 버튼 규칙을 그대로 쓴다.
+- **보고서형 화면**(가로 목차가 있는 화면: 경영 현황 · 사업계획)은 넓게 읽도록 **앱 사이드바를 접은 채로 연다**. 사람이 펼치면 그 상태를 기억한다. 셸 사이드바는 그대로 둔다.
 
 ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'])}`,
 `<div style="padding:12px 16px 8px">${ref("shadcn/ui Sidebar","WOS 메뉴 밀도 B 안 2026-11-10","Wyatt 2026-12-09 사이드바 두 종류").replace(/^/,"")}</div><div style="display:flex;height:400px;border-top:1px solid var(--border)"><div class="w-side" style="width:200px"><div class="w-side-head">${I('chart', 'w-ico-md')}BM</div>
@@ -1136,7 +1155,10 @@ add('TableOfContents', '내비게이션', 620, '한 페이지 + 본문 위 가�
 - **자리**: PageHeader **바로 아래 가로 한 줄**. 머리(제목 + 목차)가 함께 화면 위에 붙어 스크롤을 따라온다(sticky, 바탕 \`surface-page\`). 오른쪽 열 · 화면 세로 가운데 · 왼쪽 메뉴 아래에는 두지 않는다.
 - **모양**: 밑줄 탭과 같다. 높이 40 · 글자 15 medium · 흐린 글자 · 아래 1px \`border\`. 지금 읽는 구역은 전경색 + 아래 2px 전경색 선.
 - **오른쪽 끝**(\`w-toc-tools\`): 화면 전체에 걸리는 기간 · 기준 도구(SegmentedControl · 날짜 · 변경 알림)를 목차와 같은 줄에 둔다. 구역 하나에만 걸리는 도구는 그 구역 안에.
-- **구역**: 구역 사이 1px \`border\` 선 + 위아래 32, 제목 heading-md. 구역 안 탭(관리손익 / 결산손익 같은)은 그 구역 안의 Tabs 로 따로.
+- **구역 나누기(2026-12-09)**: 구역끼리는 확실히 떨어져 보이고, 제목과 본문은 붙어 보이게 한다.
+  - 구역 사이: 1px \`card-border\` 선 + 위아래 40. 구역 제목은 heading-lg(26).
+  - 제목 → 본문 간격은 8(최소). 제목 아래 내용(카드 · 표 · 글)은 **왼쪽으로 16 들여 쓴다**. 제목이 들여 쓴 본문보다 왼쪽에 나와 구역의 시작이 보인다.
+  - 구역 안 탭(관리손익 / 결산손익 같은)은 그 구역 안의 Tabs 로 따로.
 - **동작**: 스크롤하면 지금 구역을 표시(스크롤 스파이), 누르면 머리 바로 아래로 부드럽게 이동하고 주소에 \`#구역\` 을 남긴다. 동작 줄이기면 바로 이동.
 - **좁은 화면**: 목차가 넘치면 가로로 스크롤(스크롤 막대 숨김)하고, 지금 구역이 늘 보이게 옮긴다. 다른 버튼으로 바꾸지 않는다.
 - 탭과 같은 모양이므로 **한 화면에 목차와 페이지 탭을 같이 두지 않는다**.

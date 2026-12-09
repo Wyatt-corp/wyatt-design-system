@@ -9,6 +9,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-border: var(--border);
+  --color-card-border: var(--card-border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
@@ -49,10 +50,10 @@
   --color-chart-6: var(--chart-6);
   --color-chart-compare: var(--chart-compare);
   --color-chart-grid: var(--chart-grid);
-  --color-chart-year-past: var(--chart-year-past);
-  --color-chart-year-prev: var(--chart-year-prev);
-  --color-chart-year-current: var(--chart-year-current);
-  --color-chart-year-next: var(--chart-year-next);
+  --color-chart-rank-1: var(--chart-rank-1);
+  --color-chart-rank-2: var(--chart-rank-2);
+  --color-chart-rank-3: var(--chart-rank-3);
+  --color-chart-rank-rest: var(--chart-rank-rest);
   --color-chart-share-1: var(--chart-share-1);
   --color-chart-share-2: var(--chart-share-2);
   --color-chart-share-3: var(--chart-share-3);
