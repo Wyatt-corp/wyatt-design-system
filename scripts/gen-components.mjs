@@ -971,6 +971,7 @@ add('PageHeader', '내비게이션', 364, '페이지 머리', ['Atlassian Page h
 
 - **제목 아래 설명 글(부가 텍스트)을 두지 않는다**(2026-12-09 결정). 섹션 제목 아래도 같다. 꼭 알려야 할 기준 · 주의는 Notice, 단위 · 기준일은 카드 제목 옆 흐린 글자나 제목 옆 ⓘ 툴팁으로.
 - 상세 화면만 제목 위에 작은 부모 링크(‹ 목록 이름). 대시보드에서 들어온 화면은 "← 어노브 중화권 대시보드" 같은 돌아가기 링크.
+- **머리 띠는 흰색**(2026-12-09): 제목 줄(아래에 탭 · 가로 목차가 있으면 그 줄까지)은 흰 바탕(\`background\`) + 아래 1px \`border\` 선으로 본문 위에 띠를 이루고, 그 아래 본문은 회색(\`surface-page\`)이다. 글로벌 비즈니스 화면과 같다. 띠는 본문 폭 끝까지(좌우 여백 없이) 깐다.
 - 제목 옆 배지는 하나까지(상태 · 초안).
 - 앱 · 메뉴 경로(작은 회색 "BM › 사업계획")는 두지 않는다 — 사이드바가 이미 보인다.
 
@@ -1001,7 +1002,7 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 | ④ | 셸 사이드바 | 폭 256 · **흰색**. 앱 메뉴(줄 36 · 고른 줄 nav-selected + 굵게) |
 | ⑤ | 프로필 | 셸 사이드바 **맨 아래**: Avatar 32 + 이름 + 팀. 누르면 위로 메뉴(개인 설정 · 로그아웃) |
 | ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 머리 줄 = 앱 · 영역 이름 + 오른쪽 끝 접기 버튼, 접으면 52 |
-| ⑦ | 본문 | 회색(surface-page) 바탕, 안쪽 20 / 24. PageHeader → 탭 → 내용(카드 흰색) |
+| ⑦ | 본문 | 맨 위 PageHeader(+ 탭 · 가로 목차) 줄은 **흰 띠** + 아래 1px 선, 그 아래 내용은 회색(surface-page) 바탕 · 안쪽 20 / 24, 카드는 흰색 |
 | ⑧ | 목차 | 보고서형 화면만, PageHeader 바로 아래 가로 한 줄(TableOfContents) |
 
 **두지 않는 것**
@@ -1045,7 +1046,7 @@ ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Bl
 <div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
 <div class="w-card"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></div></main>
 </div>
-<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
+<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 흰 머리 띠 + 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
 
 const GAP = (n, label = n) => `<div class="w-gap" style="height:${n}px"><span>${label}</span></div>`
 add('Spacing', '내비게이션', 640, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
@@ -1073,9 +1074,9 @@ add('Spacing', '내비게이션', 640, '자리별 간격', ['Atlassian Spacing',
 - 화면 CSS 에 \`margin-top: 16px\` 같은 숫자를 쓰지 않고 \`w-blocks\` · \`w-section\` 같은 틀(또는 토큰)을 쓴다.
 
 ${refLine(['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'])}`,
-`<div class="w-spacing-page"><div style="height:20px"></div>
+`<div class="w-spacing-page"><div style="background:var(--background);margin:0 -56px 0 -24px;padding:0 56px 0 24px;border-bottom:1px solid var(--border);border-radius:var(--radius-lg) var(--radius-lg) 0 0"><div style="height:20px"></div>
 <div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>${GAP(12)}
-<nav class="w-toc" aria-label="목차"><a href="#" aria-current="true">0. 요약</a><a href="#">1. 손익</a></nav>${GAP(20)}
+<nav class="w-toc" aria-label="목차" style="border-bottom:0"><a href="#" aria-current="true">0. 요약</a><a href="#">1. 손익</a></nav></div>${GAP(20)}
 <h2 class="w-section-title" style="margin:0">0. 요약</h2>${GAP(8)}
 <div style="display:grid;grid-template-columns:16px 1fr"><div class="w-gap is-x" style="height:100%"><span>16</span></div><div><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
 <div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div></div></div>${GAP(20)}<div style="border-top:1px solid var(--card-border)"></div>${GAP(20)}

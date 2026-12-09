@@ -293,7 +293,8 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 
 /* 목차 */
 .w-doc-scroll { height: 100%; overflow: auto; position: relative; }
-.w-doc-head { position: sticky; top: 0; z-index: 5; background: var(--surface-page); padding-top: var(--space-5); }
+.w-doc-head { position: sticky; top: 0; z-index: 5; background: var(--background); margin: 0 calc(-1 * var(--page-pad-x)); padding: var(--page-pad-top) var(--page-pad-x) 0; border-bottom: 1px solid var(--border); }
+.w-doc-head .w-toc { border-bottom: 0; }
 .w-doc-head .w-page-head { margin-bottom: var(--page-head-tabs); }
 .w-toc { display: flex; align-items: center; gap: var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
 .w-toc::-webkit-scrollbar { display: none; }
@@ -480,6 +481,12 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-page-head { margin-bottom: var(--page-head-gap); }
 .w-page-head:has(+ .w-tabs) { margin-bottom: var(--page-head-tabs); }
 .w-page-head + .w-tabs, .w-tabs.is-page { margin-bottom: var(--tabs-gap); }
+/* 페이지 머리 띠: 제목 줄(과 그 아래 탭 줄)은 흰 바탕 + 아래 1px 선, 그 아래 본문은 회색(2026-12-09) */
+.w-shell-main { padding-top: 0; }
+.w-shell-main > .w-page-head:first-child { background: var(--background); margin: 0 calc(-1 * var(--page-pad-x)) var(--page-head-gap); padding: var(--page-pad-top) var(--page-pad-x); border-bottom: 1px solid var(--border); }
+.w-shell-main > .w-page-head:first-child:has(+ .w-tabs) { margin-bottom: 0; padding-bottom: var(--page-head-tabs); border-bottom: 0; }
+.w-shell-main > .w-page-head:first-child + .w-tabs { background: var(--background); margin: 0 calc(-1 * var(--page-pad-x)) var(--tabs-gap); padding: 0 var(--page-pad-x); }
+.w-shell-main > :first-child:not(.w-page-head):not(.w-doc-head) { margin-top: var(--page-pad-top); }
 .w-blocks { display: flex; flex-direction: column; gap: var(--block-gap); }
 .w-blocks-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--block-gap); }
 .w-section + .w-section { margin-top: var(--section-gap); }
