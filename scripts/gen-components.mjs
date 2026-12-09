@@ -17,7 +17,7 @@ const P = {
   inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z',
   bold: 'M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   filter: 'M22 3H2l8 9.5V19l4 2v-8.5z', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
-  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
+  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', arrowUp: 'M12 19V5M5 12l7-7 7 7', arrowDown: 'M12 5v14M19 12l-7 7-7-7', arrowUpDown: 'M7 15l5 5 5-5M7 9l5-5 5 5', upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', sheet: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M10 9H8', lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4', searchX: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5', serverOff: 'M5 3h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 7h.01M7 17h.01', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
 }
 const I = (n, cls = '') => `<svg class="w-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`
 const B = { hr: '/_blob/1ab13aa3d22d6cdbdf67aad9a246fc6c', ra2: '/_blob/3e9e79073bc3cc5b2a8923e014383dbf', ra: '/_blob/79d71172ed1fe880ef70ef34a7bbc969', icon: '/_blob/459c577dbc36b9b32b698bdf01e7233e', os: '/_blob/a26903c97d1ef11af01deabc40c146a2' }
@@ -472,7 +472,7 @@ ${refLine(['shadcn/ui Card', 'WOS 한 변 테두리 금지'])}`,
 <div style="display:flex;height:10px;border-radius:3px;overflow:hidden"><i style="flex:60;background:var(--chart-share-1)"></i><i style="flex:30;background:var(--chart-share-4)"></i><i style="flex:10;background:var(--chart-share-7)"></i></div>
 <div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-share-1)"></i>브랜드 A 900</span><span><i class="w-swatch" style="background:var(--chart-share-4)"></i>브랜드 B 450</span><span><i class="w-swatch" style="background:var(--chart-share-7)"></i>브랜드 C 150</span></div></div>`, { gray: true })
 
-add('Table', '데이터 표시', 335, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
+add('Table', '데이터 표시', 684, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
 `행과 열로 보는 데이터. 기본 14, 열이 많아 가로로 넘치는 운영 표만 \`data-density="compact"\`(12, 행 32).
 
 - 머리글 굵게(653) · 흐린 글자. 숫자 열은 오른쪽 정렬 · \`tabular-nums\` · 같은 단위면 머리에 한 번만.
@@ -481,13 +481,31 @@ add('Table', '데이터 표시', 335, '데이터 표', ['shadcn/ui Table', 'TanS
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
 - 행이 없으면 EmptyState, 불러오는 중이면 Skeleton 행.
 
+**정렬**
+- 정렬할 수 있는 열만 머리글이 버튼이다. 글자 오른쪽에 아이콘 14: 정렬 안 함 \`ChevronsUpDown\`(흐림, 마우스를 올릴 때만) · 오름차순 \`ArrowUp\` · 내림차순 \`ArrowDown\`(전경색). 숫자 열은 아이콘이 글자 **왼쪽**(오른쪽 정렬이라).
+- 누를 때마다 내림차순 → 오름차순 → 기본 순서. 숫자 · 날짜 열은 처음 누르면 내림차순(큰 값 먼저), 글자 열은 오름차순(가나다).
+- 한 번에 한 열만. \`<th aria-sort="ascending | descending | none">\`. 정렬 상태는 주소(\`?sort=매출:desc\`)에 남긴다.
+
+**고정**
+- 세로로 넘치면 머리글 행을 고정(\`position: sticky; top: 0\`), 가로로 넘치면 **첫 열(식별 열)** 을 고정한다. 둘 다 바탕을 칠하고, 고정 열 오른쪽에 스크롤했을 때만 옅은 그림자.
+- 고정은 첫 열 하나 · 머리글 한 줄까지. 여러 열 고정 · 마지막 열(합계) 고정은 하지 않는다.
+
+**도구 줄 · 내보내기**
+- 표 바로 위 도구 줄(높이 28): 왼쪽 검색 · 필터, **오른쪽 끝 "엑셀 내보내기"**(outline · \`Download\` 아이콘 · size toolbar). 화면 전체를 내보내면 PageHeader 오른쪽 "내보내기".
+- 파일은 지금 보이는 필터 · 정렬 그대로, 이름은 \`{화면}_{기준}_{YYYYMMDD}.xlsx\`(예: \`브랜드별매출_월별_20261209.xlsx\`). 숫자는 숫자 칸으로(쉼표 · 단위 글자 없이), 머리에 단위.
+- 아래 바닥 줄: 왼쪽 단위 · 기준, 오른쪽 행 수(\`1–20 / 248건\`).
+
 ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 `<div class="w-table-wrap"><table class="w-table"><thead><tr><th>항목</th><th class="is-num">’25년</th><th class="is-num">’26년(E)</th><th class="is-num is-focus">’27년(T)</th><th class="is-num">증감</th><th class="is-num">비중</th></tr></thead><tbody>
 <tr class="is-total"><td>매출</td><td class="is-num">900</td><td class="is-num">1,200</td><td class="is-num is-focus">1,500</td><td class="is-num"><span class="w-delta is-up">+300</span></td><td class="is-num">100.0%</td></tr>
 <tr><td>공헌이익</td><td class="is-num">430</td><td class="is-num">600</td><td class="is-num is-focus">780</td><td class="is-num"><span class="w-delta is-up">+180</span></td><td class="is-num">52.0%</td></tr>
 <tr data-state="selected"><td>마케팅비</td><td class="is-num">220</td><td class="is-num">300</td><td class="is-num is-focus">390</td><td class="is-num"><span class="w-delta is-up">+90</span></td><td class="is-num">26.0%</td></tr>
 <tr><td>영업이익</td><td class="is-num">50</td><td class="is-num">84</td><td class="is-num is-focus">75</td><td class="is-num"><span class="w-delta is-down">−9</span></td><td class="is-num">5.0%</td></tr>
-</tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>`)
+</tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>
+<div class="w-blocks"><div class="w-table-tools"><span class="w-input-icon size-toolbar">${I('search')}<input class="w-input size-toolbar" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-toolbar" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
+<div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드 · 나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
+${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
+</tbody></table></div><div class="w-label">조밀한 표(12) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
 
 const bars = [['’23', 500, 'past'], ['’24', 700, 'past'], ['’25', 900, 'past'], ['’26(E)', 1200, 'prev'], ['’27(T)', 1500, 'current'], ['’28(T)', 1900, 'next']]
 const barSvg = (() => {
@@ -568,6 +586,53 @@ ${refLine(['shadcn/ui Alert', 'WOS .wot-status'])}`,
 `<div class="w-notice">${I('info')}<div><div class="w-notice-title">’27년 수치 기준</div><ul><li>국내 · 일본 · 중화권 · 동남아 → 워크샵 후 수치 반영</li><li>미국 → 3가지 경우의 수 조합을 통한 수치 점검</li></ul></div></div>
 <div class="w-notice tone-warning">${I('alert')}<div><div class="w-notice-title">’28년(T)은 일부 권역만 입력되었습니다</div><div class="w-muted">입력된 권역만 합산한 값입니다.</div></div></div>
 <div class="w-notice tone-danger">${I('alert')}<div style="flex:1"><div class="w-notice-title">손익 데이터를 불러오지 못했습니다</div><div class="w-muted">잠시 뒤 다시 시도해 주세요.</div></div><button class="w-btn is-outline size-sm">다시 시도</button></div>`)
+
+add('ErrorPage', '피드백', 370, '권한 없음 · 404 · 서버 오류', ['Atlassian Empty state(오류)', 'GOV.UK 오류 페이지', 'WOS 로딩 상태 ErrorState'],
+`화면 전체를 쓸 수 없을 때의 본문. **셸(상단바 · 사이드바)은 그대로 두고 본문 자리에만** 그린다. 영역 하나가 실패하면 ErrorPage 가 아니라 그 영역만 ErrorState(다시 시도).
+
+| 경우 | 아이콘 | 제목 | 설명 | 버튼 |
+|---|---|---|---|---|
+| 권한 없음(403) | \`Lock\` | 이 화면을 볼 권한이 없습니다 | 필요한 권한 이름과 관리자 | **권한 요청**(기본) · 홈으로 |
+| 없는 주소(404) | \`SearchX\` | 화면을 찾을 수 없습니다 | 주소가 바뀌었거나 지워졌을 수 있다는 안내 | **홈으로**(기본) · 이전 화면 |
+| 서버 오류(500) | \`ServerOff\` | 화면을 불러오지 못했습니다 | 잠시 뒤 다시 시도 + 계속되면 문의 | **다시 시도**(기본) · 문의하기 |
+
+- 가운데 정렬, 아이콘 48 원(옅은 회색) · 제목 heading-md 20 · 설명 14 흐림(두 줄 이내) · 버튼 둘(기본 + outline).
+- 오류 코드는 설명 아래 작은 글(\`오류 코드 500 · 요청 ID a1b2c3\`)로만. 제목에 숫자를 크게 쓰지 않는다.
+- 빨강으로 칠하지 않는다(사용자가 잘못한 것이 아님). 일러스트 · 이모지 없음.
+- 문구는 합니다체, 누구 탓도 하지 않는다("잘못된 접근" 대신 "찾을 수 없습니다").
+- 탭 제목도 바꾼다: \`권한 없음 · Wyatt OS\` · \`찾을 수 없음 · Wyatt OS\` · \`오류 · Wyatt OS\`.
+
+${refLine(['Atlassian Empty state(오류)', 'GOV.UK 오류 페이지', 'WOS 로딩 상태 ErrorState'])}`,
+`<div class="w-err-grid">
+<div class="w-err"><span class="w-err-icon">${I('lock')}</span><h2 class="w-err-title">이 화면을 볼 권한이 없습니다</h2><p class="w-err-desc">‘사업계획 편집’ 권한이 필요합니다. 관리자에게 요청하면 승인 뒤 바로 열립니다.</p><div class="w-row"><button class="w-btn size-sm">권한 요청</button><button class="w-btn is-outline size-sm">홈으로</button></div></div>
+<div class="w-err"><span class="w-err-icon">${I('searchX')}</span><h2 class="w-err-title">화면을 찾을 수 없습니다</h2><p class="w-err-desc">주소가 바뀌었거나 지워진 화면일 수 있습니다.</p><div class="w-row"><button class="w-btn size-sm">홈으로</button><button class="w-btn is-outline size-sm">이전 화면</button></div></div>
+<div class="w-err"><span class="w-err-icon">${I('serverOff')}</span><h2 class="w-err-title">화면을 불러오지 못했습니다</h2><p class="w-err-desc">잠시 뒤 다시 시도해 주세요. 계속되면 문의해 주세요.</p><div class="w-row"><button class="w-btn size-sm">${I('refresh')}다시 시도</button><button class="w-btn is-outline size-sm">문의하기</button></div><span class="w-err-code">오류 코드 500 · 요청 ID a1b2c3</span></div>
+</div>`)
+
+add('FileUpload', '입력', 398, '엑셀 · 파일 올리기', ['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'],
+`엑셀 · CSV 를 올려 데이터를 넣는 상자. 끌어다 놓기와 "파일 고르기" 둘 다 된다.
+
+- **자리**: 올리기가 화면의 주된 일이면 본문 위, 가끔 쓰면 PageHeader 오른쪽 "엑셀 올리기" 버튼 → Dialog 안에 이 상자.
+- **상자**: 점선 1px \`input\` 테두리 · 회색 바탕 · 안에 \`Upload\` 아이콘 · "파일을 끌어다 놓거나 **파일 고르기**" · 아래 작은 글로 받는 형식 · 크기(\`.xlsx · .csv · 10MB 이하\`). 끌어 올리면 테두리가 실선 전경색, 바탕 accent.
+- **양식**: 정해진 양식이 있으면 상자 위에 "양식 내려받기" 링크. 열 이름은 양식과 같아야 한다.
+- **상태**(파일 한 줄로 보인다: 아이콘 · 이름 · 크기 · 상태 · 지우기 X):
+  - 올리는 중: 얇은 진행 줄 + "올리는 중 45%"(Spinner 쓰지 않음).
+  - 검사 통과: 성공 색 체크 + "248행 · 확인 완료", 그 아래 기본 버튼 "반영하기"(올린 것만으로 반영하지 않는다).
+  - 검사 실패: 상자 전체 옅은 빨강 바탕 + 오류 목록(**행 번호 · 열 이름 · 무엇이 틀렸는지**, 많으면 5개 + "외 12건" · 오류 목록 내려받기). "다시 올리기".
+- 파일 이름 · 크기 · 행 수는 그대로 보여 주고, 확장자가 틀리면 올리기 전에 막는다(".xlsx · .csv 만 올릴 수 있습니다").
+- 키보드: 상자 전체가 버튼(Enter · Space 로 파일 고르기).
+
+${refLine(['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'])}`,
+`<div class="w-up-grid">
+<div class="w-col" style="gap:8px"><div class="w-row" style="justify-content:space-between"><span class="w-field-label">월별 목표 올리기</span><a class="w-link" href="#">${I('download')}양식 내려받기</a></div>
+<label class="w-drop" tabindex="0" data-w-drop><input type="file" accept=".xlsx,.csv" hidden><span class="w-drop-icon">${I('upload')}</span><span>파일을 끌어다 놓거나 <b class="w-link">파일 고르기</b></span><span class="w-drop-hint">.xlsx · .csv · 10MB 이하</span></label></div>
+<div class="w-col" style="gap:8px">
+<div class="w-file"><span class="w-file-icon">${I('sheet')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta">1.2MB · 올리는 중 45%</span><div class="w-file-bar"><i style="width:45%"></i></div></div><button class="w-btn is-ghost is-icon size-sm" aria-label="지우기">${I('x')}</button></div>
+<div class="w-file"><span class="w-file-icon is-ok">${I('check')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta is-ok">248행 · 확인 완료</span></div><button class="w-btn size-sm">반영하기</button></div>
+<div class="w-file is-error"><span class="w-file-icon is-error">${I('alert')}</span><div class="w-file-main"><span class="w-file-name">월별목표_2027.xlsx</span><span class="w-file-meta is-error">오류 3건 · 반영할 수 없습니다</span>
+<ul class="w-file-errs"><li><b>12행</b> 목표금액: 숫자가 아닙니다(“1,2OO”)</li><li><b>40행</b> 브랜드: ‘브랜드 D’는 등록된 브랜드가 아닙니다</li><li><b>41행</b> 월: 13월은 없습니다</li></ul>
+<div class="w-row"><button class="w-btn is-outline size-sm">${I('upload')}다시 올리기</button><a class="w-link" href="#">오류 목록 내려받기</a></div></div></div>
+</div></div>`)
 
 add('EmptyState', '피드백', 286, '빈 상태', ['Atlassian Empty state'],
 `보여 줄 것이 없을 때의 자리. 아이콘(흐린 원) · 제목(heading-sm) · 한 줄 이유 · 다음 동작 하나.

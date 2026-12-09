@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Wyatt","components":[{"name":"Logo"},{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Combobox"},{"name":"DatePicker"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"FilterChips"},{"name":"ToggleButton"},{"name":"Collapsible"},{"name":"DropdownMenu"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Toast"},{"name":"Motion"},{"name":"Badge"},{"name":"CountBadge"},{"name":"Avatar"},{"name":"Separator"},{"name":"StatusMark"},{"name":"DeltaNumber"},{"name":"MetricCard"},{"name":"Card"},{"name":"Table"},{"name":"Map"},{"name":"Chart"},{"name":"Notice"},{"name":"ErrorPage"},{"name":"FileUpload"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"Spinner"},{"name":"PageHeader"},{"name":"AppShell"},{"name":"Spacing"},{"name":"Sidebar"},{"name":"TableOfContents"},{"name":"Pagination"},{"name":"AppHeader"},{"name":"NotificationList"},{"name":"OrgTree"}]} */
 /* Wyatt 디자인 시스템 동작. React 없이 data-w-* 속성을 읽어 붙인다: Wyatt.init(root). 화면 앱은 같은 동작을 shadcn/Radix 부품으로 낸다. */
 (function () {
   'use strict';
@@ -197,6 +197,39 @@
       });
     });
   }
+  /* 표 정렬: data-w-sort 표의 머리글 버튼. 숫자는 내림차순 먼저 */
+  function sorts(root) {
+    all(root, 'table[data-w-sort]').forEach(function (tbl) {
+      var ths = all(tbl, 'thead th'), body = tbl.tBodies[0], base = Array.prototype.slice.call(body.rows);
+      var wrap = tbl.closest('.w-table-wrap');
+      if (wrap) wrap.addEventListener('scroll', function () { wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0); });
+      var ICON = { none: 'M7 15l5 5 5-5M7 9l5-5 5 5', ascending: 'M12 19V5M5 12l7-7 7 7', descending: 'M12 5v14M19 12l-7 7-7-7' };
+      ths.forEach(function (th, ci) {
+        var btn = th.querySelector('.w-sort'); if (!btn) return;
+        btn.addEventListener('click', function () {
+          var num = th.classList.contains('is-num'), cur = th.getAttribute('aria-sort') || 'none';
+          var order = num ? ['descending', 'ascending', 'none'] : ['ascending', 'descending', 'none'];
+          var next = cur === 'none' ? order[0] : order[(order.indexOf(cur) + 1) % 3];
+          ths.forEach(function (o) { if (o.hasAttribute('aria-sort')) { o.setAttribute('aria-sort', 'none'); var p = o.querySelector('.w-sort-ico path'); if (p) p.setAttribute('d', ICON.none); } });
+          th.setAttribute('aria-sort', next); var ip = th.querySelector('.w-sort-ico path'); if (ip) ip.setAttribute('d', ICON[next]);
+          var rows = base.slice();
+          if (next !== 'none') {
+            var val = function (r) { var t = r.cells[ci].textContent.trim(); return num ? parseFloat(t.replace(/[^0-9.\-−]/g, '').replace('−', '-')) || 0 : t; };
+            rows.sort(function (a, z) { var x = val(a), y = val(z), d = num ? x - y : String(x).localeCompare(String(y), 'ko'); return next === 'ascending' ? d : -d; });
+          }
+          rows.forEach(function (r) { body.appendChild(r); });
+        });
+      });
+    });
+  }
+  /* 파일 상자: 끌어 올리면 is-over, Enter · Space 로 파일 고르기 */
+  function drops(root) {
+    all(root, '[data-w-drop]').forEach(function (d) {
+      ['dragenter', 'dragover'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.add('is-over'); }); });
+      ['dragleave', 'drop'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.remove('is-over'); }); });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var i = d.querySelector('input[type=file]'); if (i) i.click(); } });
+    });
+  }
   function navs(root) {
     all(root, '.w-nav-item[aria-expanded]').forEach(function (btn) {
       var sub = btn.nextElementSibling;
@@ -308,7 +341,7 @@
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };
