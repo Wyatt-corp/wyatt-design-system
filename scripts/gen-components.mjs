@@ -314,7 +314,7 @@ ${refLine(['shadcn/ui Dialog', 'shadcn/ui Alert Dialog'])}`,
 `<div style="position:relative;height:280px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-page);padding:16px"><div class="w-row"><button class="w-btn is-destructive" data-w-open="#dlg">${I('trash')}계획 삭제</button><span class="w-label">누르면 열림</span></div>
 <div class="w-scrim is-open" id="dlg"><div class="w-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 class="w-dialog-title" id="dlg-t">’27 어노브 국내 계획 삭제</h2><p class="w-dialog-desc">월별 목표 12개와 주요 전략 3개가 함께 지워집니다. 되돌릴 수 없습니다.</p><div class="w-dialog-foot"><button class="w-btn is-outline" data-w-close>취소</button><button class="w-btn is-destructive" data-w-close>삭제</button></div></div></div></div>`)
 
-add('Motion', '피드백', 414, '화면 전환 · 진입 움직임', ['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'],
+add('Motion', '피드백', 446, '화면 전환 · 진입 움직임', ['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'],
 `화면이 바뀔 때 툭 끊기지 않게 하는 공통 움직임. 값은 글로벌 비즈니스에서 쓰던 것을 그대로 올렸다(\`tokens.json\` motion).
 
 | 일 | 움직임 | 값 |
@@ -339,7 +339,7 @@ add('Motion', '피드백', 414, '화면 전환 · 진입 움직임', ['글로벌
 ${refLine(['글로벌 비즈니스 motion.css 2026-11', 'Material 3 Easing and duration', 'Atlassian Motion'])}`,
 `<div class="w-row" style="gap:8px"><button class="w-btn is-outline size-sm" data-w-replay="#mo-page">${I('refresh')}다시 재생</button></div>
 <div class="w-motion-stage"><div id="mo-page" class="w-enter"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div></div>
-<div id="mo-sec" class="w-enter-sections w-col" style="gap:12px"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,200<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span></div></div>
+<div id="mo-sec" class="w-enter-sections w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>
 <div class="w-card"><span class="w-skel" style="height:40px" aria-hidden="true"></span></div></div></div></div>
 <div class="w-motion-curve"><span><b>150ms</b> hover · 화살표 · 스위치</span><span><b>200ms</b> 메뉴 · 툴팁 · 다이얼로그 · 탭 내용</span><span><b>360ms</b> 페이지 진입 · 스켈레톤 → 내용</span><span><b>420ms + 60ms</b> 섹션 차례 진입(최대 4단계)</span><span><b>ease-enter</b> cubic-bezier(.22, .61, .36, 1)</span><span><b>8px</b> 아래에서 올라오는 거리</span></div>`)
 
@@ -502,6 +502,36 @@ const lineSvg = (() => {
   s += `<polyline fill="none" stroke="var(--chart-compare)" stroke-width="1.5" stroke-dasharray="4 4" points="${[26, 30, 30, 40, 44, 45, 50].map((v, i) => `${40 + i * 78},${130 - v * 1.4}`).join(' ')}"/>`
   return s + '</svg>'
 })()
+const WORLD = JSON.parse(fs.readFileSync(path.join(OUT, '../assets/map/world-110m.json'), 'utf8'))
+// 지어낸 값(억원). 실제 값이 아니다.
+const MAPV = [['KR', '한국', 900], ['JP', '일본', 220], ['US', '미국', 180], ['CN', '중국', 160], ['VN', '베트남', 50], ['TW', '대만', 40], ['TH', '태국', 35], ['GB', '영국', 30], ['ID', '인도네시아', 25], ['AU', '호주', 20], ['MY', '말레이시아', 20], ['HK', '홍콩', 18], ['SG', '싱가포르', 15], ['DE', '독일', 12], ['FR', '프랑스', 10]]
+const mapLevel = (v) => (v >= 500 ? 5 : v >= 150 ? 4 : v >= 40 ? 3 : v >= 20 ? 2 : 1)
+const MAPR = [['전체', '0 -30 1200 513'], ['국내', '985 150 80 60'], ['일본 · 중화권', '900 110 210 150'], ['동남아', '880 200 180 140'], ['북미', '150 70 360 170'], ['EU', '545 85 170 100']]
+add('Map', '데이터 표시', 694, '세계 지도 · 나라별 값', ['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'],
+`나라별 값을 세계 지도 위 단계색으로 보여 준다. 원천은 **[topojson/world-atlas](https://github.com/topojson/world-atlas)**(Natural Earth 1:110m, 퍼블릭 도메인)이고, 빌드할 때 [d3-geo](https://github.com/d3/d3-geo)로 SVG 경로를 만들어 둔 \`assets/map/world-110m.json\`(177개 나라, ISO 알파-2 키, 85KB, 남극 뺌)을 쓴다. 타일 지도(Leaflet · Mapbox · Google Maps)는 쓰지 않는다.
+
+| 항목 | 규칙 |
+|---|---|
+| 투영 | 정거원통. \`x = (경도 + 180) × 1200 / 360\`, \`y = (90 − 위도) × 1200 / 360\`, viewBox \`0 -30 1200 513\`(남극 아래는 자름) |
+| 색 | 바다 없음(바탕 그대로) · 값 없는 나라 \`border\`(옅은 회색) · 경계 흰 선 0.5 · 값은 \`chart-1\` 5단계(옅음 → 진함) · 고른 나라는 전경색 테두리 |
+| 단계 | 구간은 화면이 정하고 범례에 구간 숫자를 적는다. 5단계를 넘기지 않는다 |
+| 증감 | 증감을 칠할 때는 빨강(늘음) · 파랑(줄음) 두 계열(증감 색) |
+| 확대 | 권역 단위만(SegmentedControl): 전체 · 국내 · 일본 · 중화권 · 동남아 · 북미 · EU. 자유 확대 · 끌기 없음. 바뀔 때 360ms(\`ease-enter\`), 동작 줄이기면 바로 |
+| 작은 나라 | 싱가포르 · 홍콩처럼 작은 곳은 모양이 거의 안 보이니 값 표에서 고른다 |
+| 상호작용 | 마우스 · 키보드 포커스에 Tooltip(나라 이름 + 값), 누르면 고름(표의 같은 행도 고름) |
+| 접근성 | \`<svg role="group" aria-label="…지도">\`, 값 있는 나라만 탭으로 이동, **값은 지도 옆 표로도** 보여 준다 |
+| 출처 | 지도 아래 작은 글 "지도: Natural Earth" |
+
+예시 값은 모두 지어낸 값이다.
+
+${refLine(['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'])}`,
+`<div class="w-card w-map-card" data-w-map><div class="w-card-head"><h3 class="w-card-title">나라별 매출<small>단위 억원 · 지어낸 값</small></h3>
+<div class="w-seg" data-w-single role="group" aria-label="권역">${MAPR.map(([n, vb], i) => `<button aria-pressed="${i === 0}" data-w-map-box="${vb}">${n}</button>`).join('')}</div></div>
+<div class="w-map-body"><div class="w-map-frame"><svg class="w-map" viewBox="${WORLD.viewBox}" role="group" aria-label="나라별 매출 지도">${Object.entries(WORLD.shapes).map(([k, d]) => { const v = MAPV.find((x) => x[0] === k); return v ? `<path d="${d}" class="lv${mapLevel(v[2])}" data-code="${k}" data-name="${v[1]}" data-value="${v[2]}" tabindex="0" aria-label="${v[1]} ${v[2]}억"/>` : `<path d="${d}"/>` }).join('')}</svg><div class="w-map-tip" role="tooltip" hidden></div></div>
+<div class="w-map-side"><div class="w-map-legend" aria-label="범례"><span><i class="lv1"></i>20 미만</span><span><i class="lv2"></i>20–40</span><span><i class="lv3"></i>40–150</span><span><i class="lv4"></i>150–500</span><span><i class="lv5"></i>500 이상</span></div>
+<table class="w-table w-map-table"><thead><tr><th>나라</th><th class="is-num">매출</th></tr></thead><tbody>${MAPV.slice(0, 8).map(([k, n, v]) => `<tr data-code="${k}"><td>${n}</td><td class="is-num">${v.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table></div></div>
+<span class="w-label">지도: Natural Earth</span></div>`, { gray: true })
+
 add('Chart', '데이터 표시', 640, '차트 색 · 막대 · 선', ['Astryx 데이터 분류색', 'WOS chart-colors', 'Okabe–Ito 명도 차 원칙'],
 `차트 색은 세 벌이다. 화면이 색 값을 직접 쓰지 않고 토큰만 쓴다.
 
@@ -569,7 +599,7 @@ ${refLine(['shadcn/ui Spinner'])}`,
 `<div class="w-row" style="gap:28px"><button class="w-btn" disabled><span class="w-spinner"></span>저장</button><div class="w-loading" role="status"><span class="w-spinner"></span>손익 데이터를 불러오고 있습니다</div></div>`)
 
 /* ───────── 내비게이션 ───────── */
-add('PageHeader', '내비게이션', 227, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
+add('PageHeader', '내비게이션', 267, '페이지 머리', ['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-12-09 설명 줄 없음'],
 `본문 맨 위 머리. 제목(heading-lg 24) **한 줄만** 두고, 오른쪽에 화면 도구.
 
 - **제목 아래 설명 글(부가 텍스트)을 두지 않는다**(2026-12-09 결정). 섹션 제목 아래도 같다. 꼭 알려야 할 기준 · 주의는 Notice, 단위 · 기준일은 카드 제목 옆 흐린 글자나 제목 옆 ⓘ 툴팁으로.
@@ -622,11 +652,45 @@ ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Bl
 <div class="w-menu align-up" role="menu" style="left:0;right:0"><button class="w-menu-item" role="menuitem">${I('settings')}개인 설정</button><div class="w-menu-sep"></div><button class="w-menu-item" role="menuitem">로그아웃</button></div></div></div></nav>
 <aside class="w-shell-app" aria-label="범위"><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
 <main class="w-shell-main"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>
-<div class="w-tabs" role="tablist" style="margin-bottom:16px"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
-<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
-<div class="w-card" style="margin-top:16px"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></main>
+<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
+<div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
+<div class="w-card"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></div></main>
 </div>
 <ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · ☰ · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색(필요할 때)</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
+
+const GAP = (n, label = n) => `<div class="w-gap" style="height:${n}px"><span>${label}</span></div>`
+add('Spacing', '내비게이션', 600, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
+`간격은 4 단위 숫자(\`space-1\` 4 ~ \`space-10\` 40)를 직접 고르지 않고 **자리 이름**(\`tokens.json\` layout)으로 쓴다. 같은 자리는 어느 앱이든 같은 간격이다.
+
+| 자리 | 토큰 | 값 |
+|---|---|---|
+| 본문 좌우 · 위 | \`page-pad-x\` · \`page-pad-top\` | 24 · 20 |
+| 페이지 머리 → 첫 내용 | \`page-head-gap\` | 20 |
+| 페이지 머리 → 탭 줄 | \`page-head-tabs\` | 12 |
+| 탭 줄 → 탭 내용 | \`tabs-gap\` | 20 |
+| 섹션 사이 | \`section-gap\` | 32 |
+| 섹션 소제목 → 내용 | \`section-title-gap\` | 12 |
+| 같은 섹션 안 카드 · KPI 줄 · 표 사이(가로 · 세로) | \`block-gap\` | 16 |
+| 카드 안쪽 | \`card-pad\` | 20(좁은 카드 · 패널 16) |
+| 카드 머리 → 내용 | \`card-head-gap\` | 16 |
+| 폼 필드 사이 · 라벨 → 입력 | \`field-gap\` · \`label-gap\` | 16 · 6 |
+| 나란한 버튼 · 칩 사이 · 아이콘 → 글자 | \`inline-gap\` · \`icon-gap\` | 8 · 6 |
+
+**원칙**
+- 가까울수록 한 묶음이다: 라벨 6 < 카드 안 16 = 카드 사이 16 < 머리 아래 20 < 섹션 사이 32. 묶음이 클수록 간격이 크다.
+- 섹션을 나눌 때 선 · 바탕색을 더하지 않고 간격(32)과 소제목으로 나눈다.
+- 카드 사이 간격은 가로 · 세로 모두 16. 카드 안쪽(20)보다 작거나 같게 둔다(카드 밖이 안보다 넓으면 카드가 흩어져 보인다).
+- 화면 CSS 에 \`margin-top: 16px\` 같은 숫자를 쓰지 않고 \`w-blocks\` · \`w-section\` 같은 틀(또는 토큰)을 쓴다.
+
+${refLine(['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'])}`,
+`<div class="w-spacing-page"><div style="height:20px"></div>
+<div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>${GAP(12)}
+<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>${GAP(20)}
+<h2 class="w-section-title" style="margin:0">요약</h2>${GAP(12)}
+<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
+<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div>${GAP(32)}
+<h2 class="w-section-title" style="margin:0">손익</h2>${GAP(12)}
+<div class="w-card"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>`)
 
 add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이드바(회색)', ['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'],
 `화면 목록을 담는 왼쪽 메뉴. **두 종류**이고 바탕색이 다르다(2026-12-09 결정).

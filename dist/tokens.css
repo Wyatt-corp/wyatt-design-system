@@ -266,6 +266,34 @@
   
 --enter-distance:8px;
   
+--page-pad-x:24px;
+  
+--page-pad-top:20px;
+  
+--page-head-gap:20px;
+  
+--page-head-tabs:12px;
+  
+--tabs-gap:20px;
+  
+--section-gap:32px;
+  
+--section-title-gap:12px;
+  
+--block-gap:16px;
+  
+--card-pad:20px;
+  
+--card-head-gap:16px;
+  
+--field-gap:16px;
+  
+--label-gap:6px;
+  
+--inline-gap:8px;
+  
+--icon-gap:6px;
+  
 --font-sans:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   
 --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
