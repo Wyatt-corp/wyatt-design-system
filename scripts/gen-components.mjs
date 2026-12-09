@@ -17,7 +17,7 @@ const P = {
   inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z',
   bold: 'M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   filter: 'M22 3H2l8 9.5V19l4 2v-8.5z', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
-  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
+  arrowLeft: 'M19 12H5M12 19l-7-7 7-7', panelLeft: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18', refresh: 'M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5'
 }
 const I = (n, cls = '') => `<svg class="w-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`
 const B = { hr: '/_blob/1ab13aa3d22d6cdbdf67aad9a246fc6c', ra2: '/_blob/3e9e79073bc3cc5b2a8923e014383dbf', ra: '/_blob/79d71172ed1fe880ef70ef34a7bbc969', icon: '/_blob/459c577dbc36b9b32b698bdf01e7233e', os: '/_blob/a26903c97d1ef11af01deabc40c146a2' }
@@ -185,19 +185,22 @@ ${refLine(['shadcn/ui Switch', 'Apple HIG Toggles'])}`,
 </div>`)
 
 /* ───────── 고르기 ───────── */
-add('SegmentedControl', '선택', 230, '보기 전환', ['shadcn/ui Toggle Group', 'Apple HIG Segmented controls', 'WOS 선택 컨트롤 2026-11-07'],
+add('SegmentedControl', '선택', 278, '보기 전환', ['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'],
 `같은 데이터를 **다른 기준으로 다시 보는** 전환(2 ~ 5개, 하나만 고름). 누르면 그 자리의 표 · 차트가 바로 바뀐다.
 
 - 예: 연간/월별, 직접이익/공헌이익/영업이익, 수량/매출, 원화/달러, 전체/팀별/국가별.
-- 모양: 무채색 테두리 한 줄로 붙인 칸, 칸 사이 1px 선, 고른 칸은 accent(옅은 회색) 바탕 + 전경색 글자. 회색 트랙 안의 흰 알약(iOS 형)은 쓰지 않는다.
+- 모양(2026-12-09 결정): **회색 트랙(\`muted\`) 안의 흰 알약**. 고른 칸만 흰 바탕 + 옅은 그림자 + 전경색 글자, 나머지는 흐린 글자. 칸 사이 선은 없다.
+- 움직임: 다른 칸을 누르면 흰 알약이 그 칸으로 **미끄러져 간다**(위치 · 폭 200ms, \`ease-enter\`). 글자색은 150ms. 동작 줄이기면 바로 옮긴다. 알약은 부품이 그린다(\`w-seg-thumb\`, 화면이 따로 그리지 않음).
+- 칸이 많아도(권역 8개 등) 한 줄. 넘치면 Select 로 바꾼다.
 - 높이는 같은 줄 컨트롤과 같다: 카드 머리 32 · 도구 줄 28.
 - **다른 내용**으로 옮겨 가면 Tabs, **걸러 내면** FilterChips.
 - 선택 상태는 \`aria-pressed\` 로 표시한다.
 
-${refLine(['shadcn/ui Toggle Group', 'Apple HIG Segmented controls', 'WOS 선택 컨트롤 2026-11-07'])}`,
+${refLine(['shadcn/ui Tabs(회색 트랙)', 'Apple HIG Segmented controls', 'BM 월드맵 권역 선택'])}`,
 `<div class="w-card" style="max-width:560px"><div class="w-card-head"><h3 class="w-card-title">매출 트렌드<small>단위 억원</small></h3>
 <div class="w-seg" data-w-single data-w-out="#seg-out"><button aria-pressed="false">연간</button><button aria-pressed="true">월별</button></div></div>
 <div class="w-label">지금 보기: <b id="seg-out" style="color:var(--foreground)">월별</b></div></div>
+<div class="w-row"><span class="w-label">권역 8칸</span><div class="w-seg" data-w-single>${['전체', '국내', '일본', '중화권', '앵글로', '동남아', 'EU', 'ROW'].map((n, i) => `<button aria-pressed="${i === 4}">${n}</button>`).join('')}</div></div>
 <div class="w-row"><span class="w-label">도구 줄 28</span><div class="w-seg size-toolbar" data-w-single><button aria-pressed="true">직접이익</button><button aria-pressed="false">공헌이익</button><button aria-pressed="false">영업이익</button></div></div>`, { gray: true })
 
 add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer UnderlineNav', 'shadcn/ui Tabs', 'WOS 선택 컨트롤 2026-10-25'],
@@ -619,12 +622,12 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 
 | 번호 | 자리 | 규칙 |
 |---|---|---|
-| ① | 상단바 | 높이 56 · 흰 바탕 · 아래 1px 선. 왼쪽부터 ☰(폭 1024 미만만) · 로고(홈) · 지금 앱 이름 |
+| ① | 상단바 | 높이 56 · 흰 바탕 · 아래 1px 선. 왼쪽부터 **셸 사이드바 접기(PanelLeft, 1024 미만은 ☰)** · 로고(홈) · 지금 앱 이름 |
 | ② | 상단바 오른쪽 도구 | **Side Chat · 조직도 · 알림** 순서, 36 아이콘 버튼(아이콘 18 · 선 1.5). 앱마다 도구를 더하지 않는다 |
 | ③ | 알림 | 종 + CountBadge(겹침). 누르면 아래로 NotificationList(폭 360) |
 | ④ | 셸 사이드바 | 폭 256 · **흰색**. 앱 메뉴(줄 36 · 고른 줄 nav-selected + 굵게) |
 | ⑤ | 프로필 | 셸 사이드바 **맨 아래**: Avatar 32 + 이름 + 팀. 누르면 위로 메뉴(개인 설정 · 로그아웃) |
-| ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 범위 트리 · 나라 목록 등 |
+| ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 머리 줄 = 앱 · 영역 이름 + 오른쪽 끝 접기 버튼, 접으면 52 |
 | ⑦ | 본문 | 회색(surface-page) 바탕, 안쪽 20 / 24. PageHeader → 탭 → 내용(카드 흰색) |
 | ⑧ | 목차 | 보고서형 화면만, 본문 오른쪽 열(TableOfContents) |
 
@@ -642,21 +645,21 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 
 ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Blocks', 'Atlassian Page layout'])}`,
 `<div class="w-shell" style="position:relative">
-<span class="w-shell-mark" style="left:262px;top:18px">1</span><span class="w-shell-mark" style="right:250px;top:18px">2</span><span class="w-shell-mark" style="right:2px;top:34px">3</span><span class="w-shell-mark" style="left:228px;top:66px">4</span><span class="w-shell-mark" style="left:232px;bottom:28px">5</span><span class="w-shell-mark" style="left:450px;top:66px">6</span><span class="w-shell-mark" style="left:488px;bottom:8px">7</span>
-<header class="w-topbar"><span class="w-topbar-brand"><img src="${B.icon}" alt="" style="width:24px;height:24px">Wyatt OS</span><span class="w-topbar-sep"></span><span class="w-topbar-app">BM</span>
+<span class="w-shell-mark" style="left:262px;top:18px">1</span><span class="w-shell-mark" style="right:250px;top:18px">2</span><span class="w-shell-mark" style="right:2px;top:34px">3</span><span class="w-shell-mark" style="left:228px;top:66px">4</span><span class="w-shell-mark" style="left:232px;bottom:28px">5</span><span class="w-shell-mark" style="left:450px;top:112px">6</span><span class="w-shell-mark" style="left:488px;bottom:8px">7</span>
+<header class="w-topbar"><button class="w-btn is-ghost is-icon size-sm w-side-toggle is-shell" data-w-collapse="#shell-side-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button><span class="w-topbar-brand"><img src="${B.icon}" alt="" style="width:24px;height:24px">Wyatt OS</span><span class="w-topbar-sep"></span><span class="w-topbar-app">BM</span>
 <div class="w-topbar-tools"><button class="w-btn is-ghost size-sm">Side Chat</button><button class="w-btn is-ghost is-icon size-sm" aria-label="조직도">${I('list')}</button>
 <div class="w-dd" data-w-dd><span class="w-icon-dot"><button class="w-btn is-ghost is-icon size-sm" aria-haspopup="dialog" aria-expanded="false" aria-label="알림 2건">${I('bell')}</button><span class="w-count tone-alert is-overlay">2</span></span>
 <div class="w-menu align-end" style="padding:0;min-width:0"><div class="w-notis" style="box-shadow:none;border:0"><div class="w-notis-head">알림 <span class="w-count tone-alert">2</span><button class="w-btn is-link size-sm">모두 읽음</button></div><div class="w-noti"><i class="w-noti-dot"></i><span class="w-noti-title">김도윤 님이 연차를 신청했습니다</span><span class="w-noti-meta">10:42 · 휴가 승인</span></div><div class="w-noti"><i class="w-noti-dot"></i><span class="w-noti-title">’27 사업계획 목표가 바뀌었습니다</span><span class="w-noti-meta">어제 18:05 · 사업계획</span></div></div></div></div></div></header>
-<nav class="w-shell-side" aria-label="앱 메뉴"><button class="w-nav-item">${I('home', 'w-ico-md')}대시보드</button><button class="w-nav-item is-parent" aria-expanded="true">${I('file', 'w-ico-md')}사업계획</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">’27년 사업계획</button><button class="w-nav-item">손익 계산기</button></div><button class="w-nav-item" aria-expanded="false">${I('globe', 'w-ico-md')}글로벌 비즈니스</button><div class="w-nav-sub" hidden><button class="w-nav-item">진출 현황</button></div><button class="w-nav-item">${I('chart', 'w-ico-md')}W-시그널<span class="w-count tone-alert">4</span></button>
+<nav class="w-shell-side" id="shell-side-demo" aria-label="앱 메뉴"><button class="w-nav-item">${I('home', 'w-ico-md')}대시보드</button><button class="w-nav-item is-parent" aria-expanded="true">${I('file', 'w-ico-md')}사업계획</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">’27년 사업계획</button><button class="w-nav-item">손익 계산기</button></div><button class="w-nav-item" aria-expanded="false">${I('globe', 'w-ico-md')}글로벌 비즈니스</button><div class="w-nav-sub" hidden><button class="w-nav-item">진출 현황</button></div><button class="w-nav-item">${I('chart', 'w-ico-md')}W-시그널<span class="w-count tone-alert">4</span></button>
 <div class="w-shell-foot"><div class="w-dd" data-w-dd><button class="w-profile" aria-haspopup="menu" aria-expanded="false"><span class="w-avatar" data-w-avatar="김민지"></span><span><span class="w-me-name" style="display:block">김민지</span><span class="w-me-sub">인사팀 · 매니저</span></span>${I('chevronDown')}</button>
 <div class="w-menu align-up" role="menu" style="left:0;right:0"><button class="w-menu-item" role="menuitem">${I('settings')}개인 설정</button><div class="w-menu-sep"></div><button class="w-menu-item" role="menuitem">로그아웃</button></div></div></div></nav>
-<aside class="w-shell-app" aria-label="범위"><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
+<aside class="w-shell-app" id="shell-app-demo" aria-label="범위"><div class="w-side-head"><span class="w-side-title">사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#shell-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button></div><button class="w-nav-item">닥터포헤어</button></aside>
 <main class="w-shell-main"><div class="w-page-head"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>
 <div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>
 <div class="w-blocks"><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span><span class="w-kpi-sub">예시 값</span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">6.0<small>%</small></span><span class="w-kpi-sub"><span class="w-delta is-down">−0.4%p</span></span></div></div>
 <div class="w-card"><div class="w-card-head"><h3 class="w-card-title">브랜드 구성<small>단위 억원</small></h3></div><span class="w-skel" style="height:120px" aria-hidden="true"></span></div></div></main>
 </div>
-<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · ☰ · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색(필요할 때)</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
+<ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
 
 const GAP = (n, label = n) => `<div class="w-gap" style="height:${n}px"><span>${label}</span></div>`
 add('Spacing', '내비게이션', 600, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
@@ -713,7 +716,11 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 - 화살표는 부품이 그린다(\`aria-expanded\` 가 있는 줄). 화면이 ▸ · ▾ 글자나 다른 아이콘을 넣지 않는다. 개수 배지가 있으면 배지 → 화살표 순서.
 - 줄 전체가 펼침 단추다(화살표만 누르는 게 아님). 하위 메뉴 중 지금 화면이 있으면 처음부터 펼쳐 둔다.
 - 본문 안의 트리(OrgTree · 범위 트리처럼 깊이가 3단 이상)는 화살표를 **왼쪽**에 둔다. 깊이마다 들여쓰기가 달라 오른쪽 끝에 두면 어느 줄의 화살표인지 흐려지기 때문이다.
-- 사이드바 전체 접기는 상단바 맨 앞 단추 하나(폭 1024 미만은 ☰ 서랍)로만 한다. 사이드바 안에 « » 접기 단추를 따로 두지 않는다.
+**접기 버튼(2026-12-09)**
+- 아이콘은 lucide \`PanelLeft\` 하나(18, 고스트 아이콘 버튼 32). 이름은 "사이드바 접기" / "사이드바 펼치기", \`aria-expanded\` · \`aria-controls\`. « » · ☰ · 화살표로 접기를 나타내지 않는다.
+- **셸 사이드바**: 상단바 맨 앞(로고 왼쪽). 단축키 ⌘B(Windows Ctrl+B). 접으면 아이콘 줄 72. 폭 1024 미만에서는 같은 자리가 ☰(\`Menu\`)로 바뀌어 서랍을 연다.
+- **앱 사이드바**: 사이드바 머리 줄(앱 · 영역 이름) **오른쪽 끝**. 접으면 폭 52 줄로 줄고, 버튼은 **같은 높이 · 같은 자리**에 남는다(버튼이 옮겨 다니지 않게). 본문 머리에 펼치기 버튼을 따로 두지 않는다.
+- 접고 편 상태는 사람마다 기억한다(브라우저 저장). OS 안에 넣은 앱도 앱 사이드바 버튼 규칙을 그대로 쓴다.
 
 ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'])}`,
 `<div style="padding:12px 16px 8px">${ref("shadcn/ui Sidebar","WOS 메뉴 밀도 B 안 2026-11-10","Wyatt 2026-12-09 사이드바 두 종류").replace(/^/,"")}</div><div style="display:flex;height:400px;border-top:1px solid var(--border)"><div class="w-side" style="width:200px"><div class="w-side-head">${I('chart', 'w-ico-md')}BM</div>
@@ -724,7 +731,7 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 <div class="w-side-group">설정</div>
 <button class="w-nav-item">${I('bell', 'w-ico-md')}알림<span class="w-count tone-alert">4</span></button>
 <button class="w-nav-item">${I('settings', 'w-ico-md')}설정</button><div style="margin-top:auto" class="w-label">셸 사이드바 · 흰색</div></div>
-<div class="w-side is-app" style="width:180px"><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
+<div class="w-side is-app" id="side-app-demo" style="width:180px"><div class="w-side-head"><span class="w-side-title">${I('globe', 'w-ico-md')}사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#side-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
 <div style="flex:1;padding:20px 24px;background:var(--surface-page)"><h1 class="w-page-title">’27년 사업계획</h1><div class="w-card" style="margin-top:16px"><span class="w-label">본문 바탕 = 앱 사이드바와 같은 회색, 카드만 흰색</span></div></div></div>`, { stage: false })
 
 const sections = [['s1', '요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익']]

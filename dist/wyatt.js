@@ -165,6 +165,38 @@
       all(card, '.w-map-table tr[data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); });
     });
   }
+  /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
+  function segs(root) {
+    all(root, '.w-seg').forEach(function (g) {
+      if (g.querySelector('.w-seg-thumb')) return;
+      var thumb = document.createElement('span'); thumb.className = 'w-seg-thumb'; thumb.setAttribute('aria-hidden', 'true');
+      g.insertBefore(thumb, g.firstChild); g.classList.add('has-thumb');
+      function place(still) {
+        var b = g.querySelector('button[aria-pressed="true"]');
+        if (!b) { thumb.style.width = '0'; return; }
+        if (still) g.classList.add('is-settling');
+        thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+        if (still) { void thumb.offsetWidth; g.classList.remove('is-settling'); }
+      }
+      place(true);
+      g.addEventListener('click', function () { setTimeout(function () { place(false); }, 0); });
+      if (window.ResizeObserver) new ResizeObserver(function () { place(true); }).observe(g);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+    });
+  }
+  /* 사이드바 접기: data-w-collapse="#대상" 버튼이 대상에 is-collapsed 를 켜고 끈다 */
+  function collapses(root) {
+    all(root, '[data-w-collapse]').forEach(function (btn) {
+      var target = root.querySelector(btn.getAttribute('data-w-collapse')); if (!target) return;
+      if (target.id) btn.setAttribute('aria-controls', target.id);
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? '사이드바 접기' : '사이드바 펼치기');
+        target.classList.toggle('is-collapsed', !open);
+      });
+    });
+  }
   function navs(root) {
     all(root, '.w-nav-item[aria-expanded]').forEach(function (btn) {
       var sub = btn.nextElementSibling;
@@ -276,7 +308,7 @@
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };

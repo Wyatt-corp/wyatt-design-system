@@ -8,6 +8,7 @@
 |---|---|---|
 | 글꼴 Noto Sans KR | OS · RA 는 Pretendard | OS(`wos-shadcn` `--font-sans`, Astryx 테마) · RA(`index.css`) |
 | 증감 늘면 빨강 · 줄면 파랑 | OS 사업계획 + 파랑/− 빨강, BM 대시보드 DeltaText 초록/빨강 | OS(AGENTS.md 색 규칙, `DeltaText` · `SignedText`) |
+| SegmentedControl 회색 트랙 + 미끄러지는 흰 알약 | OS shadcn 규칙은 "회색 트랙 세그먼트 금지"(테두리 칸), BM(Astryx)은 회색 트랙 | OS(`apps/wos/AGENTS.md` 탭 · 칩 절 · 세그먼트 부품), HR · 글로벌 비즈니스 세그먼트 |
 | 셸 사이드바 흰색 · 앱 사이드바 회색 | OS 셸 사이드바 `--sidebar` 는 `oklch(0.985)` 회색 | OS(`colors.css` `--sidebar` → 흰색), 앱 안 사이드바는 `app-sidebar` |
 | 제목 아래 설명 줄 없음 | OS PageHeader `description`, 사업계획 "수정 중인 자료라…" | OS(PageHeader · NextPage description) |
 | 말투 합니다체 | HR 해요체(약 30곳), OS 해요체 약 360곳 · 글로벌 비즈니스 약 26곳 섞임 | HR · OS · 글로벌 비즈니스 문구 |
