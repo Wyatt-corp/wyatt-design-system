@@ -541,9 +541,10 @@ const lineSvg = (() => {
 const WORLD = JSON.parse(fs.readFileSync(path.join(OUT, '../assets/map/world-110m.json'), 'utf8'))
 // 지어낸 값(억원). 실제 값이 아니다.
 const MAPV = [['KR', '한국', 900], ['JP', '일본', 220], ['US', '미국', 180], ['CN', '중국', 160], ['VN', '베트남', 50], ['TW', '대만', 40], ['TH', '태국', 35], ['GB', '영국', 30], ['ID', '인도네시아', 25], ['AU', '호주', 20], ['MY', '말레이시아', 20], ['HK', '홍콩', 18], ['SG', '싱가포르', 15], ['DE', '독일', 12], ['FR', '프랑스', 10]]
+const MAPT = MAPV.reduce((s, x) => s + x[2], 0)
 const mapLevel = (v) => (v >= 500 ? 5 : v >= 150 ? 4 : v >= 40 ? 3 : v >= 20 ? 2 : 1)
 const MAPR = [['전체', '0 -30 1200 513'], ['국내', '985 150 80 60'], ['일본 · 중화권', '900 110 210 150'], ['동남아', '880 200 180 140'], ['북미', '150 70 360 170'], ['EU', '545 85 170 100']]
-add('Map', '데이터 표시', 724, '세계 지도 · 나라별 값', ['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'],
+add('Map', '데이터 표시', 511, '세계 지도 · 나라별 값', ['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'],
 `나라별 값을 세계 지도 위 단계색으로 보여 준다. 원천은 **[topojson/world-atlas](https://github.com/topojson/world-atlas)**(Natural Earth 1:110m, 퍼블릭 도메인)이고, 빌드할 때 [d3-geo](https://github.com/d3/d3-geo)로 SVG 경로를 만들어 둔 \`assets/map/world-110m.json\`(177개 나라, ISO 알파-2 키, 85KB, 남극 뺌)을 쓴다. 타일 지도(Leaflet · Mapbox · Google Maps)는 쓰지 않는다.
 
 | 항목 | 규칙 |
@@ -554,8 +555,10 @@ add('Map', '데이터 표시', 724, '세계 지도 · 나라별 값', ['topojson
 | 증감 | 증감을 칠할 때는 빨강(늘음) · 파랑(줄음) 두 계열(증감 색) |
 | 확대 | 권역 단위만(SegmentedControl): 전체 · 국내 · 일본 · 중화권 · 동남아 · 북미 · EU. 자유 확대 · 끌기 없음. 바뀔 때 360ms(\`ease-enter\`), 동작 줄이기면 바로 |
 | 작은 나라 | 싱가포르 · 홍콩처럼 작은 곳은 모양이 거의 안 보이니 값 표에서 고른다 |
-| 상호작용 | 마우스 · 키보드 포커스에 Tooltip(나라 이름 + 값), 누르면 고름(표의 같은 행도 고름) |
-| 접근성 | \`<svg role="group" aria-label="…지도">\`, 값 있는 나라만 탭으로 이동, **값은 지도 옆 표로도** 보여 준다 |
+| 상호작용 | 마우스 · 키보드 포커스에 Tooltip(나라 이름 + 값), 누르면 고름(옆 목록의 같은 줄도 고름) |
+| 옆 목록 | 지도 오른쪽(폭 240)에 **상위 나라 5 ~ 6개** 순위 목록: 순위 · 나라 · 값(굵게) + 비중(흐림) · 아래 얇은 막대(1위 대비 길이, \`chart-1\`). 선 · 칸 없이 줄 간격으로 나누고, 나머지는 "그 밖 N개 나라 · 합계" 한 줄. 전체 표가 필요하면 카드 아래 Table 로 |
+| 범례 | 지도 바로 아래 가로 한 줄(색 칸 12 + 구간 숫자) |
+| 접근성 | \`<svg role="group" aria-label="…지도">\`, 값 있는 나라만 탭으로 이동, **값은 옆 목록으로도** 보여 준다 |
 | 출처 | 지도 아래 작은 글 "지도: Natural Earth" |
 
 예시 값은 모두 지어낸 값이다.
@@ -563,9 +566,8 @@ add('Map', '데이터 표시', 724, '세계 지도 · 나라별 값', ['topojson
 ${refLine(['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비즈니스 진출 현황 지도'])}`,
 `<div class="w-card w-map-card" data-w-map><div class="w-card-head"><h3 class="w-card-title">나라별 매출<small>단위 억원 · 지어낸 값</small></h3>
 <div class="w-seg" data-w-single role="group" aria-label="권역">${MAPR.map(([n, vb], i) => `<button aria-pressed="${i === 0}" data-w-map-box="${vb}">${n}</button>`).join('')}</div></div>
-<div class="w-map-body"><div class="w-map-frame"><svg class="w-map" viewBox="${WORLD.viewBox}" role="group" aria-label="나라별 매출 지도">${Object.entries(WORLD.shapes).map(([k, d]) => { const v = MAPV.find((x) => x[0] === k); return v ? `<path d="${d}" class="lv${mapLevel(v[2])}" data-code="${k}" data-name="${v[1]}" data-value="${v[2]}" tabindex="0" aria-label="${v[1]} ${v[2]}억"/>` : `<path d="${d}"/>` }).join('')}</svg><div class="w-map-tip" role="tooltip" hidden></div></div>
-<div class="w-map-side"><div class="w-map-legend" aria-label="범례"><span><i class="lv1"></i>20 미만</span><span><i class="lv2"></i>20–40</span><span><i class="lv3"></i>40–150</span><span><i class="lv4"></i>150–500</span><span><i class="lv5"></i>500 이상</span></div>
-<table class="w-table w-map-table"><thead><tr><th>나라</th><th class="is-num">매출</th></tr></thead><tbody>${MAPV.slice(0, 8).map(([k, n, v]) => `<tr data-code="${k}"><td>${n}</td><td class="is-num">${v.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="w-map-body"><div class="w-map-frame"><svg class="w-map" viewBox="${WORLD.viewBox}" role="group" aria-label="나라별 매출 지도">${Object.entries(WORLD.shapes).map(([k, d]) => { const v = MAPV.find((x) => x[0] === k); return v ? `<path d="${d}" class="lv${mapLevel(v[2])}" data-code="${k}" data-name="${v[1]}" data-value="${v[2]}" tabindex="0" aria-label="${v[1]} ${v[2]}억"/>` : `<path d="${d}"/>` }).join('')}</svg><div class="w-map-legend" aria-label="범례"><span><i class="lv1"></i>20 미만</span><span><i class="lv2"></i>20–40</span><span><i class="lv3"></i>40–150</span><span><i class="lv4"></i>150–500</span><span><i class="lv5"></i>500 이상</span></div><div class="w-map-tip" role="tooltip" hidden></div></div>
+<div class="w-map-side"><div class="w-map-side-head"><span>상위 나라</span><span>매출 · 비중</span></div><ol class="w-map-rank">${MAPV.slice(0, 6).map(([k, n, v], i) => `<li data-code="${k}" tabindex="0"><span class="w-map-rank-n">${i + 1}</span><span class="w-map-rank-name">${n}</span><span class="w-map-rank-val"><b>${v.toLocaleString('en-US')}</b>${(v / MAPT * 100).toFixed(1)}%</span><span class="w-map-rank-bar"><i style="width:${(v / MAPV[0][2] * 100).toFixed(1)}%"></i></span></li>`).join('')}</ol><div class="w-map-rest">그 밖 ${MAPV.length - 6}개 나라 · ${MAPV.slice(6).reduce((s, x) => s + x[2], 0)}</div></div></div>
 <span class="w-label">지도: Natural Earth</span></div>`, { gray: true })
 
 add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'],

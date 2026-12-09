@@ -149,8 +149,8 @@
       function at(p) { var r = p.getBoundingClientRect(), f = frame.getBoundingClientRect(); return [r.left - f.left + r.width / 2, r.top - f.top]; }
       function pick(code) {
         all(svg, 'path.is-selected').forEach(function (p) { p.classList.remove('is-selected'); });
-        all(card, '.w-map-table tr[data-state]').forEach(function (r) { r.removeAttribute('data-state'); });
-        var p = svg.querySelector('path[data-code="' + code + '"]'), row = card.querySelector('.w-map-table tr[data-code="' + code + '"]');
+        all(card, '.w-map-rank [data-state]').forEach(function (r) { r.removeAttribute('data-state'); });
+        var p = svg.querySelector('path[data-code="' + code + '"]'), row = card.querySelector('.w-map-rank [data-code="' + code + '"]');
         if (p) { p.classList.add('is-selected'); p.parentNode.appendChild(p); }
         if (row) row.setAttribute('data-state', 'selected');
       }
@@ -162,7 +162,7 @@
         p.addEventListener('click', function () { pick(p.getAttribute('data-code')); });
         p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.getAttribute('data-code')); } });
       });
-      all(card, '.w-map-table tr[data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); });
+      all(card, '.w-map-rank [data-code]').forEach(function (r) { r.addEventListener('click', function () { pick(r.getAttribute('data-code')); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.getAttribute('data-code')); } }); });
     });
   }
   /* SegmentedControl: 고른 칸으로 흰 알약이 미끄러져 간다 */
