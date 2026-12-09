@@ -75,7 +75,7 @@ export const rechartsTheme = {
   tooltip: {
     isAnimationActive: false,
     cursor: { fill: 'var(--muted)' },
-    contentStyle: { background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 13 },
+    contentStyle: { background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 14 },
     labelStyle: { fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 },
     itemStyle: { padding: 0, color: 'var(--secondary-foreground)' },
     formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
