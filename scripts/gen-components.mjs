@@ -604,7 +604,7 @@ add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts 
 | **10 ~ 12월**(다음 해 계획을 세우는 때) | 내년 | 내후년 | 올해 | 그 밖의 해 |
 | **1 ~ 9월**(올해 계획을 집행하는 때) | 올해 | 내년 | 내후년 | 그 밖의 해 |
 
-- 바뀌는 달은 \`plan-switch-month\`(10)로 정하고, 화면은 오늘 날짜로 고른다. 사업계획 화면처럼 "어느 해 계획인지"가 정해진 화면은 그 계획 해를 1순위로 고정한다.
+- 바뀌는 달은 **10월**(\`plan-switch-month\`, 2026-12-09 확정)이고, 화면은 오늘 날짜로 고른다. 사업계획 화면처럼 "어느 해 계획인지"가 정해진 화면은 그 계획 해를 1순위로 고정한다.
 - 순서는 색 진하기로만 보인다. 1순위는 막대 위 값 라벨 · 선 두께 2.5, 2 · 3순위는 2, 회색 해는 1.5 · 라벨 없음.
 
 - 비교 · 기준(전년 · 목표선)은 \`chart-compare\` 점선. 격자선은 \`chart-grid\` 1px.
@@ -1045,17 +1045,18 @@ ${refLine(['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Bl
 <ol class="w-legend-list" style="margin-top:12px"><li><b>1</b>상단바 56 · 셸 사이드바 접기 · 로고(홈) · 앱 이름</li><li><b>2</b>Side Chat · 조직도 · 알림</li><li><b>3</b>알림 → 알림 목록</li><li><b>4</b>셸 사이드바 256 · 흰색</li><li><b>5</b>프로필 · 사이드바 맨 아래</li><li><b>6</b>앱 사이드바 220 · 회색 · 머리 오른쪽 접기</li><li><b>7</b>본문 · 회색 바탕 + 흰 카드</li></ol>`, { width: 1200 })
 
 const GAP = (n, label = n) => `<div class="w-gap" style="height:${n}px"><span>${label}</span></div>`
-add('Spacing', '내비게이션', 600, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
+add('Spacing', '내비게이션', 640, '자리별 간격', ['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'],
 `간격은 4 단위 숫자(\`space-1\` 4 ~ \`space-10\` 40)를 직접 고르지 않고 **자리 이름**(\`tokens.json\` layout)으로 쓴다. 같은 자리는 어느 앱이든 같은 간격이다.
 
 | 자리 | 토큰 | 값 |
 |---|---|---|
 | 본문 좌우 · 위 | \`page-pad-x\` · \`page-pad-top\` | 24 · 20 |
 | 페이지 머리 → 첫 내용 | \`page-head-gap\` | 20 |
-| 페이지 머리 → 탭 줄 | \`page-head-tabs\` | 12 |
-| 탭 줄 → 탭 내용 | \`tabs-gap\` | 20 |
-| 섹션 사이 | \`section-gap\` | 32 |
-| 섹션 소제목 → 내용 | \`section-title-gap\` | 12 |
+| 페이지 머리 → 탭 줄 · 가로 목차 | \`page-head-tabs\` | 12 |
+| 탭 줄 · 가로 목차 → 첫 내용 | \`tabs-gap\` | 20 |
+| 섹션 사이(보고서형은 가운데 1px 선) | \`section-gap\` | 40 |
+| 섹션 소제목 → 내용 | \`section-title-gap\` | **8** |
+| 섹션 소제목 아래 내용 들여쓰기 | \`section-indent\` | 16 |
 | 같은 섹션 안 카드 · KPI 줄 · 표 사이(가로 · 세로) | \`block-gap\` | 16 |
 | 카드 안쪽 | \`card-pad\` | 20(좁은 카드 · 패널 16) |
 | 카드 머리 → 내용 | \`card-head-gap\` | 16 |
@@ -1063,20 +1064,20 @@ add('Spacing', '내비게이션', 600, '자리별 간격', ['Atlassian Spacing',
 | 나란한 버튼 · 칩 사이 · 아이콘 → 글자 | \`inline-gap\` · \`icon-gap\` | 8 · 6 |
 
 **원칙**
-- 가까울수록 한 묶음이다: 라벨 6 < 카드 안 16 = 카드 사이 16 < 머리 아래 20 < 섹션 사이 32. 묶음이 클수록 간격이 크다.
-- 섹션을 나눌 때 선 · 바탕색을 더하지 않고 간격(32)과 소제목으로 나눈다.
+- 가까울수록 한 묶음이다: 라벨 6 < **소제목 → 내용 8** < 카드 사이 16 < 머리 아래 20 < 섹션 사이 40. 소제목은 자기 내용에 붙고, 앞 섹션과는 멀어야 어느 섹션의 제목인지 바로 읽힌다(2026-12-09).
+- 섹션은 간격(40) · 소제목 · 들여쓰기(16)로 나눈다. 보고서형(가로 목차가 있는 화면)은 섹션 사이 가운데에 1px \`card-border\` 선을 더한다. 바탕색으로 나누지 않는다.
 - 카드 사이 간격은 가로 · 세로 모두 16. 카드 안쪽(20)보다 작거나 같게 둔다(카드 밖이 안보다 넓으면 카드가 흩어져 보인다).
 - 화면 CSS 에 \`margin-top: 16px\` 같은 숫자를 쓰지 않고 \`w-blocks\` · \`w-section\` 같은 틀(또는 토큰)을 쓴다.
 
 ${refLine(['Atlassian Spacing', 'Material 3 Layout spacing', 'WOS 본문 머리 A 규칙'])}`,
 `<div class="w-spacing-page"><div style="height:20px"></div>
 <div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm">${I('download')}내보내기</button></div></div>${GAP(12)}
-<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div>${GAP(20)}
-<h2 class="w-section-title" style="margin:0">요약</h2>${GAP(12)}
-<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
-<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div>${GAP(32)}
-<h2 class="w-section-title" style="margin:0">손익</h2>${GAP(12)}
-<div class="w-card"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>`)
+<nav class="w-toc" aria-label="목차"><a href="#" aria-current="true">0. 요약</a><a href="#">1. 손익</a></nav>${GAP(20)}
+<h2 class="w-section-title" style="margin:0">0. 요약</h2>${GAP(8)}
+<div style="display:grid;grid-template-columns:16px 1fr"><div class="w-gap is-x" style="height:100%"><span>16</span></div><div><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div>${GAP(16)}
+<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div></div></div>${GAP(20)}<div style="border-top:1px solid var(--card-border)"></div>${GAP(20)}
+<h2 class="w-section-title" style="margin:0">1. 손익</h2>${GAP(8)}
+<div class="w-card" style="margin-left:16px"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>`)
 
 add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이드바(회색)', ['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 2026-12-09 사이드바 두 종류'],
 `화면 목록을 담는 왼쪽 메뉴. **두 종류**이고 바탕색이 다르다(2026-12-09 결정).

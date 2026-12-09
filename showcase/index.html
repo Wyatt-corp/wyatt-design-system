@@ -162,8 +162,9 @@
 --page-head-gap:20px;
 --page-head-tabs:12px;
 --tabs-gap:20px;
---section-gap:32px;
---section-title-gap:12px;
+--section-gap:40px;
+--section-title-gap:8px;
+--section-indent:16px;
 --block-gap:16px;
 --card-pad:20px;
 --card-head-gap:16px;
@@ -470,7 +471,7 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 /* 목차 */
 .w-doc-scroll { height: 100%; overflow: auto; position: relative; }
 .w-doc-head { position: sticky; top: 0; z-index: 5; background: var(--surface-page); padding-top: var(--space-5); }
-.w-doc-head .w-page-head { margin-bottom: var(--space-2); }
+.w-doc-head .w-page-head { margin-bottom: var(--page-head-tabs); }
 .w-toc { display: flex; align-items: center; gap: var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
 .w-toc::-webkit-scrollbar { display: none; }
 .w-toc a { position: relative; flex: none; display: inline-flex; align-items: center; height: 40px; white-space: nowrap; font-size: var(--text-body); line-height: var(--leading-body); font-weight: var(--weight-medium); color: var(--muted-foreground); text-decoration: none; }
@@ -479,11 +480,11 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-toc a[aria-current='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--foreground); }
 .w-toc a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); border-radius: var(--radius-sm); }
 .w-toc-tools { flex: none; margin-left: auto; display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-4); }
-.w-doc section { padding: var(--space-10, 40px) 0; border-top: 1px solid var(--card-border); }
-.w-doc section:first-child { border-top: 0; padding-top: var(--space-5); }
-.w-doc section > h2 { margin: 0 0 var(--space-2); font-size: var(--text-heading-lg); line-height: var(--leading-heading-lg); font-weight: var(--weight-bold); }
-.w-doc section > :not(h2) { margin-left: var(--space-4); }
-.w-doc section > :not(h2) + :not(h2) { margin-top: var(--space-3); }
+.w-doc section { padding: calc(var(--section-gap) / 2) 0; border-top: 1px solid var(--card-border); }
+.w-doc section:first-child { border-top: 0; padding-top: var(--tabs-gap); }
+.w-doc section > h2 { margin: 0 0 var(--section-title-gap); font-size: var(--text-heading-lg); line-height: var(--leading-heading-lg); font-weight: var(--weight-bold); }
+.w-doc section > :not(h2) { margin-left: var(--section-indent); }
+.w-doc section > :not(h2) + :not(h2) { margin-top: var(--block-gap); }
 
 /* 페이지 번호 */
 .w-pager { display: flex; align-items: center; gap: 4px; }
@@ -660,6 +661,7 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-blocks-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--block-gap); }
 .w-section + .w-section { margin-top: var(--section-gap); }
 .w-section-title { margin: 0 0 var(--section-title-gap); font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm); font-weight: var(--weight-bold); }
+.w-section > :not(.w-section-title) { margin-left: var(--section-indent); }
 .w-gap { position: relative; flex: none; background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--info) 14%, transparent) 0 4px, transparent 4px 8px); border-radius: 2px; }
 .w-gap > span { position: absolute; right: -4px; top: 50%; transform: translate(100%, -50%); font-size: var(--text-body-sm); line-height: 1; color: var(--info-foreground); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .w-gap.is-x > span { right: auto; left: 50%; top: -4px; transform: translate(-50%, -100%); }
@@ -1239,12 +1241,12 @@ body{margin:0;background:var(--surface-page);color:var(--foreground);font-family
 <div class="w-ref">참고 Atlassian Spacing · Material 3 Layout spacing · WOS 본문 머리 A 규칙</div>
 <div class="w-spacing-page"><div style="height:20px"></div>
 <div class="w-page-head" style="margin:0"><div><h1 class="w-page-title">’27년 사업계획</h1></div><div class="w-page-actions"><button class="w-btn is-outline size-sm"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>내보내기</button></div></div><div class="w-gap" style="height:12px"><span>12</span></div>
-<div class="w-tabs" role="tablist"><button class="w-tab" role="tab" aria-selected="true">사업계획</button><button class="w-tab" role="tab" aria-selected="false" tabindex="-1">손익 계산기</button></div><div class="w-gap" style="height:20px"><span>20</span></div>
-<h2 class="w-section-title" style="margin:0">요약</h2><div class="w-gap" style="height:12px"><span>12</span></div>
-<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div><div class="w-gap" style="height:16px"><span>16</span></div>
-<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div><div class="w-gap" style="height:32px"><span>32</span></div>
-<h2 class="w-section-title" style="margin:0">손익</h2><div class="w-gap" style="height:12px"><span>12</span></div>
-<div class="w-card"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>
+<nav class="w-toc" aria-label="목차"><a href="#" aria-current="true">0. 요약</a><a href="#">1. 손익</a></nav><div class="w-gap" style="height:20px"><span>20</span></div>
+<h2 class="w-section-title" style="margin:0">0. 요약</h2><div class="w-gap" style="height:8px"><span>8</span></div>
+<div style="display:grid;grid-template-columns:16px 1fr"><div class="w-gap is-x" style="height:100%"><span>16</span></div><div><div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span></div><div class="w-kpi"><span class="w-kpi-name">성장률</span><span class="w-kpi-value"><span class="w-delta is-up">+25</span><small>%</small></span></div><div class="w-kpi"><span class="w-kpi-name">영업이익률</span><span class="w-kpi-value">5.0<small>%</small></span></div></div><div class="w-gap" style="height:16px"><span>16</span></div>
+<div style="display:grid;grid-template-columns:1fr 16px 1fr"><div class="w-card"><h3 class="w-card-title">브랜드 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div><div class="w-gap is-x" style="height:100%"><span>16</span></div><div class="w-card"><h3 class="w-card-title">채널 구성</h3><span class="w-skel" style="height:36px" aria-hidden="true"></span></div></div></div></div><div class="w-gap" style="height:20px"><span>20</span></div><div style="border-top:1px solid var(--card-border)"></div><div class="w-gap" style="height:20px"><span>20</span></div>
+<h2 class="w-section-title" style="margin:0">1. 손익</h2><div class="w-gap" style="height:8px"><span>8</span></div>
+<div class="w-card" style="margin-left:16px"><span class="w-skel" style="height:24px" aria-hidden="true"></span></div></div>
 </div></div></article><article class="sc-comp" id="c-Sidebar"><header class="sc-comp-head"><h3>Sidebar</h3><span class="w-muted">셸 사이드바(흰색) · 앱 사이드바(회색)</span></header><div class="sc-demo"><div style="position:relative" style="position:relative">
 
 <div style="padding:12px 16px 8px"><div class="w-ref">참고 shadcn/ui Sidebar · WOS 메뉴 밀도 B 안 2026-11-10 · Wyatt 2026-12-09 사이드바 두 종류</div></div><div style="display:flex;height:400px;border-top:1px solid var(--border)"><div class="w-side" style="width:200px"><div class="w-side-head"><svg class="w-ico w-ico-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></svg>BM</div>

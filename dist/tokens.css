@@ -320,9 +320,11 @@
   
 --tabs-gap:20px;
   
---section-gap:32px;
+--section-gap:40px;
   
---section-title-gap:12px;
+--section-title-gap:8px;
+  
+--section-indent:16px;
   
 --block-gap:16px;
   
