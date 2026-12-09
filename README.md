@@ -45,7 +45,7 @@ Tailwind v4 앱(shadcn):
 @import "@wyattcorp/design-system/theme.css"; /* tokens.css 포함 */
 ```
 
-이렇게 하면 `bg-brand-soft`, `text-brand-strong`, `text-up`, `bg-app-sidebar`, `text-heading-lg`, `text-body-sm`, `font-bold`(653), `rounded-lg` 같은 유틸리티가 토큰 값으로 잡힌다. shadcn 부품은 그대로 쓰고, 모양 규칙(soft 기본 버튼, 무채색 선택, 칸 높이 24 / 28 / 32 / 36)은 각 부품 README 를 따른다.
+이렇게 하면 `bg-primary-soft`, `text-primary-strong`, `text-up`, `bg-app-sidebar`, `text-heading-lg`, `text-body-sm`, `font-bold`(653), `rounded-lg` 같은 유틸리티가 토큰 값으로 잡힌다. shadcn 부품은 그대로 쓰고, 모양 규칙(세이지 soft 기본 버튼, 모든 버튼 테두리, 고른 상태 세이지, 칸 높이 24 / 28 / 32 / 36)은 각 부품 README 를 따른다.
 
 차트(화면은 Recharts, AI, 사용자 차트는 Vega-Lite):
 
