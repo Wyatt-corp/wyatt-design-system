@@ -318,27 +318,42 @@
     });
   }
 
-  /* 목차: data-w-toc 의 a[href="#id"] 와 스크롤 칸(data-w-scroll)의 section */
+  /* 목차(본문 위 가로): data-w-toc 의 a[href="#id"] 와 스크롤 칸(data-w-scroll)의 section.
+     머리(.w-doc-head)가 위에 붙어 있으니 그 높이만큼 아래에서 구역을 잰다. */
   function tocs(root) {
     all(root, '[data-w-toc]').forEach(function (toc) {
       var scroller = root.querySelector('[data-w-scroll]') || document.scrollingElement;
+      var head = toc.closest('.w-doc-head') || toc;
       var links = all(toc, 'a[href^="#"]');
+      function topOf() { return scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top; }
+      function line() { return head.getBoundingClientRect().bottom + 8; }
       function spy() {
-        var top = scroller.getBoundingClientRect ? scroller.getBoundingClientRect().top : 0, cur = links[0];
-        links.forEach(function (a) { var s = root.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top - top <= 48) cur = a; });
+        var y = line(), cur = links[0];
+        links.forEach(function (a) { var s = root.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top <= y + 40) cur = a; });
         if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) cur = links[links.length - 1];
         links.forEach(function (a) { a.setAttribute('aria-current', a === cur ? 'true' : 'false'); });
+        var l = cur.offsetLeft, r = l + cur.offsetWidth;
+        if (l < toc.scrollLeft) toc.scrollLeft = l - 16; else if (r > toc.scrollLeft + toc.clientWidth) toc.scrollLeft = r - toc.clientWidth + 16;
       }
       links.forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault(); var s = root.querySelector(a.getAttribute('href')); if (!s) return;
-          scroller.scrollTo({ top: s.offsetTop - 8, behavior: 'smooth' });
+          var to = scroller.scrollTop + s.getBoundingClientRect().top - topOf() - (head.getBoundingClientRect().bottom - topOf()) - 4;
+          scroller.scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          if (history.replaceState && scroller === document.scrollingElement) history.replaceState(null, '', a.getAttribute('href'));
         });
       });
-      scroller.addEventListener('scroll', spy, { passive: true }); spy();
+      (scroller === document.scrollingElement ? window : scroller).addEventListener('scroll', spy, { passive: true }); spy();
     });
   }
 
+
+  /* 표의 펼치는 행(▸ → ▾) */
+  function groups(root) {
+    all(root, '.w-table .is-group').forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+    });
+  }
 
   /* 슬라이더 ↔ 숫자 칸 */
   function sliders(root) {
@@ -371,7 +386,7 @@
 
   W.init = function (root) {
     root = root || document;
-    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root);
+    pressGroup(root); tabs(root); switches(root); dropdowns(root); calendars(root); dialogs(root); toasts(root); tocs(root); combos(root); trees(root); avatars(root); navs(root); replays(root); maps(root); segs(root); collapses(root); sorts(root); drops(root); sliders(root); cmds(root); groups(root);
     all(root, '[data-indeterminate]').forEach(function (el) { el.indeterminate = true; });
     all(root, '[data-w-icon]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-w-icon')); });
   };

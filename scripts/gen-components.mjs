@@ -212,7 +212,7 @@ add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer Underlin
 `같은 화면 안에서 **다른 내용**(하위 화면 · 목록)으로 옮겨 가는 밑줄 탭. 한 가지 모양만 쓴다.
 
 - 예: 목록 / 승인 대기 / 완료, sell-out / sell-in, 구성원 / 조직.
-- **탭으로 나누지 않는 것**: 한 문서의 이어지는 부분(사업계획의 요약 · 매출 · 손익 · 손익 계산기 등)은 탭이 아니라 **한 페이지에 세로로 이어 두고 오른쪽 목차**(TableOfContents)로 옮겨 간다. 탭은 서로 따로 쓰는 하위 화면이 둘 이상일 때만.
+- **탭으로 나누지 않는 것**: 한 문서의 이어지는 부분(사업계획의 요약 · 매출 · 손익 · 손익 계산기 등)은 탭이 아니라 **한 페이지에 세로로 이어 두고 본문 위 가로 목차**(TableOfContents)로 옮겨 간다. 탭은 서로 따로 쓰는 하위 화면이 둘 이상일 때만.
 - 글자 15 medium, 고른 탭만 전경색 글자 + 2px 전경색 밑줄, 나머지는 흐린 글자, 줄 아래 1px 구분선.
 - 탭 옆 개수는 CountBadge(neutral).
 - 같은 데이터를 다르게 보는 것이면 SegmentedControl 이다(탭으로 만들지 않는다).
@@ -478,21 +478,24 @@ ${refLine(['shadcn/ui Card', 'WOS 한 변 테두리 금지'])}`,
 <div style="display:flex;height:10px;border-radius:3px;overflow:hidden"><i style="flex:60;background:var(--chart-share-1)"></i><i style="flex:30;background:var(--chart-share-4)"></i><i style="flex:10;background:var(--chart-share-7)"></i></div>
 <div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-share-1)"></i>브랜드 A 900</span><span><i class="w-swatch" style="background:var(--chart-share-4)"></i>브랜드 B 450</span><span><i class="w-swatch" style="background:var(--chart-share-7)"></i>브랜드 C 150</span></div></div>`, { gray: true })
 
-add('Table', '데이터 표시', 758, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
-`행과 열로 보는 데이터. **표 글자는 어디서나 15**(2026-12-09 결정, 표에 작은 글 13 을 쓰지 않는다). 밀도는 행 높이로만 고른다: 기본 행 46, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 38). 표 칸에 글자 크기를 직접 붙이지 않는다.
+add('Table', '데이터 표시', 1219, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
+`행과 열로 보는 데이터. 모양은 **W-BMS 경영 현황 표**와 같다(2026-12-09 결정). **표 글자는 15**, 보조 줄(YoY 등)만 13. 밀도는 행 높이로만 고른다: 기본 행 46, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 38). 표 칸에 글자 크기를 직접 붙이지 않는다.
 
 **머리글(모든 표가 같다, 밀도와 관계없음)**
-- 높이 42 · 글자 15 · 굵기 653 · \`muted-foreground\` · 흰 바탕 · 아래 1px \`border\` · 좌우 여백 12.
+- 높이 42 · 글자 15 · 굵기 500(medium) · \`muted-foreground\` · 바탕 없음 · **아래 1px 전경색 선**(머리글과 몸통을 한 줄로 나눈다) · 좌우 여백 12.
 - 한 줄로만(줄바꿈하지 않음). 넘치면 열 폭을 넓히고, 그래도 넘치면 말줄임 + Tooltip.
 - 글자 열은 왼쪽, 숫자 열은 오른쪽 정렬(머리글과 값이 같은 쪽). 체크박스 · 아이콘 열은 가운데.
-- 단위는 같은 단위면 표 바닥 줄에 한 번(\`단위 억원\`), 열마다 다르면 머리글 뒤 괄호(\`매출(억원)\` · \`비중(%)\`). 값 칸에는 단위를 붙이지 않는다.
+- 단위는 같은 단위면 **카드 제목 옆 작은 흐린 글**(\`항목별 표  금액 억\`)이나 바닥 줄에 한 번, 행마다 다르면 첫 열 이름 뒤 괄호(\`셀인 매출 (억)\` · \`총 쿼리수 (만)\`), 열마다 다르면 머리글 뒤 괄호. 값 칸에는 단위를 붙이지 않는다.
 - 이름은 명사 · 짧게(\`’27년(T)\` · \`증감\` · \`담당자\`). 물음 · 문장 · 콜론 없음.
 - 고른 열(이번 해)만 \`muted\` 바탕. 머리글에 색 · 아이콘 장식을 넣지 않는다(정렬 아이콘만).
 
 **몸통**
-- 숫자 열은 \`tabular-nums\`, 천 단위 쉼표.
+- 숫자 열은 \`tabular-nums\`, 천 단위 쉼표. 행 사이 1px \`border\` 선만, 세로 선 · 줄무늬 없음.
+- **핵심 행**(\`tr.is-total\`: 매출 · 공헌이익 · 직접이익 · 영업이익 같은 합계 · 단계 이익): 행 전체 굵게 + 아주 옅은 회색 바탕. 그 사이 **세부 행**은 보통 굵기 · 흰 바탕이고, 펼칠 수 있으면 이름 앞 ▸(\`is-group\`, 펼치면 ▾), 펼친 하위 행은 들여 쓴다(\`is-indent\`).
+- **보조 줄**(\`tr.is-sub\`: 바로 위 행의 YoY · 비중): 높이 32 · 글자 13 · 흐린 글자, 이름 앞 \`ㄴ\`. 위 행과 한 묶음으로 읽힌다.
+- 값이 없으면 \`—\` 를 옅게(\`is-empty\`). 0 과 구분한다.
 - 고른 행 · 고른 열(이번 해)은 무채색 muted 바탕. 초록으로 칠하지 않는다.
-- 합계 행은 굵게, 맨 위 또는 맨 아래 한 곳에.
+- **카드 안 표**: 카드 제목(+ 단위) 바로 아래, 테두리 없이(\`w-table-wrap is-plain\`). 접을 수 있는 표는 제목 앞 ▾ 로 접는다(Collapsible).
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
 - 행이 없으면 EmptyState, 불러오는 중이면 Skeleton 행.
 
@@ -511,12 +514,21 @@ add('Table', '데이터 표시', 758, '데이터 표', ['shadcn/ui Table', 'TanS
 - 아래 바닥 줄: 왼쪽 단위 · 기준, 오른쪽 행 수(\`1–20 / 248건\`).
 
 ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
-`<div class="w-table-wrap"><table class="w-table"><thead><tr><th>항목</th><th class="is-num">’25년</th><th class="is-num">’26년(E)</th><th class="is-num is-focus">’27년(T)</th><th class="is-num">증감</th><th class="is-num">비중</th></tr></thead><tbody>
-<tr class="is-total"><td>매출</td><td class="is-num">900</td><td class="is-num">1,200</td><td class="is-num is-focus">1,500</td><td class="is-num"><span class="w-delta is-up">+300</span></td><td class="is-num">100.0%</td></tr>
-<tr><td>공헌이익</td><td class="is-num">430</td><td class="is-num">600</td><td class="is-num is-focus">780</td><td class="is-num"><span class="w-delta is-up">+180</span></td><td class="is-num">52.0%</td></tr>
-<tr data-state="selected"><td>마케팅비</td><td class="is-num">220</td><td class="is-num">300</td><td class="is-num is-focus">390</td><td class="is-num"><span class="w-delta is-up">+90</span></td><td class="is-num">26.0%</td></tr>
-<tr><td>영업이익</td><td class="is-num">50</td><td class="is-num">84</td><td class="is-num is-focus">75</td><td class="is-num"><span class="w-delta is-down">−9</span></td><td class="is-num">5.0%</td></tr>
-</tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>
+`<div class="w-card"><div class="w-card-head"><h3 class="w-card-title">항목별 표<small>금액 억 · 지어낸 값</small></h3></div><div class="w-table-wrap is-plain"><table class="w-table"><thead><tr><th>항목</th><th class="is-num">금액</th><th class="is-num">매출 대비</th><th class="is-num">YoY</th><th class="is-num">목표 대비</th><th class="is-num">매출 성장률 대비</th></tr></thead><tbody>
+<tr class="is-total"><td class="is-indent">매출</td><td class="is-num">211.0</td><td class="is-num">100.0%</td><td class="is-num">+95.0%</td><td class="is-num">110.9%</td><td class="is-num is-empty">—</td></tr>
+<tr><td><button class="is-group" aria-expanded="false">${I('chevronRight')}변동비</button></td><td class="is-num">92.8</td><td class="is-num">44.0%</td><td class="is-num">+78.5%</td><td class="is-num is-empty">—</td><td class="is-num">−16.5%p</td></tr>
+<tr class="is-total"><td class="is-indent">공헌이익</td><td class="is-num">118.2</td><td class="is-num">56.0%</td><td class="is-num">+109.9%</td><td class="is-num">127.6%</td><td class="is-num is-empty">—</td></tr>
+<tr><td><button class="is-group" aria-expanded="false">${I('chevronRight')}직접고정비</button></td><td class="is-num">49.1</td><td class="is-num">23.3%</td><td class="is-num">+13.9%</td><td class="is-num is-empty">—</td><td class="is-num">−81.1%p</td></tr>
+<tr class="is-total"><td class="is-indent">직접이익</td><td class="is-num">69.1</td><td class="is-num">32.7%</td><td class="is-num">+423.5%</td><td class="is-num">207.5%</td><td class="is-num is-empty">—</td></tr>
+<tr><td><button class="is-group" aria-expanded="false">${I('chevronRight')}회사고정비</button></td><td class="is-num">25.0</td><td class="is-num">11.8%</td><td class="is-num">+33.0%</td><td class="is-num is-empty">—</td><td class="is-num">−62.0%p</td></tr>
+<tr class="is-total"><td class="is-indent">영업이익</td><td class="is-num">44.0</td><td class="is-num">20.9%</td><td class="is-num is-empty">—</td><td class="is-num">637.7%</td><td class="is-num is-empty">—</td></tr>
+</tbody></table></div></div>
+<div class="w-card"><div class="w-card-head"><h3 class="w-card-title">매출 상세<small>지어낸 값</small></h3></div><div class="w-table-wrap is-plain"><table class="w-table" data-density="compact"><thead><tr><th>구분</th><th class="is-num">26.04</th><th class="is-num">26.05</th><th class="is-num">26.06</th><th class="is-num">26.07</th><th class="is-num">26.08</th><th class="is-num">26.09</th></tr></thead><tbody>
+<tr class="is-total"><td>셀인 매출 (억)</td><td class="is-num">193</td><td class="is-num">170</td><td class="is-num">161</td><td class="is-num">171</td><td class="is-num">189</td><td class="is-num">211</td></tr>
+<tr class="is-sub"><td>YoY</td><td class="is-num">+94.3%</td><td class="is-num">+45.1%</td><td class="is-num">+51.4%</td><td class="is-num">+89.2%</td><td class="is-num">+78.7%</td><td class="is-num">+95.0%</td></tr>
+<tr class="is-total"><td>영업이익 (억)</td><td class="is-num">35</td><td class="is-num">24</td><td class="is-num">−1</td><td class="is-num">17</td><td class="is-num">24</td><td class="is-num">44</td></tr>
+<tr class="is-sub"><td>YoY</td><td class="is-num">+218.3%</td><td class="is-num">+29.6%</td><td class="is-num is-empty">—</td><td class="is-num is-empty">—</td><td class="is-num">+304.5%</td><td class="is-num is-empty">—</td></tr>
+</tbody></table></div></div>
 <div class="w-blocks"><div class="w-table-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-sm" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
 <div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드 · 나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
 ${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
@@ -969,7 +981,7 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 | ⑤ | 프로필 | 셸 사이드바 **맨 아래**: Avatar 32 + 이름 + 팀. 누르면 위로 메뉴(개인 설정 · 로그아웃) |
 | ⑥ | 앱 사이드바 | 필요한 앱만, 폭 220 · **회색**(app-sidebar). 머리 줄 = 앱 · 영역 이름 + 오른쪽 끝 접기 버튼, 접으면 52 |
 | ⑦ | 본문 | 회색(surface-page) 바탕, 안쪽 20 / 24. PageHeader → 탭 → 내용(카드 흰색) |
-| ⑧ | 목차 | 보고서형 화면만, 본문 오른쪽 열(TableOfContents) |
+| ⑧ | 목차 | 보고서형 화면만, PageHeader 바로 아래 가로 한 줄(TableOfContents) |
 
 **두지 않는 것**
 - **다크 모드 · 테마 전환 버튼**: 밝은 화면만 쓴다(OS 2026-10-25 결정, 색 · 대비 · 차트 색을 한 벌만 관리).
@@ -979,7 +991,7 @@ add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이�
 **폭에 따라**
 - 1024 이상: 셸 사이드바 펼침(접으면 아이콘 줄 72).
 - 1024 미만: 셸 사이드바를 숨기고 ☰ 로 서랍을 연다. 앱 사이드바는 본문 위 선택 상자(Select · Combobox)로 바뀐다.
-- 1280 미만: 목차 열을 숨기고 PageHeader 오른쪽 "목차" 버튼.
+- 좁은 화면: 가로 목차가 넘치면 가로로 스크롤한다.
 
 **OS 안에 넣은 앱(iframe, 2026-12-09)**
 
@@ -1072,7 +1084,7 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 
 - 앱 · 화면마다 폭을 바꾸지 않는다. 끌어서 폭 바꾸기(리사이즈 손잡이)도 두지 않는다.
 - 메뉴 이름이 길면 한 줄 말줄임 + Tooltip(폭을 늘리지 않는다). 메뉴 이름은 한글 10자 안팎으로 짓는다.
-- 상단바 높이 56(\`topbar-height\`), 오른쪽 목차 열 180(\`toc-width\`)도 같은 방식으로 고정.
+- 상단바 높이 56(\`topbar-height\`)도 같은 방식으로 고정. 목차는 본문 위 가로 줄이라 폭 토큰이 없다.
 
 **펼침 화살표(2026-12-09 통일)**
 - 하위 메뉴가 있는 줄은 **항상 오른쪽 끝에 화살표**(lucide \`ChevronRight\` 16 · 흐린 회색)를 둔다. 접힘 → 오른쪽, 펼침 → 아래(90° 회전). 셸 사이드바 · 앱 사이드바 모두 같다.
@@ -1098,7 +1110,7 @@ ${refLine(['shadcn/ui Sidebar', 'WOS 메뉴 밀도 B 안 2026-11-10', 'Wyatt 202
 <div class="w-side is-app" id="side-app-demo" style="width:180px"><div class="w-side-head"><span class="w-side-title">${I('globe', 'w-ico-md')}사업계획</span><button class="w-btn is-ghost is-icon size-sm w-side-toggle" data-w-collapse="#side-app-demo" aria-expanded="true" aria-label="사이드바 접기">${I('panelLeft')}</button></div><div class="w-side-group">범위</div><button class="w-nav-item">Wyatt 전체</button><button class="w-nav-item is-parent" aria-expanded="true">어노브</button><div class="w-nav-sub"><button class="w-nav-item" aria-current="page">국내</button><button class="w-nav-item">중화권</button><button class="w-nav-item">앵글로</button></div><button class="w-nav-item">닥터포헤어</button><div style="margin-top:auto" class="w-label">앱 사이드바 · 회색</div></div>
 <div style="flex:1;padding:20px 24px;background:var(--surface-page)"><h1 class="w-page-title">’27년 사업계획</h1><div class="w-card" style="margin-top:16px"><span class="w-label">본문 바탕 = 앱 사이드바와 같은 회색, 카드만 흰색</span></div></div></div>`, { stage: false })
 
-const sections = [['s1', '요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익'], ['s6', '5. 손익 계산기']]
+const sections = [['s1', '0. 요약'], ['s2', '1. 매출 목표'], ['s3', '2. 주요 전략'], ['s4', '3. 마케팅 비용'], ['s5', '4. 손익'], ['s6', '5. 손익 계산기']]
 const skelCard = (n) => Array.from({ length: n }, () => '<div class="w-card" style="margin-bottom:12px"><span class="w-skel" style="height:12px;width:60%" aria-hidden="true"></span><span class="w-skel" style="height:48px" aria-hidden="true"></span></div>').join('')
 const tocBody = {
   s1: `<div class="w-kpis"><div class="w-kpi"><span class="w-kpi-name">’27년 매출 Target</span><span class="w-kpi-value">1,500<small>억</small></span><span class="w-kpi-sub">’26년 1,200억</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 공헌이익</span><span class="w-kpi-value">780<small>억</small></span><span class="w-kpi-sub">공헌이익률 52.0%</span></div><div class="w-kpi"><span class="w-kpi-name">’27년 영업이익</span><span class="w-kpi-value">75<small>억</small></span><span class="w-kpi-sub">’26년 84억 <span class="w-delta is-down">−9억</span></span></div></div>`,
@@ -1106,33 +1118,35 @@ const tocBody = {
   s3: skelCard(2), s4: skelCard(2), s5: skelCard(2),
   s6: `<div class="w-notice">${I('info')}<div><div class="w-notice-title">가정으로 따져 보는 계산기</div><div class="w-muted">여기서 바꾼 값은 위 계획 숫자를 바꾸지 않습니다.</div></div></div><div class="w-card" style="margin-top:12px"><div class="w-row" style="gap:16px;align-items:flex-end;flex-wrap:wrap"><label class="w-field"><span class="w-field-label">매출(억원)</span><input class="w-input w-num" value="1,500" style="width:140px;text-align:right" inputmode="decimal"></label><label class="w-field"><span class="w-field-label">마케팅비율(%)</span><input class="w-input w-num" value="26" style="width:120px;text-align:right" inputmode="decimal"></label><div class="w-kpi" style="margin-left:auto"><span class="w-kpi-name">예상 영업이익</span><span class="w-kpi-value">75<small>억</small></span></div></div></div>`,
 }
-add('TableOfContents', '내비게이션', 620, '한 페이지 + 오른쪽 목차(탭 대신)', ['GitHub Docs · MDN “On this page”', 'Atlassian Page layout', 'Notion 목차 블록'],
-`한 페이지 안의 구역으로 옮겨 가는 목차. **보고서형 화면**(큰 구역 4개 이상, 세로로 길게 읽는 화면)에만 둔다. 대시보드형에는 두지 않는다.
+add('TableOfContents', '내비게이션', 620, '한 페이지 + 본문 위 가로 목차(탭 대신)', ['W-BMS 경영 현황(2026-12)', 'Stripe Docs 구역 목차', 'Atlassian Page layout'],
+`한 페이지 안의 구역으로 옮겨 가는 목차. **보고서형 화면**(큰 구역 3개 이상, 세로로 길게 읽는 화면)에만 둔다. 대시보드형에는 두지 않는다.
 
 **탭으로 나눌지, 한 페이지에 이어 둘지(2026-12-09 결정)**
 
 | 경우 | 모양 | 예 |
 |---|---|---|
-| 한 문서의 이어지는 부분(위에서 아래로 읽는다) | **한 페이지 + 오른쪽 목차** | 사업계획(요약 · 매출 · 전략 · 비용 · 손익 · 손익 계산기), 월간 보고 |
+| 한 문서의 이어지는 부분(위에서 아래로 읽는다) | **한 페이지 + 본문 위 가로 목차** | 경영 현황(요약 · 매출 · 손익 · SCM), 사업계획(요약 · 매출 · 전략 · 비용 · 손익 · 손익 계산기) |
 | 서로 따로 쓰는 하위 화면(목록이 다르다) | Tabs | 목록 / 승인 대기 / 완료, 구성원 / 조직 |
 | 같은 데이터를 다르게 보기 | SegmentedControl | 월별 / 분기별, 금액 / 비중 |
 
 - 문서 안의 도구(손익 계산기 같은 "가정해 보는" 계산)는 **맨 끝 구역**에 두고 목차에도 넣는다. 구역 첫머리에 Notice 로 "여기서 바꾼 값은 위 계획 숫자를 바꾸지 않습니다" 를 적고, 계산기 입력이 위 구역 숫자를 바꾸지 않게 한다.
-- 구역 제목은 번호 + 명사(\`1. 매출 목표\`), 페이지 머리 바로 아래 첫 구역은 \`요약\`.
+- 구역 제목은 **번호 + 이름**(\`0. 요약\` · \`1. 회사 매출 트렌드\` · \`2. 손익\`). 목차 글자와 구역 제목이 똑같다.
 
-**목차 모양**
-- **자리**: 본문 **오른쪽 열**(폭 180), 위쪽에 맞춰 스크롤을 따라온다(sticky, 머리 아래 16). 화면 세로 가운데 고정 · 왼쪽 메뉴 아래는 쓰지 않는다.
-- **내용**: 구역 제목(h2)만, 필요하면 h3 까지. 8 ~ 12개 이하, 글자는 구역 제목과 똑같이.
-- **동작**: 지금 읽는 구역을 \`nav-selected\` 바탕 + 굵게로 표시(스크롤 스파이), 누르면 부드럽게 이동하고 주소에 \`#구역\` 을 남긴다(링크로 바로 그 구역을 열 수 있다).
-- **좁은 화면**(\`toc-min-width\` 1280 미만): 목차 열을 숨기고 페이지 머리 오른쪽 "목차" 버튼(DropdownMenu)으로 연다.
-- OS 안에 넣은 앱도 같은 자리 · 같은 모양.
+**목차 모양(2026-12-09, W-BMS 경영 현황과 같게)**
+- **자리**: PageHeader **바로 아래 가로 한 줄**. 머리(제목 + 목차)가 함께 화면 위에 붙어 스크롤을 따라온다(sticky, 바탕 \`surface-page\`). 오른쪽 열 · 화면 세로 가운데 · 왼쪽 메뉴 아래에는 두지 않는다.
+- **모양**: 밑줄 탭과 같다. 높이 40 · 글자 15 medium · 흐린 글자 · 아래 1px \`border\`. 지금 읽는 구역은 전경색 + 아래 2px 전경색 선.
+- **오른쪽 끝**(\`w-toc-tools\`): 화면 전체에 걸리는 기간 · 기준 도구(SegmentedControl · 날짜 · 변경 알림)를 목차와 같은 줄에 둔다. 구역 하나에만 걸리는 도구는 그 구역 안에.
+- **구역**: 구역 사이 1px \`border\` 선 + 위아래 32, 제목 heading-md. 구역 안 탭(관리손익 / 결산손익 같은)은 그 구역 안의 Tabs 로 따로.
+- **동작**: 스크롤하면 지금 구역을 표시(스크롤 스파이), 누르면 머리 바로 아래로 부드럽게 이동하고 주소에 \`#구역\` 을 남긴다. 동작 줄이기면 바로 이동.
+- **좁은 화면**: 목차가 넘치면 가로로 스크롤(스크롤 막대 숨김)하고, 지금 구역이 늘 보이게 옮긴다. 다른 버튼으로 바꾸지 않는다.
+- 탭과 같은 모양이므로 **한 화면에 목차와 페이지 탭을 같이 두지 않는다**.
 
-${refLine(['GitHub Docs · MDN “On this page”', 'Atlassian Page layout', 'Notion 목차 블록'])}`,
-`<div data-w-scroll style="height:540px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-page);padding:20px 24px">
-<div class="w-page-head"><h1 class="w-page-title">’27 사업계획</h1></div>
-<div class="w-doc"><div>${sections.map(([id, t]) => `<section id="${id}"><h2>${t}</h2>${tocBody[id]}</section>`).join('')}</div>
-<nav class="w-toc" data-w-toc aria-label="이 페이지 목차"><div class="w-toc-title">목차</div>${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav></div></div>
-<span class="w-label">탭 없이 한 페이지. 스크롤하거나 목차를 누르면 이동하고, 지금 구역이 표시됩니다. 예시 값은 지어낸 값입니다.</span>`, { gray: false })
+${refLine(['W-BMS 경영 현황(2026-12)', 'Stripe Docs 구역 목차', 'Atlassian Page layout'])}`,
+`<div data-w-scroll style="height:540px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-page);padding:0 24px 20px">
+<div class="w-doc-head"><div class="w-page-head"><h1 class="w-page-title">’27 사업계획</h1></div>
+<nav class="w-toc" data-w-toc aria-label="이 페이지 목차">${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<div class="w-toc-tools"><div class="w-seg" data-w-single role="group" aria-label="기준"><button aria-pressed="true">연간</button><button aria-pressed="false">분기</button></div></div></nav></div>
+<div class="w-doc">${sections.map(([id, t]) => `<section id="${id}"><h2>${t}</h2>${tocBody[id]}</section>`).join('')}</div></div>
+<span class="w-label">탭 없이 한 페이지. 스크롤하거나 목차를 누르면 이동하고, 지금 구역에 밑줄이 갑니다. 예시 값은 지어낸 값입니다.</span>`, { gray: false })
 
 add('Pagination', '내비게이션', 150, '쪽 이동', ['shadcn/ui Pagination'],
 `긴 목록을 쪽으로 나눌 때 표 아래 오른쪽. 앞 · 뒤 버튼 + 쪽 번호 + 총 개수.

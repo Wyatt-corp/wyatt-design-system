@@ -22,13 +22,13 @@
 ### 사업계획(OS `/wos/bm/plan`)
 - 차트 범례 체크박스가 초록 채움 → 전경색(Checkbox).
 - "’27년 수치 기준" 안내 상자가 진한 파랑 바탕 → 회색 Notice.
-- 목차가 왼쪽 범위 트리 아래 → 본문 오른쪽 sticky 열(TableOfContents).
+- 목차가 왼쪽 범위 트리 아래 → PageHeader 아래 가로 목차(TableOfContents).
 - 제목 아래 설명 줄 삭제.
 - 증감 색 반대로(+ 빨강).
 
 ### 글로벌 비즈니스(wyatt-global-market, OS 안 iframe)
 - OS 안에서 앱 자체 사이드바가 보여 메뉴가 세 겹(OS · 앱 · 목차) → iframe 일 때 앱 사이드바 숨김.
-- 목차가 화면 세로 가운데 고정 → 오른쪽 열 위쪽 sticky.
+- 목차가 화면 세로 가운데 고정 → PageHeader 아래 가로 목차(머리와 함께 위에 붙음).
 - 글자 크기 단계(11 · 11.5 · 12.5 · 13 · 13.5 px 등 임의값 다수) → 역할 스타일.
 - 페이지 제목 30px → `heading-lg` 24, KPI 28 → `metric-md` 24.
 
