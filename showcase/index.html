@@ -376,9 +376,8 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 .w-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .w-card-title { margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm); font-weight: var(--weight-bold); display: flex; align-items: baseline; gap: var(--space-2); }
 .w-card-title small { font-size: var(--text-body-sm); font-weight: var(--weight-regular); color: var(--muted-foreground); }
-.w-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--card-border); border-radius: var(--radius-lg); background: var(--background); }
-.w-kpi { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: 4px; }
-.w-kpi + .w-kpi { box-shadow: inset 1px 0 0 var(--border); }
+.w-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--block-gap); }
+.w-kpi { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--card-border); border-radius: var(--radius-lg); background: var(--background); }
 .w-kpi-name { font-size: var(--text-body-sm); line-height: var(--leading-body-sm); color: var(--muted-foreground); font-weight: var(--weight-medium); }
 .w-kpi-value { font-size: var(--text-metric-md); line-height: 28px; font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
 .w-kpi-value small { font-size: var(--text-body-sm); font-weight: var(--weight-regular); color: var(--muted-foreground); margin-left: 2px; }

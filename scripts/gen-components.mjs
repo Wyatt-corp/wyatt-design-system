@@ -452,7 +452,7 @@ ${refLine(['국내 증권 관례', 'global-market numeric-colors'])}`,
 <div class="w-kpi" style="padding:0"><span class="w-kpi-name">’27년 마케팅비</span><span class="w-kpi-value">390<small>억</small></span><span class="w-kpi-sub">투입률 26.0% <span class="w-delta is-up">증감 +1.0%p</span></span></div>`)
 
 add('MetricCard', '데이터 표시', 200, 'KPI 요약 줄', ['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'],
-`화면 맨 위의 핵심 숫자 줄. 한 카드 안에 같은 폭 칸 4 ~ 6개, 칸 사이 세로 선.
+`화면 맨 위의 핵심 숫자 줄. **숫자마다 따로 카드**를 같은 폭으로 3 ~ 6개 나란히 둔다(사이 16 = \`block-gap\`, 좁으면 줄바꿈). 한 상자 안에 칸을 세로 선으로 나누는 모양은 쓰지 않는다(2026-12-09 결정: 숫자 하나하나가 따로 읽히고, 카드 · 차트 카드와 같은 모양으로 맞는다).
 
 - 칸: 이름(13 흐림) → 값(metric-md 26 굵게 + 단위 13 흐림) → 아래 설명 한 줄(13, 증감은 DeltaNumber).
 - 숫자는 \`tabular-nums\`, 천 단위 쉼표, 단위는 값 뒤 작게(\`1,500억\`).
@@ -991,7 +991,7 @@ ${refLine(['Atlassian Page header', 'WOS 본문 머리 2026-11-10', 'Wyatt 2026-
 <div class="w-page-head" style="border-top:1px solid var(--border);padding-top:16px"><div><h1 class="w-page-title">’27년 사업계획 <button class="w-info-btn" aria-label="자료 안내" title="수정 중인 자료라 내용이 바뀔 수 있습니다">${I('info')}</button></h1></div></div>
 <div class="w-label">✕ 쓰지 않는 모양: 제목 아래 "수정 중인 자료라 내용이 바뀔 수 있습니다." 같은 설명 줄</div>`)
 
-add('AppShell', '내비게이션', 814, '화면 틀(GNB) · 상단바 · 사이드바 · 프로필 · 알림', ['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Blocks', 'Atlassian Page layout'],
+add('AppShell', '내비게이션', 850, '화면 틀(GNB) · 상단바 · 사이드바 · 프로필 · 알림', ['OS 셸(상단바 · 사이드바 두 층)', 'shadcn/ui Sidebar · Blocks', 'Atlassian Page layout'],
 `모든 앱이 같은 자리에 같은 것을 두는 화면 틀. 앱은 이 틀 안의 본문만 만든다.
 
 | 번호 | 자리 | 규칙 |
