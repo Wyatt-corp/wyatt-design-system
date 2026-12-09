@@ -47,7 +47,7 @@
 - 높이: 카드 안 기본 240, 작은 카드 160. 폭은 카드에 맞춘다.
 
 **툴팁**
-- 흰 카드(`border`, `shadow-md`, 모서리 8), 머리 = x 값 굵게, 줄마다 색 점 8, 계열 이름, 값(오른쪽 정렬, `tabular-nums`, 단위). 증감이 있으면 마지막 줄에 DeltaNumber.
+- 흰 카드(`border`, `shadow-md`, 모서리 radius-lg), 머리 = x 값 굵게, 줄마다 색 점 8, 계열 이름, 값(오른쪽 정렬, `tabular-nums`, 단위). 증감이 있으면 마지막 줄에 DeltaNumber.
 - 마우스 위치 표시: 막대 차트는 그 묶음 뒤 `muted` 띠, 선 차트는 세로 1px `border` 선.
 
 ```tsx
