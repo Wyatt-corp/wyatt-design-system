@@ -97,15 +97,15 @@ export function chartConfig(labels) {
 
 /** vega-embed 의 config: vegaEmbed(el, spec, { config: vegaLiteConfig, actions: false }) */
 export const vegaLiteConfig = {
-  "font": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+  "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
   "background": "transparent",
   "padding": 0,
   "view": {
     "stroke": null
   },
   "axis": {
-    "labelFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
-    "titleFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "labelFont": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "titleFont": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "labelFontSize": 13,
     "titleFontSize": 13,
     "labelColor": "oklch(0.547 0 0)",
@@ -127,7 +127,7 @@ export const vegaLiteConfig = {
   "legend": {
     "orient": "top",
     "direction": "horizontal",
-    "labelFont": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "labelFont": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "labelFontSize": 13,
     "labelColor": "oklch(0.547 0 0)",
     "symbolType": "circle",
@@ -135,7 +135,7 @@ export const vegaLiteConfig = {
     "title": null
   },
   "title": {
-    "font": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "fontSize": 17,
     "fontWeight": 653,
     "color": "oklch(0.145 0 0)",
@@ -186,7 +186,7 @@ export const vegaLiteConfig = {
     ]
   },
   "text": {
-    "font": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "fontSize": 13,
     "color": "oklch(0.145 0 0)"
   },

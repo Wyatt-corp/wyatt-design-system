@@ -14,8 +14,8 @@ for fam,v in t.items():
     for x in v['tokens']: css.append(f'--{x["name"]}:{cv(x["value"])};')
 for k,v in t['type']['families'].items(): css.append(f'--font-{k}:{v};')
 css.append('}')
-font=base64.b64encode(open(P+'fonts/noto-sans-kr-variable.woff2','rb').read()).decode()
-css.insert(0,f'@font-face{{font-family:"Noto Sans KR";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:100 900;font-display:swap}}')
+font=base64.b64encode(open(P+'fonts/pretendard-variable.woff2','rb').read()).decode()
+css.insert(0,f'@font-face{{font-family:"Pretendard Variable";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:45 920;font-display:swap}}')
 tokcss='\n'.join(css)
 bcss=open(P+'components/bundle.css').read()
 bjs=open(P+'components/bundle.js').read()
@@ -93,7 +93,7 @@ def bars(fam,kind):
     return ''.join(out)
 sizes=''.join(f'<div class="sc-tok"><b>{x["name"]}</b><span>{x["value"]}</span></div>' for x in t['size']['tokens'])
 shadows=''.join(f'<div class="sc-tok"><i style="display:inline-block;width:64px;height:40px;background:var(--background);border-radius:8px;box-shadow:var(--{x["name"]})"></i><b>{x["name"]}</b></div>' for x in t['shadow']['tokens'])
-found=[('f-color','색',colorsec),('f-type','글자 · Noto Sans KR',typesec),('f-space','간격 · 크기 · 모서리 · 그림자',f'<h3 class="sc-h3">간격</h3><div class="sc-toks">{bars("spacing","w")}</div><h3 class="sc-h3">크기</h3><div class="sc-toks">{sizes}</div><h3 class="sc-h3">모서리</h3><div class="sc-toks">{bars("radius","r")}</div><h3 class="sc-h3">그림자</h3><div class="sc-toks">{shadows}</div>')]
+found=[('f-color','색',colorsec),('f-type','글자 · Pretendard',typesec),('f-space','간격 · 크기 · 모서리 · 그림자',f'<h3 class="sc-h3">간격</h3><div class="sc-toks">{bars("spacing","w")}</div><h3 class="sc-h3">크기</h3><div class="sc-toks">{sizes}</div><h3 class="sc-h3">모서리</h3><div class="sc-toks">{bars("radius","r")}</div><h3 class="sc-h3">그림자</h3><div class="sc-toks">{shadows}</div>')]
 choose='''<div class="w-table-wrap"><table class="w-table"><thead><tr><th>용도</th><th>부품</th></tr></thead><tbody><tr><td>보기 전환(2 ~ 5개, 즉시 반영)</td><td><a href="#c-SegmentedControl">SegmentedControl</a></td></tr><tr><td>하위 화면 이동</td><td><a href="#c-Tabs">Tabs</a></td></tr><tr><td>즉시 적용 설정</td><td><a href="#c-Switch">Switch</a></td></tr><tr><td>폼 켜고 끄기 · 다중 선택</td><td><a href="#c-Checkbox">Checkbox</a></td></tr><tr><td>폼 단일 선택(2 ~ 5개, 전부 표시)</td><td><a href="#c-RadioGroup">RadioGroup</a></td></tr><tr><td>단일 선택(6개 이상 · 좁은 자리)</td><td><a href="#c-Select">Select</a></td></tr><tr><td>긴 목록 검색 선택(사람 · 조직)</td><td><a href="#c-Combobox">Combobox</a></td></tr><tr><td>목록 필터(다중)</td><td><a href="#c-FilterChips">FilterChips</a></td></tr><tr><td>도구 켜고 끄기</td><td><a href="#c-ToggleButton">ToggleButton</a></td></tr><tr><td>자세한 내용 접기 · 펼치기(토글)</td><td><a href="#c-Collapsible">Collapsible</a></td></tr><tr><td>동작 목록</td><td><a href="#c-DropdownMenu">DropdownMenu</a></td></tr><tr><td>날짜 · 기간</td><td><a href="#c-DatePicker">DatePicker</a></td></tr></tbody></table></div>'''
 found.append(('f-choose','용도별 컨트롤',choose))
 found.append(('f-write','말투 · 라벨 · 이름',md2html(open(P+'writing.md').read())))
@@ -140,7 +140,7 @@ body{{margin:0;background:var(--surface-page);color:var(--foreground);font-famil
 @media (max-width:1279px){{.sc-wrap{{grid-template-columns:minmax(0,1fr)}}.sc-toc{{display:none}}}}
 </style></head>
 <body>
-<div class="sc-top"><div class="sc-top-in"><b>Wyatt 디자인 한눈에 보기</b><span class="w-badge tone-neutral">부품 {len(comps)}개</span><span class="w-badge tone-neutral">Noto Sans KR</span><span style="margin-left:auto" class="w-label">원본: Wyatt 디자인 시스템</span></div></div>
+<div class="sc-top"><div class="sc-top-in"><b>Wyatt 디자인 한눈에 보기</b><span class="w-badge tone-neutral">부품 {len(comps)}개</span><span class="w-badge tone-neutral">Pretendard</span><span style="margin-left:auto" class="w-label">원본: Wyatt 디자인 시스템</span></div></div>
 <div class="sc-wrap">
 <main>{''.join(sec)}</main>
 <nav class="w-toc sc-toc" aria-label="이 페이지 목차"><div class="w-toc-title">목차</div>{''.join(toc)}</nav>
@@ -165,11 +165,11 @@ print(len(page)//1024,'KB',len(comps))
 # ── dist: 앱이 가져다 쓰는 파일 ──
 import shutil
 os.makedirs('dist/fonts', exist_ok=True)
-shutil.copy(P + 'fonts/noto-sans-kr-variable.woff2', 'dist/fonts/')
+shutil.copy(P + 'fonts/pretendard-variable.woff2', 'dist/fonts/')
 shutil.copy(P + 'fonts/OFL.txt', 'dist/fonts/')
 head = '/* Wyatt 디자인 시스템 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py */\n'
 root = [l for l in css if not l.startswith('@font-face')]
-face = '@font-face{font-family:"Noto Sans KR";src:url("./fonts/noto-sans-kr-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}'
+face = '@font-face{font-family:"Pretendard Variable";src:url("./fonts/pretendard-variable.woff2") format("woff2");font-weight:45 920;font-display:swap}'
 open('dist/tokens.css', 'w').write(head + face + '\n' + '\n'.join(root).replace(';', ';\n  ').replace('{', '{\n  ') + '\n')
 # Tailwind v4: 유틸리티 이름(bg-brand · text-heading-lg · rounded-radius-md 대신 rounded-md)을 토큰에 잇는다
 th = ['@theme inline {']

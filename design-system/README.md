@@ -10,7 +10,7 @@ Wyatt 의 모든 업무 화면(OS · BM · 사업계획 · SCM · 글로벌 비�
 
 ## 글꼴 · 글자
 
-- 글꼴은 **Noto Sans KR** 하나(가변 100 ~ 900, `fonts/noto-sans-kr-variable.woff2`, SIL OFL 1.1). 한글 · 영문 · 숫자 모두. 대체 순서는 Apple SD Gothic Neo → Malgun Gothic. 고정폭 글만 `mono`(시스템 고정폭: ui-monospace · SF Mono · Consolas).
+- 글꼴은 **Pretendard** 하나(가변 45 ~ 920, `fonts/pretendard-variable.woff2`, SIL OFL 1.1, 2026-12-09 Noto Sans KR 에서 바꿈). 한글 · 영문 · 숫자 모두. 영문 · 숫자가 Inter 바탕이라 한글과 잘 섞이고 숫자 폭이 고르다. 대체 순서는 시스템 글꼴(-apple-system) → Apple SD Gothic Neo → Malgun Gothic. 고정폭 글만 `mono`(시스템 고정폭: ui-monospace · SF Mono · Consolas).
 - 크기 · 줄 높이 · 굵기는 역할 스타일 하나로 고른다(OS 역할 표, Atlassian Typography 기반).
 
 | 역할 | 스타일 | 크기/줄 | 쓰는 곳 |

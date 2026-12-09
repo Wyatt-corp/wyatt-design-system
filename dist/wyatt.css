@@ -162,7 +162,7 @@ textarea.w-input { height: auto; min-height: 84px; padding: var(--space-2) var(-
 @keyframes w-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* 배지 */
-.w-badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 var(--space-2); border: 1px solid; border-radius: var(--radius-sm); font-size: var(--text-body-sm); font-weight: var(--weight-medium); white-space: nowrap; }
+.w-badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 var(--space-2); border: 1px solid; border-radius: var(--radius-sm); font-size: var(--text-body-sm); line-height: 18px; font-weight: var(--weight-medium); white-space: nowrap; vertical-align: middle; }
 .w-badge.tone-neutral { background: var(--muted); border-color: var(--border); color: var(--secondary-foreground); }
 .w-badge.tone-primary { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 30%, transparent); color: var(--brand-strong); }
 .w-badge.tone-success { background: color-mix(in srgb, var(--success) 10%, var(--background)); border-color: color-mix(in srgb, var(--success) 30%, transparent); color: var(--success-foreground); }

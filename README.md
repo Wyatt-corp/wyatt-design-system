@@ -9,7 +9,7 @@ Wyatt 업무 앱(OS · BM · 사업계획 · SCM · 글로벌 비즈니스 · HR
 
 | 항목 | 값 |
 |---|---|
-| 글꼴 | Noto Sans KR(가변, `dist/fonts`, SIL OFL) |
+| 글꼴 | Pretendard(가변, `dist/fonts`, SIL OFL) |
 | 글자 크기 | OS 역할 표 — 본문 14 · 작은 글 12 · 제목 24 / 20 / 16 · KPI 24 |
 | 굵기 | 400 · 500 · 653 |
 | 증감 색 | 늘면 빨강(`up`) · 줄면 파랑(`down`), 위험 빨강(`destructive`)과 다른 토큰 |
@@ -74,5 +74,5 @@ Tailwind 를 쓰지 않는 앱:
 
 - 이 레포는 Wyatt 업무 앱을 위해 공개해 둔 것이다. 규칙과 코드는 누구나 볼 수 있지만, 따로 정한 라이선스가 없으므로 Wyatt 밖에서 가져다 쓰는 것은 허락하지 않는다.
 - Wyatt 로고 · 이름 · 앱 아이콘(`design-system/assets/Logos`)은 Wyatt 의 상표다. Wyatt 앱에서만 쓴다.
-- 글꼴 Noto Sans KR 은 SIL Open Font License 1.1 이다(`design-system/fonts/OFL.txt`).
+- 글꼴 Pretendard 는 SIL Open Font License 1.1 이다(`design-system/fonts/OFL.txt`).
 - 예시의 숫자 · 브랜드 · 사람 이름은 모두 지어낸 값이다.

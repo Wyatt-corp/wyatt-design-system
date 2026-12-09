@@ -6,7 +6,6 @@
 
 | 결정 | 지금 | 바꿀 앱 |
 |---|---|---|
-| 글꼴 Noto Sans KR | OS · RA 는 Pretendard | OS(`wos-shadcn` `--font-sans`, Astryx 테마) · RA(`index.css`) |
 | 증감 늘면 빨강 · 줄면 파랑 | OS 사업계획 + 파랑/− 빨강, BM 대시보드 DeltaText 초록/빨강 | OS(AGENTS.md 색 규칙, `DeltaText` · `SignedText`) |
 | SegmentedControl 회색 트랙 + 미끄러지는 흰 알약 | OS shadcn 규칙은 "회색 트랙 세그먼트 금지"(테두리 칸), BM(Astryx)은 회색 트랙 | OS(`apps/wos/AGENTS.md` 탭 · 칩 절 · 세그먼트 부품), HR · 글로벌 비즈니스 세그먼트 |
 | 포커스 링 진하게 | OS `--ring` oklch(0.708) 흰 바탕 2.59(3:1 미달) | OS(`colors.css` `--ring` → oklch(0.556)), HR · RA · 글로벌 비즈니스 링 색 |
@@ -39,7 +38,6 @@
 ### RA
 - Tailwind 단계를 덮어쓴 크기(`text-xs` 13 · `text-sm` 15) → 역할 스타일(12 · 14).
 - 임의 크기 `text-[10px]` · `text-[11px]` → `body-sm` 12.
-- 글꼴 Pretendard → Noto Sans KR.
 - OS 안(iframe)에서 앱 사이드바 맨 아래 프로필 줄(이름 · 계정 메뉴)이 OS 프로필과 겹쳐 보임 → OS 안이면 프로필 줄을 그리지 않음(사이드바는 설정 · 개발자 설정까지).
 
 ### OS 전체

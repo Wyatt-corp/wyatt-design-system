@@ -7,14 +7,14 @@ Wyatt 디자인 시스템(`tokens.json`)과 OS 가 지금 쓰는 Astryx 테마(`
 
 ## 한눈에
 
-**가장 큰 차이 여섯**: 기본 글자(14 → **15**, 작은 글 12 → 13) · 글꼴(Pretendard → Noto Sans KR) · 증감 색(Astryx 에 없음) · 조밀 표 글자(OS 테마 12 → 15) · 기본 컨트롤 높이(32 → 36) · 굵기(600 · 700 → 653).
+**가장 큰 차이 다섯**: 기본 글자(14 → **15**, 작은 글 12 → 13) · 증감 색(Astryx 에 없음) · 조밀 표 글자(OS 테마 12 → 15) · 기본 컨트롤 높이(32 → 36) · 굵기(600 · 700 → 653).
 
 ## 글자
 
 | 항목 | 디자인 시스템 | OS Astryx 테마 | 비교 | Wyatt 테마에서 |
 |---|---|---|---|---|
-| 글꼴 | **Noto Sans KR** | Pretendard Variable | 다름(결정 있음) | `typography.body · heading.family` = Noto Sans KR, 글꼴 파일은 디자인 시스템 `fonts/` |
-| 숫자 글꼴 | Noto Sans KR + `tabular-nums` | Pretendard | 다름(결정 있음) | 위와 같이 바뀐다 |
+| 글꼴 | **Pretendard Variable** | Pretendard Variable | **같음**(12-09 Pretendard 로 맞춤) | — |
+| 숫자 글꼴 | Pretendard + `tabular-nums` | Pretendard | **같음** | 숫자 칸은 `tabular-nums` |
 | 코드 글꼴 | 시스템 고정폭(ui-monospace · SF Mono · Consolas) | ui-monospace · SF Mono | **같음**(12-09 정함: 글꼴 파일을 더 싣지 않는다) | — |
 | 본문 | **15 / 22** | 14 / 20(`text-body`) | 다름(결정 있음, 12-09 한 단계 키움) | `--font-size-base` 15 · `text-body-leading` 22 |
 | 라벨(버튼 · 탭) | 15 / 22 · 500 | 14 / 20 · 500(`text-label`) | 다름(결정 있음) | 본문과 함께 15 |

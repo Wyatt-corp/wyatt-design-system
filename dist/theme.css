@@ -88,7 +88,7 @@
   --color-ai-badge-start: var(--ai-badge-start);
   --color-ai-badge-end: var(--ai-badge-end);
   --color-ai-link: var(--ai-link);
-  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-heading-2xl: 34px;
   --text-heading-2xl--line-height: 40px;

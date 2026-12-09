@@ -1,5 +1,5 @@
 /* Wyatt 디자인 시스템 — design-system/tokens.json 에서 만든 파일. 직접 고치지 말고 python3 scripts/build.py */
-@font-face{font-family:"Noto Sans KR";src:url("./fonts/noto-sans-kr-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Pretendard Variable";src:url("./fonts/pretendard-variable.woff2") format("woff2");font-weight:45 920;font-display:swap}
 :root{
   
 --background:oklch(1 0 0);
@@ -340,7 +340,7 @@
   
 --icon-gap:6px;
   
---font-sans:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+--font-sans:"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   
 --font-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   
