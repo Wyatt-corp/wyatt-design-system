@@ -51,7 +51,7 @@ add('Button', '동작', 230, '기본 · 보조 · 위험 · 크기', ['shadcn/ui
 | destructive | 삭제 같은 위험 동작(테두리 + 빨강 글자). 빨강으로 채우지 않는다 |
 | link | 글 안의 이동 |
 
-- 크기는 \`size\` 로만 고른다: xs 24(표 칸 안, 그림자 없음, 글자 13) · toolbar 28(도구 줄) · sm 32(카드 · 페이지 머리 · 대화상자) · default 36 · lg 40. 같은 줄의 입력 · 선택 상자와 같은 size 를 쓴다.
+- 크기는 \`size\` 로만 고른다: xs 24(표 칸 안, 그림자 없음, 글자 14) · toolbar 28(도구 줄) · sm 32(카드 · 페이지 머리 · 대화상자) · default 36 · lg 40. 같은 줄의 입력 · 선택 상자와 같은 size 를 쓴다.
 - 글자는 동사로 끝낸다: "저장", "내보내기", "삭제". 아이콘만 있는 버튼은 \`aria-label\` 과 툴팁을 둔다.
 - 기다리는 동안은 글자 앞에 Spinner + \`disabled\`. 글자를 "저장 중…"으로 바꾸지 않는다.
 - 한 화면에 기본 버튼은 하나. 화면 CSS 로 버튼을 초록 · 빨강으로 칠하지 않는다.
@@ -64,14 +64,14 @@ ${refLine(['shadcn/ui Button', 'WOS 버튼 규칙 2026-11-06'])}`,
 
 /* ───────── 입력 ───────── */
 add('Input', '입력', 290, '글자 입력 · 검색 · 오류', ['shadcn/ui Input', 'shadcn/ui Textarea'],
-`한 줄 · 여러 줄 글자를 받는 칸. 라벨은 칸 위(굵게), 도움말 · 오류는 칸 아래 13px.
+`한 줄 · 여러 줄 글자를 받는 칸. 라벨은 칸 위(굵게), 도움말 · 오류는 칸 아래 14px.
 
 - 라벨은 늘 보인다. placeholder 를 라벨 대신 쓰지 않는다(예시 값만).
 - 오류는 테두리 \`destructive\` + 아래 한 줄 이유("2026-12-31 이전 날짜만 넣을 수 있습니다"). 색만으로 알리지 않는다.
 - 숫자 입력은 오른쪽 정렬 · 천 단위 쉼표 · \`inputmode="decimal"\`(휴대폰 숫자판). 단위는 칸 오른쪽 바깥에 흐리게.
 - 높이는 Button 과 같은 size 단계(xs 24 · sm 32 · default 36). 표 칸 안은 xs.
 **검색 칸(어디서나 하나, 2026-12-09)**
-- 목록 · 표 · 상단바 · 사이드바 · 패널에서 "걸러 찾는" 칸은 모두 같다: **높이 32 · 글자 15 · 왼쪽 돋보기 16 · 폭 240**(사이드바 · 패널 · 좁은 화면은 꽉 채움 \`is-block\`). 화면마다 높이 · 폭 · 글자를 바꾸지 않는다.
+- 목록 · 표 · 상단바 · 사이드바 · 패널에서 "걸러 찾는" 칸은 모두 같다: **높이 32 · 글자 16 · 왼쪽 돋보기 16 · 폭 240**(사이드바 · 패널 · 좁은 화면은 꽉 채움 \`is-block\`). 화면마다 높이 · 폭 · 글자를 바꾸지 않는다.
 - placeholder 는 찾을 대상만 명사로(\`이름 · 사번 · 조직\`, \`브랜드 · 나라\`). "검색어를 입력하세요" 같은 문장은 쓰지 않는다.
 - 입력하면 바로 거른다(누르는 버튼 없음, 300ms 기다렸다가). 값이 있으면 오른쪽 끝에 지우기 X.
 - 같은 줄의 버튼 · 필터도 32 로 맞춘다. 표 위 도구 줄은 검색 칸이 기준이다.
@@ -90,7 +90,7 @@ add('Select', '입력', 415, '단일 선택 목록', ['shadcn/ui Select', 'Radix
 
 - 6개 이상이거나 자리가 좁을 때 쓴다. 2 ~ 5개이고 바로 화면이 바뀌면 SegmentedControl, 폼 안에서 모두 보여야 하면 RadioGroup.
 - 화살표는 부품이 그린다: ChevronDown 16px · 흐린 회색 · 오른쪽 여백 = 왼쪽 여백. 브라우저 기본 화살표 · ▾ 글자를 쓰지 않는다.
-- 왼쪽에 13px 흐린 라벨("기준월")을 붙이면 필터 줄에서 무엇을 고르는지 보인다.
+- 왼쪽에 14px 흐린 라벨("기준월")을 붙이면 필터 줄에서 무엇을 고르는지 보인다.
 - 서버 폼(\`name\` 제출) · 빈 값 선택지 · 아주 긴 목록은 네이티브 select 를 같은 모양으로(NativeSelect).
 - 열린 목록은 Esc · 바깥 클릭으로 닫힌다.
 
@@ -108,7 +108,7 @@ add('Combobox', '입력', 360, '검색 선택', ['shadcn/ui Combobox', 'Radix Po
 `목록이 길어 **입력해서 찾아 고르는** 상자(조직 · 사람 · 품번). 글자를 칠 때마다 목록을 거르고, 고르면 상자가 고른 값으로 바뀐다.
 
 - 목록이 20개를 넘거나 서버에서 찾아 와야 하면 Combobox, 그보다 적으면 Select.
-- 항목은 두 줄까지: 이름(15) + 흐린 부가 정보(13, “인사팀 · 매니저 · 2021031”).
+- 항목은 두 줄까지: 이름(16) + 흐린 부가 정보(14, “인사팀 · 매니저 · 2021031”).
 - 고른 뒤에는 회색(muted) 상자에 이름 + 부가 정보 + 오른쪽 ✕(다시 고르기). 고른 상태를 초록으로 칠하지 않는다.
 - 찾는 중은 목록 자리에 Spinner + “찾는 중…”, 결과가 없으면 “‘홍길’과 맞는 사람이 없습니다”.
 - 서버 검색은 입력이 멈추고 200ms 뒤에 보낸다. ↑ ↓ Enter 로 고르고 Esc 로 닫는다.
@@ -213,7 +213,7 @@ add('Tabs', '선택', 220, '하위 화면 이동(밑줄 탭)', ['Primer Underlin
 
 - 예: 목록 / 승인 대기 / 완료, sell-out / sell-in, 구성원 / 조직.
 - **탭으로 나누지 않는 것**: 한 문서의 이어지는 부분(사업계획의 요약 · 매출 · 손익 · 손익 계산기 등)은 탭이 아니라 **한 페이지에 세로로 이어 두고 본문 위 가로 목차**(TableOfContents)로 옮겨 간다. 탭은 서로 따로 쓰는 하위 화면이 둘 이상일 때만.
-- 글자 15 medium, 고른 탭만 전경색 글자 + 2px 전경색 밑줄, 나머지는 흐린 글자, 줄 아래 1px 구분선.
+- 글자 16 medium, 고른 탭만 전경색 글자 + 2px 전경색 밑줄, 나머지는 흐린 글자, 줄 아래 1px 구분선.
 - 탭 옆 개수는 CountBadge(neutral).
 - 같은 데이터를 다르게 보는 것이면 SegmentedControl 이다(탭으로 만들지 않는다).
 - 페이지 머리 바로 아래에 두고, 고른 탭은 주소(\`?tab=\`)에 남겨 새로 고침 · 링크 공유에도 유지한다.
@@ -256,7 +256,7 @@ add('Collapsible', '선택', 340, '토글 · 접기 펼치기', ['Notion 토글 
 | 묶음(Accordion) | 같은 수준 항목 여러 개를 한 상자에(자주 묻는 질문, 권역별 세부 전략) |
 
 - 앞쪽 ▸ 화살표(ChevronRight 16, 흐린 회색)가 펼치면 아래로 90° 돈다. +/− 기호를 쓰지 않는다.
-- 제목 줄 44(묶음) · 32(토글 줄), 글자 15 medium. 오른쪽에 개수 · 기준을 흐린 13px 로.
+- 제목 줄 44(묶음) · 32(토글 줄), 글자 16 medium. 오른쪽에 개수 · 기준을 흐린 14px 로.
 - 펼친 내용은 제목 글자 선에 맞춰 들여 쓴다. 펼친 상태 바탕을 칠하지 않는다(선택이 아니다).
 - 핵심 숫자 · 오류는 접어 두지 않는다. 처음부터 펼쳐 둘 것은 \`open\`.
 - 묶음은 여러 개를 함께 펼칠 수 있게 둔다(하나만 펼치기는 비교가 어려울 때만).
@@ -278,7 +278,7 @@ add('DropdownMenu', '선택', 302, '동작 메뉴', ['shadcn/ui Dropdown Menu', 
 `버튼을 누르면 열리는 **동작** 목록(값을 고르는 것은 Select). 더 보기(⋯) · 내보내기 · 행 동작에 쓴다.
 
 - 항목은 동사: "복사", "엑셀로 내보내기", "삭제". 위험 동작은 맨 아래, 구분선 뒤, 빨강 글자.
-- 묶음 머리(13px bold 흐림)와 구분선으로 나눈다. 단축키는 오른쪽 흐린 글자.
+- 묶음 머리(14px bold 흐림)와 구분선으로 나눈다. 단축키는 오른쪽 흐린 글자.
 - 메뉴 상자: radius-lg · shadow-md · 항목 32px · hover accent.
 - 오른쪽 끝 버튼에서 열리면 오른쪽에 맞춘다.
 
@@ -292,7 +292,7 @@ ${refLine(['shadcn/ui Dropdown Menu', 'Radix Dropdown Menu'])}`,
 
 /* ───────── 겹쳐 뜨는 것 ───────── */
 add('Tooltip', '오버레이', 273, '짧은 설명 · 원래 값 표시', ['shadcn/ui Tooltip', 'Radix Tooltip'],
-`가리키거나 포커스하면 뜨는 한두 줄 설명. 전경색(거의 검정) 바탕 · 흰 글자 13px · 모서리 radius-sm · 대상 쪽 작은 화살표 · 0.3초 뒤에 뜬다.
+`가리키거나 포커스하면 뜨는 한두 줄 설명. 전경색(거의 검정) 바탕 · 흰 글자 14px · 모서리 radius-sm · 대상 쪽 작은 화살표 · 0.3초 뒤에 뜬다.
 
 - 쓰는 곳: 아이콘만 있는 버튼의 이름, 줄인 숫자의 원래 값(“1,512억” → “151,234,500,000원”), 용어 풀이(제목 옆 ⓘ), 차트 막대 · 점의 값.
 - 자리: 기본은 대상 **위**, 위가 화면 끝이면 아래. 대상과 6px 띄운다. 폭은 240 까지, 넘으면 줄바꿈.
@@ -366,7 +366,7 @@ ${refLine(['shadcn/ui Sonner'])}`,
 
 /* ───────── 데이터 표시 ───────── */
 add('Badge', '데이터 표시', 170, '상태 · 분류 표시', ['Atlassian Lozenge', 'Jira 상태 관례', 'shadcn/ui Badge'],
-`한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 13px.
+`한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 14px.
 
 | tone | 뜻 |
 |---|---|
@@ -385,7 +385,7 @@ ${refLine(['Atlassian Lozenge', 'Jira 상태 관례', 'shadcn/ui Badge'])}`,
 <div class="w-row"><span style="font-weight:var(--weight-bold)">Wyatt ’27년 사업계획</span><span class="w-badge tone-neutral">브랜드 계 + 회사고정비 반영</span></div>`)
 
 add('CountBadge', '데이터 표시', 160, '개수 알약', ['WOS CountBadge 2026-11-10'],
-`처리할 일 · 새로 온 것의 개수. 20px 알약 · 13px 굵게 · 99 를 넘으면 \`99+\` · 0 이면 그리지 않는다.
+`처리할 일 · 새로 온 것의 개수. 20px 알약 · 14px 굵게 · 99 를 넘으면 \`99+\` · 0 이면 그리지 않는다.
 
 - \`alert\`(빨강 채움) = 처리할 일 · 새로 옴. \`neutral\`(회색) = 탭 · 묶음 옆 단순 개수.
 - 아이콘 위에 겹칠 때만 바탕색 2px 링(overlay).
@@ -454,7 +454,7 @@ ${refLine(['국내 증권 관례', 'global-market numeric-colors'])}`,
 add('MetricCard', '데이터 표시', 200, 'KPI 요약 줄', ['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'],
 `화면 맨 위의 핵심 숫자 줄. **숫자마다 따로 카드**를 같은 폭으로 3 ~ 6개 나란히 둔다(사이 16 = \`block-gap\`, 좁으면 줄바꿈). 한 상자 안에 칸을 세로 선으로 나누는 모양은 쓰지 않는다(2026-12-09 결정: 숫자 하나하나가 따로 읽히고, 카드 · 차트 카드와 같은 모양으로 맞는다).
 
-- 칸: 이름(13 흐림) → 값(metric-md 26 굵게 + 단위 13 흐림) → 아래 설명 한 줄(13, 증감은 DeltaNumber).
+- 칸: 이름(14 흐림) → 값(metric-md 26 굵게 + 단위 14 흐림) → 아래 설명 한 줄(14, 증감은 DeltaNumber).
 - 숫자는 \`tabular-nums\`, 천 단위 쉼표, 단위는 값 뒤 작게(\`1,500억\`).
 - 화면 대표 숫자가 하나면 metric-lg 30.
 - 값을 아직 못 받았으면 Skeleton, 비교 못 하면 \`—\`.
@@ -470,7 +470,7 @@ ${refLine(['shadcn/ui Dashboard blocks', 'Atlassian Typography metric'])}`,
 add('Card', '데이터 표시', 230, '내용 묶음 상자', ['shadcn/ui Card', 'WOS 한 변 테두리 금지'],
 `차트 · 표 · 목록 하나를 담는 상자. 네 변 1px **\`card-border\`**(\`border\` 보다 한 단계 진한 회색, 2026-12-09) · radius-lg · 안쪽 20 · 회색 페이지 바탕(surface-page) 위 흰 바탕.
 
-- 머리: 제목(heading-sm 17) + 옆 흐린 설명(단위 · 기준) + 오른쪽 동작(SegmentedControl · 더 보기).
+- 머리: 제목(heading-sm 18) + 옆 흐린 설명(단위 · 기준) + 오른쪽 동작(SegmentedControl · 더 보기).
 - 강조는 아이콘 · 배지 · 제목 · 상자 전체의 옅은 상태 바탕으로. **한 변만 다른 테두리**(왼쪽 색 막대 · 위쪽 두꺼운 선)는 쓰지 않는다.
 - 카드 안에 카드를 겹치지 않는다(구분은 1px 선 · 여백).
 
@@ -483,7 +483,7 @@ add('Table', '데이터 표시', 1437, '데이터 표', ['shadcn/ui Table', 'Tan
 `행과 열로 보는 데이터. 모양은 **W-BMS 경영 현황 표**와 같다(2026-12-09 결정). **표 글자는 15**, 보조 줄(YoY 등)만 13. 밀도는 행 높이로만 고른다: 기본 행 46, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 38). 표 칸에 글자 크기를 직접 붙이지 않는다.
 
 **머리글(모든 표가 같다, 밀도와 관계없음)**
-- 높이 42 · 글자 15 · 굵기 500(medium) · \`muted-foreground\` · 바탕 없음 · **아래 1px 전경색 선**(머리글과 몸통을 한 줄로 나눈다) · 좌우 여백 12.
+- 높이 42 · 글자 16 · 굵기 500(medium) · \`muted-foreground\` · 바탕 없음 · **아래 1px 전경색 선**(머리글과 몸통을 한 줄로 나눈다) · 좌우 여백 12.
 - 한 줄로만(줄바꿈하지 않음). 넘치면 열 폭을 넓히고, 그래도 넘치면 말줄임 + Tooltip.
 - 글자 열은 왼쪽, 숫자 열은 오른쪽 정렬(머리글과 값이 같은 쪽). 체크박스 · 아이콘 열은 가운데.
 - 단위는 같은 단위면 **카드 제목 옆 작은 흐린 글**(\`항목별 표  금액 억\`)이나 바닥 줄에 한 번, 행마다 다르면 첫 열 이름 뒤 괄호(\`셀인 매출 (억)\` · \`총 쿼리수 (만)\`), 열마다 다르면 머리글 뒤 괄호. 값 칸에는 단위를 붙이지 않는다.
@@ -495,7 +495,7 @@ add('Table', '데이터 표시', 1437, '데이터 표', ['shadcn/ui Table', 'Tan
 **몸통**
 - 숫자 열은 \`tabular-nums\`, 천 단위 쉼표. 행 사이 1px \`border\` 선만, 세로 선 · 줄무늬 없음.
 - **핵심 행**(\`tr.is-total\`: 매출 · 공헌이익 · 직접이익 · 영업이익 같은 합계 · 단계 이익): 행 전체 굵게 + 아주 옅은 회색 바탕. 그 사이 **세부 행**은 보통 굵기 · 흰 바탕이고, 펼칠 수 있으면 이름 앞 ▸(\`is-group\`, 펼치면 ▾), 펼친 하위 행은 들여 쓴다(\`is-indent\`).
-- **보조 줄**(\`tr.is-sub\`: 바로 위 행의 YoY · 비중): 높이 32 · 글자 13 · 흐린 글자, 이름 앞 \`ㄴ\`. 위 행과 한 묶음으로 읽힌다.
+- **보조 줄**(\`tr.is-sub\`: 바로 위 행의 YoY · 비중): 높이 32 · 글자 14 · 흐린 글자, 이름 앞 \`ㄴ\`. 위 행과 한 묶음으로 읽힌다.
 - 값이 없으면 \`—\` 를 옅게(\`is-empty\`). 0 과 구분한다.
 - 고른 행 · 고른 열(이번 해)은 무채색 muted 바탕. 초록으로 칠하지 않는다.
 - **카드 안 표**: 카드 제목(+ 단위) 바로 아래, 테두리 없이(\`w-table-wrap is-plain\`). 접을 수 있는 표는 제목 앞 ▾ 로 접는다(Collapsible).
@@ -541,7 +541,7 @@ ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 <div class="w-blocks"><div class="w-table-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="브랜드나 나라 검색" aria-label="검색"></span><button class="w-btn is-outline size-sm" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
 <div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드${I('arrowUpDown', 'w-sort-ico')}</button></th><th aria-sort="none"><button class="w-sort">나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
 ${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n.split(' · ')[0]}</td><td>${n.split(' · ')[1]}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
-</tbody></table></div><div class="w-label">조밀한 표(글자 15 · 행 38) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
+</tbody></table></div><div class="w-label">조밀한 표(글자 16 · 행 38) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
 
 const bars = [['’23', 500, 'rest'], ['’24', 700, 'rest'], ['’25', 900, 'rest'], ['’26(E)', 1200, '3'], ['’27(T)', 1500, '1'], ['’28(T)', 1900, '2']]
 const barSvg = (() => {
@@ -591,7 +591,7 @@ ${refLine(['topojson/world-atlas(Natural Earth 110m)', 'd3-geo', '글로벌 비�
 <div class="w-map-side"><div class="w-map-side-head"><span>상위 나라</span><span>매출 · 비중</span></div><ol class="w-map-rank">${MAPV.slice(0, 6).map(([k, n, v], i) => `<li data-code="${k}" tabindex="0"><span class="w-map-rank-n">${i + 1}</span><span class="w-map-rank-name">${n}</span><span class="w-map-rank-val"><b>${v.toLocaleString('en-US')}</b>${(v / MAPT * 100).toFixed(1)}%</span><span class="w-map-rank-bar"><i style="width:${(v / MAPV[0][2] * 100).toFixed(1)}%"></i></span></li>`).join('')}</ol><div class="w-map-rest">그 밖 ${MAPV.length - 6}개 나라 · ${MAPV.slice(6).reduce((s, x) => s + x[2], 0)}</div></div></div>
 <span class="w-label">지도: Natural Earth</span></div>`, { gray: true })
 
-add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'],
+add('Chart', '데이터 표시', 762, '차트 색 · 막대 · 선', ['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 분류색', 'Okabe–Ito 명도 차 원칙'],
 `차트 색은 세 벌이다. 화면이 색 값을 직접 쓰지 않고 토큰만 쓴다.
 
 **기준색은 세이지 그린**(\`chart-1\` #81988a, W-BMS 지도 색, 2026-12-09 결정). 막대 · 선 · 폭포 · 지도 · 순위 막대의 기본 칠이다. 차트를 검정 · 진회색으로 칠하지 않는다. 브랜드 초록(#00a055)은 버튼 · 성공 표시 전용이라 차트에 쓰지 않는다.
@@ -613,7 +613,7 @@ add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts 
 - 비교 · 기준(전년 · 목표선)은 \`chart-compare\` 점선. 격자선은 \`chart-grid\` 1px.
 - 증감이 함께 나오는 차트에서 빨강 · 파랑 계열 색을 분류색으로 쓰지 않는다(up · down 과 헷갈린다). 적자 막대만 빨강 단계.
 - 브랜드끼리 비교할 때만 브랜드 구분색(\`brand-unove\` 등).
-- 축 눈금 · 범례 13px 흐린 글자, 값 라벨 13px 전경색. 숫자는 천 단위 쉼표.
+- 축 눈금 · 범례 14px 흐린 글자, 값 라벨 14px 전경색. 숫자는 천 단위 쉼표.
 - 범례는 차트 위 왼쪽, 계열 켜고 끄기는 Checkbox.
 - 차트 위에 제목을 다시 쓰지 않는다(카드 제목이 한다). 단위는 카드 제목 옆 흐린 글자.
 
@@ -628,7 +628,7 @@ add('Chart', '데이터 표시', 717, '차트 색 · 막대 · 선', ['Recharts 
 - 그 밖의 라이브러리(ECharts · Chart.js · Nivo · 직접 그리는 canvas)를 새로 들이지 않는다. 지금 canvas 로 그린 차트는 손댈 때 Recharts 로 옮긴다.
 
 **축 · 격자 · 막대 · 선**
-- x 축은 1px \`border\` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 13 흐림, y 축 눈금 4 ~ 6개, 막대는 0 부터.
+- x 축은 1px \`border\` 선 하나, y 축은 선 없음. 눈금 표시(작은 막대)는 그리지 않는다. 눈금 글자 14 흐림, y 축 눈금 4 ~ 6개, 막대는 0 부터.
 - 격자는 가로선만 \`chart-grid\` 1px 실선.
 - 막대: 위 두 모서리만 4 라운드, 최대 폭 48, 막대 사이 = 폭의 40%. 선: 2px, 점은 마우스를 올린 곳에만 반지름 4.
 - **그려지는 애니메이션 없음**(\`isAnimationActive={false}\`, Motion 규칙). 데이터가 바뀌어도 바로 바꾼다.
@@ -661,7 +661,7 @@ ${refLine(['Recharts · shadcn/ui Chart', 'Vega-Lite config', 'Astryx 데이터 
 <div class="w-row" style="gap:16px;align-items:flex-start"><div class="w-chart-tip"><b>’27(T)</b><span><i style="background:var(--chart-1)"></i>자사몰<em>620</em></span><span><i style="background:var(--chart-2)"></i>올리브영<em>480</em></span><span><i style="background:var(--chart-3)"></i>쿠팡<em>400</em></span><span class="is-sum">합계<em>1,500억 <span class="w-delta is-up">+25%</span></em></span></div><span class="w-label">툴팁 견본: 머리 = x 값, 줄마다 색 점 · 이름 · 값(오른쪽), 증감은 마지막 줄.</span></div>`, { gray: true })
 
 /* ───────── 알림 · 상태 ───────── */
-add('Notice', '피드백', 334, '안내 상자', ['shadcn/ui Alert', 'WOS .wot-status'],
+add('Notice', '피드백', 362, '안내 상자', ['shadcn/ui Alert', 'WOS .wot-status'],
 `화면 안에 머무는 안내 · 경고 · 오류 상자. 기본 안내는 **회색**(muted) — 정보 안내는 상태가 아니라서 파랑으로 칠하지 않는다.
 
 - tone: 기본(회색 안내) · warning(주의) · danger(오류, "다시 시도" 버튼과 함께).
@@ -683,7 +683,7 @@ add('ErrorPage', '피드백', 408, '권한 없음 · 404 · 서버 오류', ['At
 | 없는 주소(404) | \`SearchX\` | 화면을 찾을 수 없습니다 | 주소가 바뀌었거나 지워졌을 수 있다는 안내 | **홈으로**(기본) · 이전 화면 |
 | 서버 오류(500) | \`ServerOff\` | 화면을 불러오지 못했습니다 | 잠시 뒤 다시 시도 + 계속되면 문의 | **다시 시도**(기본) · 문의하기 |
 
-- 가운데 정렬, 아이콘 48 원(옅은 회색) · 제목 heading-md 22 · 설명 15 흐림(두 줄 이내) · 버튼 둘(기본 + outline).
+- 가운데 정렬, 아이콘 48 원(옅은 회색) · 제목 heading-md 22 · 설명 16 흐림(두 줄 이내) · 버튼 둘(기본 + outline).
 - 오류 코드는 설명 아래 작은 글(\`오류 코드 500 · 요청 ID a1b2c3\`)로만. 제목에 숫자를 크게 쓰지 않는다.
 - 빨강으로 칠하지 않는다(사용자가 잘못한 것이 아님). 일러스트 · 이모지 없음.
 - 문구는 합니다체, 누구 탓도 하지 않는다("잘못된 접근" 대신 "찾을 수 없습니다").
@@ -696,7 +696,7 @@ ${refLine(['Atlassian Empty state(오류)', 'GOV.UK 오류 페이지', 'WOS 로�
 <div class="w-err"><span class="w-err-icon">${I('serverOff')}</span><h2 class="w-err-title">화면을 불러오지 못했습니다</h2><p class="w-err-desc">잠시 뒤 다시 시도해 주세요. 계속되면 문의해 주세요.</p><div class="w-row"><button class="w-btn size-sm">${I('refresh')}다시 시도</button><button class="w-btn is-outline size-sm">문의하기</button></div><span class="w-err-code">오류 코드 500 · 요청 ID a1b2c3</span></div>
 </div>`)
 
-add('FileUpload', '입력', 398, '엑셀 · 파일 올리기', ['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'],
+add('FileUpload', '입력', 434, '엑셀 · 파일 올리기', ['shadcn/ui Dropzone(커뮤니티)', 'Atlassian File uploader', 'GOV.UK File upload'],
 `엑셀 · CSV 를 올려 데이터를 넣는 상자. 끌어다 놓기와 "파일 고르기" 둘 다 된다.
 
 - **자리**: 올리기가 화면의 주된 일이면 본문 위, 가끔 쓰면 PageHeader 오른쪽 "엑셀 올리기" 버튼 → Dialog 안에 이 상자.
@@ -739,11 +739,11 @@ ${refLine(['shadcn/ui Sheet', 'Atlassian Drawer', 'HR 구성원 상세'])}`,
 <div class="w-sheet-body"><label class="w-field"><span class="w-field-label">조직<span class="w-req" aria-hidden="true">*</span></span><input class="w-input" value="브랜드 A 팀" aria-required="true"></label><label class="w-field"><span class="w-field-label">직무</span><input class="w-input" value="브랜드 매니저"></label><label class="w-field"><span class="w-field-label">입사일</span><input class="w-input" value="2024. 03. 04."></label></div>
 <div class="w-sheet-foot"><button class="w-btn is-outline" data-w-close>취소</button><button class="w-btn">저장</button></div></aside></div></div>`)
 
-add('Form', '입력', 564, '폼 배치 · 필수 · 저장 · 나가기 확인', ['GOV.UK Question pages · Error summary', 'Atlassian Forms', 'shadcn/ui Form'],
+add('Form', '입력', 604, '폼 배치 · 필수 · 저장 · 나가기 확인', ['GOV.UK Question pages · Error summary', 'Atlassian Forms', 'shadcn/ui Form'],
 `칸을 채워 저장하는 화면의 배치와 저장 흐름. 칸 하나하나의 모양은 Input · Select · DatePicker 를 따른다.
 
 **배치**
-- 라벨은 칸 위(굵게), 칸 사이 \`field-gap\` 16, 묶음 제목(heading-sm 17) 사이 \`section-gap\` 32.
+- 라벨은 칸 위(굵게), 칸 사이 \`field-gap\` 16, 묶음 제목(heading-sm 18) 사이 \`section-gap\` 32.
 - **1열이 기본**, 폼 폭 최대 640. 짧은 칸 둘(시작일 · 종료일, 성 · 이름)만 한 줄에 2열.
 - 칸 폭은 들어갈 값 길이에 맞춘다(금액 160 · 날짜 160 · 이름 320 · 메모 꽉 채움).
 
@@ -799,7 +799,7 @@ add('DataStamp', '피드백', 212, '데이터 기준 시각 · 집계 중 · 늦
 `숫자가 **언제 기준인지** 알리는 한 줄. 대시보드 · 보고서 · 지도처럼 모아 둔 데이터를 보여 주는 화면에 둔다.
 
 - **자리**: 화면 전체가 같은 기준이면 PageHeader 오른쪽 도구 줄 맨 앞, 카드마다 다르면 카드 머리 오른쪽.
-- **모양**: body-sm 13 흐린 글자 \`12. 9.(수) 09:00 기준\`(날짜 형식은 말투 문서). 오늘이면 \`오늘 09:00 기준\`. 옆에 새로 고침 아이콘 버튼(필요한 화면만).
+- **모양**: body-sm 14 흐린 글자 \`12. 9.(수) 09:00 기준\`(날짜 형식은 말투 문서). 오늘이면 \`오늘 09:00 기준\`. 옆에 새로 고침 아이콘 버튼(필요한 화면만).
 - **상태**
 
 | 상태 | 표시 |
@@ -858,7 +858,7 @@ ${refLine(['shadcn/ui Popover', 'Radix Popover', 'Linear 필터'])}`,
 add('Stepper', '내비게이션', 242, '여러 단계로 나눈 작업', ['Atlassian Progress tracker', 'Material 3 Steppers', 'GOV.UK Step by step'],
 `한 작업을 **차례대로** 3 ~ 5단계로 나눌 때(엑셀 올리기: 파일 고르기 → 확인 → 반영). 단계가 2개면 쓰지 않고 한 화면에, 6개 넘으면 단계를 줄인다.
 
-- 가로 한 줄, 단계마다 원(24) + 이름(명사, 15). 끝난 단계는 success 체크, 지금 단계는 전경색 채움 + 굵게, 남은 단계는 흐린 테두리.
+- 가로 한 줄, 단계마다 원(24) + 이름(명사, 16). 끝난 단계는 success 체크, 지금 단계는 전경색 채움 + 굵게, 남은 단계는 흐린 테두리.
 - 단계 사이 1px 선. 끝난 단계는 눌러 돌아갈 수 있고, 남은 단계는 누를 수 없다.
 - 아래 오른쪽 \`이전\`(outline) · \`다음\`(기본), 마지막 단계는 할 일 동사(\`반영\`). 단계를 옮겨도 입력한 값은 남는다.
 - \`aria-current="step"\`, 화면 읽기에는 "3단계 중 2단계".
@@ -871,7 +871,7 @@ ${refLine(['Atlassian Progress tracker', 'Material 3 Steppers', 'GOV.UK Step by 
 add('Kbd', '데이터 표시', 228, '단축키 표시 · 공통 단축키', ['shadcn/ui Kbd', 'GitHub keyboard shortcuts', 'Linear 단축키'],
 `단축키를 글자로 보일 때의 키 모양과, **모든 앱이 같이 쓰는 단축키**.
 
-- 키 모양: 높이 20, 글자 13 medium, 흐린 글자, 1px \`border\` + 아래 2px, 모서리 4. 키 사이 띄어 쓰기(\`⌘ K\`).
+- 키 모양: 높이 20, 글자 14 medium, 흐린 글자, 1px \`border\` + 아래 2px, 모서리 4. 키 사이 띄어 쓰기(\`⌘ K\`).
 - Mac 은 \`⌘ ⌥ ⇧\`, Windows 는 \`Ctrl Alt Shift\` 로 자동으로 바꿔 보인다.
 - 메뉴 항목 · Tooltip 오른쪽 끝에 흐리게. 버튼 글자 안에는 넣지 않는다.
 
@@ -978,7 +978,7 @@ add('PageHeader', '내비게이션', 364, '페이지 머리', ['Atlassian Page h
 **범위 표시(브레드크럼과 다르다, 2026-12-09)**
 - 같은 화면을 브랜드 · 권역 · 조직처럼 **범위를 바꿔 보는** 화면은 제목 바로 옆에 지금 범위를 적는다: \`경영 현황  어노브 › 앵글로\`.
 - 브레드크럼(화면 위치: "BM › 경영 현황")이 아니다. 범위를 바꾸면 **같은 화면에서 숫자만 바뀐다**. 화면 위치는 사이드바가 보이므로 브레드크럼은 PC 에 두지 않는다.
-- 모양: 제목과 같은 줄, 글자 body 15 · \`muted-foreground\`, 단계 사이 \`›\`, 맨 끝 ChevronDown 16. 마우스를 올리면 \`nav-hover\` 바탕.
+- 모양: 제목과 같은 줄, 글자 body 16 · \`muted-foreground\`, 단계 사이 \`›\`, 맨 끝 ChevronDown 16. 마우스를 올리면 \`nav-hover\` 바탕.
 - 누르면 범위 고르기(OrgTree, 팝오버 폭 320)가 열린다. 고른 범위는 주소(\`?scope=\`)에 남겨 링크를 보내도 같은 범위로 열린다.
 - 전체 범위면 \`전체\` 한 단어. 단계는 3개까지(그 이상은 앞을 \`…\` 로 줄이고 Tooltip 으로 전체).
 - 범위를 고르는 화면이 아니면 두지 않는다.
@@ -1095,7 +1095,7 @@ add('Sidebar', '내비게이션', 464, '셸 사이드바(흰색) · 앱 사이�
 - 줄 36 · 안쪽 12 · 아이콘 18 · 아이콘-글자 12 → 글자 시작 42.
 - 고른 줄은 \`nav-selected\`(전경색 7%) 바탕 + 굵게, hover 는 \`nav-hover\`(4%). 흰색 · 회색 바탕 어디서나 한 단계 진하게 보인다. 초록을 쓰지 않는다.
 - 트리는 가장 깊은 고른 항목만 바탕, 그 위 부모는 굵게만. 하위 항목은 30 들여 부모 글자 선에 맞추고 왼쪽 1px 안내선.
-- 묶음 머리 13 굵게 흐림. 개수는 줄 끝 CountBadge.
+- 묶음 머리 14 굵게 흐림. 개수는 줄 끝 CountBadge.
 - **OS 안에 넣은(iframe) 앱은 자기 셸 사이드바를 숨긴다**. 앱 사이드바(나라 목록 등)만 남겨 메뉴가 세 겹이 되지 않게 한다.
 
 **폭(모든 앱 고정, 2026-12-09)**
@@ -1158,7 +1158,7 @@ add('TableOfContents', '내비게이션', 620, '한 페이지 + 본문 위 가�
 
 **목차 모양(2026-12-09, W-BMS 경영 현황과 같게)**
 - **자리**: PageHeader **바로 아래 가로 한 줄**. 머리(제목 + 목차)가 함께 화면 위에 붙어 스크롤을 따라온다(sticky, 바탕 \`surface-page\`). 오른쪽 열 · 화면 세로 가운데 · 왼쪽 메뉴 아래에는 두지 않는다.
-- **모양**: 밑줄 탭과 같다. 높이 40 · 글자 15 medium · 흐린 글자 · 아래 1px \`border\`. 지금 읽는 구역은 전경색 + 아래 2px 전경색 선.
+- **모양**: 밑줄 탭과 같다. 높이 40 · 글자 16 medium · 흐린 글자 · 아래 1px \`border\`. 지금 읽는 구역은 전경색 + 아래 2px 전경색 선.
 - **오른쪽 끝**(\`w-toc-tools\`): 화면 전체에 걸리는 기간 · 기준 도구(SegmentedControl · 날짜 · 변경 알림)를 목차와 같은 줄에 둔다. 구역 하나에만 걸리는 도구는 그 구역 안에.
 - **구역 나누기(2026-12-09)**: 구역끼리는 확실히 떨어져 보이고, 제목과 본문은 붙어 보이게 한다.
   - 구역 사이: 1px \`card-border\` 선 + 위아래 40. 구역 제목은 heading-lg(26).
@@ -1235,7 +1235,7 @@ ${refLine(['shadcn/ui Blocks · Dashboard', 'HR Header', 'WOS 셸 상단바'])}`
 add('NotificationList', '내비게이션', 380, '알림 목록', ['Atlassian Notifications', 'HR Notifications'],
 `상단바 알림을 누르면 열리는 목록(폭 360, 메뉴 상자와 같은 모양). 안 읽은 알림은 앞에 **빨간 점**(6px) + 제목 medium.
 
-- 한 줄: 무엇이 일어났는지(“김도윤 님이 휴가를 신청했습니다”) + 아래 흐린 13px(언제 · 어디서).
+- 한 줄: 무엇이 일어났는지(“김도윤 님이 휴가를 신청했습니다”) + 아래 흐린 14px(언제 · 어디서).
 - 새것이 위. 읽으면 점이 사라지고 글자가 보통 굵기로.
 - 머리 오른쪽 “모두 읽음”(link 버튼). 개수는 상단바 CountBadge 에만.
 - 누르면 그 일이 있는 화면으로 간다. 오래된 것은 “이전 알림” 구분선 아래.
@@ -1252,7 +1252,7 @@ add('OrgTree', '내비게이션', 380, '조직도 · 범위 트리', ['Atlassian
 
 - 한 단계 들어갈 때 27 들여 쓰고 왼쪽에 1px 안내선. 하위가 없는 줄은 화살표 자리를 비워 글자 선을 맞춘다.
 - 고른 줄은 \`nav-selected\` 바탕 + 굵게(사이드바와 같음). 초록 · 진한 바탕을 쓰지 않는다.
-- 오른쪽 흐린 13px 에 인원 · 개수.
+- 오른쪽 흐린 14px 에 인원 · 개수.
 - 처음에는 두 단계까지만 펼친다. 찾을 게 많으면 위에 Combobox 나 검색칸.
 - ← → 로 접고 펴고, ↑ ↓ 로 옮긴다.
 
