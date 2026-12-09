@@ -70,13 +70,18 @@ add('Input', '입력', 290, '글자 입력 · 검색 · 오류', ['shadcn/ui Inp
 - 오류는 테두리 \`destructive\` + 아래 한 줄 이유("2026-12-31 이전 날짜만 넣을 수 있습니다"). 색만으로 알리지 않는다.
 - 숫자 입력은 오른쪽 정렬 · 천 단위 쉼표 · \`inputmode="decimal"\`(휴대폰 숫자판). 단위는 칸 오른쪽 바깥에 흐리게.
 - 높이는 Button 과 같은 size 단계(xs 24 · sm 32 · default 36). 표 칸 안은 xs.
-- 검색칸은 왼쪽 돋보기 아이콘, 입력하면 바로 거른다(누르는 버튼 없음).
+**검색 칸(어디서나 하나, 2026-12-09)**
+- 목록 · 표 · 상단바 · 사이드바 · 패널에서 "걸러 찾는" 칸은 모두 같다: **높이 32 · 글자 14 · 왼쪽 돋보기 16 · 폭 240**(사이드바 · 패널 · 좁은 화면은 꽉 채움 \`is-block\`). 화면마다 높이 · 폭 · 글자를 바꾸지 않는다.
+- placeholder 는 찾을 대상만 명사로(\`이름 · 사번 · 조직\`, \`브랜드 · 나라\`). "검색어를 입력하세요" 같은 문장은 쓰지 않는다.
+- 입력하면 바로 거른다(누르는 버튼 없음, 300ms 기다렸다가). 값이 있으면 오른쪽 끝에 지우기 X.
+- 같은 줄의 버튼 · 필터도 32 로 맞춘다. 표 위 도구 줄은 검색 칸이 기준이다.
+- 폼 안에서 값을 고르는 칸(Combobox · Select)은 검색 칸이 아니라 폼 칸이라 다른 폼 칸과 같은 36 이다.
 
 ${refLine(['shadcn/ui Input', 'shadcn/ui Textarea'])}`,
 `<div class="w-row" style="align-items:flex-start;gap:24px">
 <label class="w-field"><span class="w-field-label">브랜드 이름</span><input class="w-input" placeholder="예: 어노브"><span class="w-field-help">사업계획 범위 트리에 표시되는 이름.</span></label>
 <label class="w-field"><span class="w-field-label">’27 매출 목표(억원)</span><input class="w-input is-invalid w-num" value="-12" style="text-align:right" inputmode="decimal"><span class="w-field-error">0 이상만 넣을 수 있습니다.</span></label>
-<div class="w-field"><span class="w-field-label">검색</span><div class="w-input-wrap">${I('search')}<input class="w-input size-sm" placeholder="품번 · 상품명"></div><span class="w-field-help">도구 줄 안이면 28px.</span></div>
+<div class="w-field"><span class="w-field-label">검색</span><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="품번 · 상품명" aria-label="검색"></span><span class="w-field-help">검색 칸은 어디서나 높이 32 · 폭 240.</span></div>
 </div>
 <label class="w-field" style="max-width:480px"><span class="w-field-label">메모</span><textarea class="w-input" placeholder="바뀐 이유를 적어 주세요"></textarea></label>`)
 
@@ -472,10 +477,19 @@ ${refLine(['shadcn/ui Card', 'WOS 한 변 테두리 금지'])}`,
 <div style="display:flex;height:10px;border-radius:3px;overflow:hidden"><i style="flex:60;background:var(--chart-share-1)"></i><i style="flex:30;background:var(--chart-share-4)"></i><i style="flex:10;background:var(--chart-share-7)"></i></div>
 <div class="w-legend"><span><i class="w-swatch" style="background:var(--chart-share-1)"></i>브랜드 A 900</span><span><i class="w-swatch" style="background:var(--chart-share-4)"></i>브랜드 B 450</span><span><i class="w-swatch" style="background:var(--chart-share-7)"></i>브랜드 C 150</span></div></div>`, { gray: true })
 
-add('Table', '데이터 표시', 684, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
-`행과 열로 보는 데이터. 기본 14, 열이 많아 가로로 넘치는 운영 표만 \`data-density="compact"\`(12, 행 32).
+add('Table', '데이터 표시', 720, '데이터 표', ['shadcn/ui Table', 'TanStack Table'],
+`행과 열로 보는 데이터. **표 글자는 어디서나 14**(2026-12-09 결정, 표에 12 를 쓰지 않는다). 밀도는 행 높이로만 고른다: 기본 행 44, 열이 많은 운영 표 · 숫자 격자는 \`data-density="compact"\`(행 36 · 좌우 여백 8). 표 칸에 글자 크기를 직접 붙이지 않는다.
 
-- 머리글 굵게(653) · 흐린 글자. 숫자 열은 오른쪽 정렬 · \`tabular-nums\` · 같은 단위면 머리에 한 번만.
+**머리글(모든 표가 같다, 밀도와 관계없음)**
+- 높이 40 · 글자 14 · 굵기 653 · \`muted-foreground\` · 흰 바탕 · 아래 1px \`border\` · 좌우 여백 12.
+- 한 줄로만(줄바꿈하지 않음). 넘치면 열 폭을 넓히고, 그래도 넘치면 말줄임 + Tooltip.
+- 글자 열은 왼쪽, 숫자 열은 오른쪽 정렬(머리글과 값이 같은 쪽). 체크박스 · 아이콘 열은 가운데.
+- 단위는 같은 단위면 표 바닥 줄에 한 번(\`단위 억원\`), 열마다 다르면 머리글 뒤 괄호(\`매출(억원)\` · \`비중(%)\`). 값 칸에는 단위를 붙이지 않는다.
+- 이름은 명사 · 짧게(\`’27년(T)\` · \`증감\` · \`담당자\`). 물음 · 문장 · 콜론 없음.
+- 고른 열(이번 해)만 \`muted\` 바탕. 머리글에 색 · 아이콘 장식을 넣지 않는다(정렬 아이콘만).
+
+**몸통**
+- 숫자 열은 \`tabular-nums\`, 천 단위 쉼표.
 - 고른 행 · 고른 열(이번 해)은 무채색 muted 바탕. 초록으로 칠하지 않는다.
 - 합계 행은 굵게, 맨 위 또는 맨 아래 한 곳에.
 - 넓은 표는 첫 열을 고정한다. 칸 안 컨트롤은 xs(24).
@@ -491,7 +505,7 @@ add('Table', '데이터 표시', 684, '데이터 표', ['shadcn/ui Table', 'TanS
 - 고정은 첫 열 하나 · 머리글 한 줄까지. 여러 열 고정 · 마지막 열(합계) 고정은 하지 않는다.
 
 **도구 줄 · 내보내기**
-- 표 바로 위 도구 줄(높이 28): 왼쪽 검색 · 필터, **오른쪽 끝 "엑셀 내보내기"**(outline · \`Download\` 아이콘 · size toolbar). 화면 전체를 내보내면 PageHeader 오른쪽 "내보내기".
+- 표 바로 위 도구 줄(높이 32): 왼쪽 검색 칸(Input 의 검색 칸 규칙, 32 · 폭 240) · 필터, **오른쪽 끝 "엑셀 내보내기"**(outline · \`Download\` 아이콘 · size sm 32). 화면 전체를 내보내면 PageHeader 오른쪽 "내보내기".
 - 파일은 지금 보이는 필터 · 정렬 그대로, 이름은 \`{화면}_{기준}_{YYYYMMDD}.xlsx\`(예: \`브랜드별매출_월별_20261209.xlsx\`). 숫자는 숫자 칸으로(쉼표 · 단위 글자 없이), 머리에 단위.
 - 아래 바닥 줄: 왼쪽 단위 · 기준, 오른쪽 행 수(\`1–20 / 248건\`).
 
@@ -502,10 +516,10 @@ ${refLine(['shadcn/ui Table', 'TanStack Table'])}`,
 <tr data-state="selected"><td>마케팅비</td><td class="is-num">220</td><td class="is-num">300</td><td class="is-num is-focus">390</td><td class="is-num"><span class="w-delta is-up">+90</span></td><td class="is-num">26.0%</td></tr>
 <tr><td>영업이익</td><td class="is-num">50</td><td class="is-num">84</td><td class="is-num is-focus">75</td><td class="is-num"><span class="w-delta is-down">−9</span></td><td class="is-num">5.0%</td></tr>
 </tbody></table><div class="w-table-foot"><span>단위 억원 · 회사고정비 반영</span><span>4행</span></div></div>
-<div class="w-blocks"><div class="w-table-tools"><span class="w-input-icon size-toolbar">${I('search')}<input class="w-input size-toolbar" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-toolbar" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
+<div class="w-blocks"><div class="w-table-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="브랜드 · 나라" aria-label="검색"></span><button class="w-btn is-outline size-sm" style="margin-left:auto">${I('download')}엑셀 내보내기</button></div>
 <div class="w-table-wrap is-scroll" style="max-height:220px"><table class="w-table is-sticky" data-density="compact" data-w-sort><thead><tr><th aria-sort="none"><button class="w-sort">브랜드 · 나라${I('arrowUpDown', 'w-sort-ico')}</button></th>${['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'].map((m) => `<th class="is-num" aria-sort="none"><button class="w-sort">${I('arrowUpDown', 'w-sort-ico')}${m}</button></th>`).join('')}<th class="is-num" aria-sort="descending"><button class="w-sort">${I('arrowDown', 'w-sort-ico')}합계</button></th></tr></thead><tbody>
 ${[['브랜드 A · 한국', 62], ['브랜드 A · 일본', 18], ['브랜드 B · 한국', 30], ['브랜드 A · 미국', 14], ['브랜드 B · 중국', 11], ['브랜드 C · 한국', 9], ['브랜드 B · 베트남', 4], ['브랜드 C · 태국', 3]].map(([n, b], r) => { const ms = Array.from({ length: 12 }, (_, i) => Math.round(b * (0.8 + ((i * 7 + r * 3) % 9) / 20))); return [n, ms, ms.reduce((a, c) => a + c, 0)] }).sort((a, z) => z[2] - a[2]).map(([n, ms, s]) => `<tr><td>${n}</td>${ms.map((v) => `<td class="is-num">${v}</td>`).join('')}<td class="is-num">${s.toLocaleString('en-US')}</td></tr>`).join('')}
-</tbody></table></div><div class="w-label">조밀한 표(12) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
+</tbody></table></div><div class="w-label">조밀한 표(글자 14 · 행 36) · 머리글과 첫 열 고정 · 합계 내림차순. 머리글을 누르면 정렬이 바뀝니다. 예시 값은 지어낸 값입니다.</div></div>`)
 
 const bars = [['’23', 500, 'past'], ['’24', 700, 'past'], ['’25', 900, 'past'], ['’26(E)', 1200, 'prev'], ['’27(T)', 1500, 'current'], ['’28(T)', 1900, 'next']]
 const barSvg = (() => {
@@ -904,7 +918,7 @@ add('AppHeader', '내비게이션', 202, '앱 상단바', ['shadcn/ui Blocks · 
 
 ${refLine(['shadcn/ui Blocks · Dashboard', 'HR Header', 'WOS 셸 상단바'])}`,
 `<div style="border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;max-width:880px"><div class="w-topbar"><span class="w-topbar-brand"><img src="${B.hr}" alt="wyatt HR"></span>
-<div class="w-topbar-tools"><div class="w-input-wrap" style="width:220px">${I('search')}<input class="w-input size-sm" placeholder="사람 · 메뉴 찾기"></div>
+<div class="w-topbar-tools"><span class="w-search">${I('search')}<input class="w-input" type="search" placeholder="사람 · 메뉴 찾기" aria-label="검색"></span>
 <span class="w-icon-dot"><button class="w-btn is-ghost is-icon size-sm" aria-label="알림 3건">${I('bell')}</button><span class="w-count tone-alert is-overlay">3</span></span>
 <span class="w-avatar" aria-label="김민지">김</span></div></div>
 <div style="height:64px;background:var(--surface-page)"></div></div>`)
