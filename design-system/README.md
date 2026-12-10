@@ -36,7 +36,7 @@ Wyatt 의 모든 업무 화면(OS, BM, 사업계획, SCM, 글로벌 비즈니스
 ### 바탕, 글자
 
 - 글자 `foreground`, 흐린 글자 `muted-foreground`, 선 `border`. 바탕은 `background`(흰색).
-- 대시보드, 보고서 본문 뒤는 `surface-page`(#f5f5f5), 그 위 카드는 흰 바탕 + 1px `border`.
+- 대시보드, 보고서 본문 뒤는 `surface-page`(#fafafa), 그 위 카드는 흰 바탕 + 1px `border`.
 - **사이드바는 두 종류다.** OS 셸의 큰 사이드바는 흰색(`sidebar`), 각 앱 안의 사이드바는 본문 뒤 페이지 바탕과 같은 옅은 회색(`app-sidebar` = `surface-page`). 둘 다 본문과 1px 선으로 나누고, 앱 안에서 흰색은 카드에만.
 - 고른 줄 `nav-selected`(전경색 7%), hover `nav-hover`(4%), 고른 행, 칸 `muted`.
 
