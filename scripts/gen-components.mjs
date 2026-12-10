@@ -151,7 +151,7 @@ ${refLine(['shadcn/ui Calendar, Date Picker', 'react-day-picker'])}`,
 </div>`)
 
 add('Checkbox', '입력', 190, '다중 선택, 폼 켜고 끄기', ['shadcn/ui Checkbox'],
-`여러 개를 고르거나, 나중에 저장하는 폼에서 켜고 끄는 칸. 고르면 **진한 세이지 채움(\`primary-strong\` #4f6858) + 흰 체크**(2026-12-09). 라디오, 스위치와 같은 색이다. 표에서 고른 행 바탕은 초록이 아니라 회색(\`bg-muted\`).
+`여러 개를 고르거나, 나중에 저장하는 폼에서 켜고 끄는 칸. 고르면 **진한 포인트 초록 채움(\`success-strong\` #1f7a50) + 흰 체크**(2026-12-10). 라디오, 스위치, 초록 배지와 같은 색이다. 표에서 고른 행 바탕은 초록이 아니라 회색(\`bg-muted\`).
 
 - 바로 적용되는 설정이면 Switch. 하나만 고르면 RadioGroup.
 - 라벨을 눌러도 바뀐다(라벨이 칸 오른쪽, 간격 8).
@@ -167,7 +167,7 @@ ${refLine(['shadcn/ui Checkbox'])}`,
 </div>`)
 
 add('RadioGroup', '입력', 184, '폼 단일 선택', ['shadcn/ui Radio Group'],
-`2 ~ 5개 선택지를 **모두 보여 주며** 하나를 고르는 폼 컨트롤. 고르면 테두리와 가운데 점이 진한 세이지(\`primary-strong\`, 체크박스, 스위치와 같은 색).
+`2 ~ 5개 선택지를 **모두 보여 주며** 하나를 고르는 폼 컨트롤. 고르면 테두리와 가운데 점이 진한 포인트 초록(\`success-strong\`, 체크박스, 스위치와 같은 색).
 
 - 폼 안에서 저장 전에 고를 때 쓴다. 고르는 즉시 화면이 바뀌면 SegmentedControl.
 - 선택지가 6개 이상이면 Select.
@@ -183,7 +183,7 @@ ${refLine(['shadcn/ui Radio Group'])}`,
 </div>`)
 
 add('Switch', '입력', 201, '즉시 적용 설정', ['shadcn/ui Switch', 'Apple HIG Toggles'],
-`누르는 순간 적용되는 설정. 저장 버튼이 없는 곳에 쓴다. 켜지면 진한 세이지(\`primary-strong\`, 체크박스, 라디오와 같은 색).
+`누르는 순간 적용되는 설정. 저장 버튼이 없는 곳에 쓴다. 켜지면 진한 포인트 초록(\`success-strong\`, 체크박스, 라디오와 같은 색).
 
 - 라벨은 켜지는 것을 쓴다("알림 받기"). "켜기/끄기" 글자를 따로 붙이지 않는다.
 - 폼 안에서 저장 뒤에 적용되면 Checkbox.
@@ -377,7 +377,7 @@ ${refLine(['shadcn/ui Sonner'])}`,
 
 /* ───────── 데이터 표시 ───────── */
 add('Badge', '데이터 표시', 170, '상태, 분류 표시', ['Atlassian Lozenge', 'Jira 상태 관례', 'shadcn/ui Badge'],
-`한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 14px. tone 은 넷: neutral, primary, warning, danger. 파랑은 증감(늘었다) 전용이라 상태에 쓰지 않는다.
+`한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 14px. tone 은 넷: neutral, primary, warning, danger. primary(초록) 배지는 포인트 초록: 옅은 \`success-soft\` 바탕 + 진한 \`success-strong\` 글자 + \`success\` 45% 테두리(2026-12-10). 파랑은 증감(늘었다) 전용이라 상태에 쓰지 않는다.
 
 | tone | 뜻 |
 |---|---|
