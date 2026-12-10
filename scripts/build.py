@@ -77,7 +77,7 @@ colorsec=f'''
 <h3 class="sc-h3">상태</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('warning','destructive'))}</div>
 <h3 class="sc-h3">증감, 늘면 파랑, 줄면 빨강</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
 <h3 class="sc-h3">차트</h3><div class="sc-sws">{pick(lambda n:n.startswith('chart'))}</div>
-<h3 class="sc-h3">브랜드 구분색(차트 전용)</h3><div class="sc-sws">{pick(lambda n:n in('brand-unove','brand-drforhair','brand-tangleangel'))}</div>'''
+<h3 class="sc-h3">브랜드 구분색(차트 전용)</h3><div class="sc-sws">{pick(lambda n:n.startswith('brand-'))}</div>'''
 rows=[]
 for gname in t['type']['groups']:
     for s in gname['styles']:
