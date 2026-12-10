@@ -10,7 +10,7 @@ Wyatt 의 모든 업무 화면(OS, BM, 사업계획, SCM, 글로벌 비즈니스
 
 ## 글꼴, 글자
 
-- 글꼴은 **Pretendard** 하나(가변 45 ~ 920, `fonts/pretendard-variable.woff2`, SIL OFL 1.1, 2026-12-09 Noto Sans KR 에서 바꿈). 한글, 영문, 숫자 모두. 영문, 숫자가 Inter 바탕이라 한글과 잘 섞이고 숫자 폭이 고르다. 대체 순서는 시스템 글꼴(-apple-system) → Apple SD Gothic Neo → Malgun Gothic. 고정폭 글만 `mono`(시스템 고정폭: ui-monospace, SF Mono, Consolas).
+- 글꼴은 **Pretendard** 하나(가변 45 ~ 920, `fonts/pretendard-variable.woff2`, SIL OFL 1.1). 한글, 영문, 숫자 모두. 영문, 숫자가 Inter 바탕이라 한글과 잘 섞이고 숫자 폭이 고르다. 대체 순서는 시스템 글꼴(-apple-system) → Apple SD Gothic Neo → Malgun Gothic. 고정폭 글만 `mono`(시스템 고정폭: ui-monospace, SF Mono, Consolas).
 - 크기, 줄 높이, 굵기는 역할 스타일 하나로 고른다(OS 역할 표, Atlassian Typography 기반).
 
 | 역할 | 스타일 | 크기/줄 | 쓰는 곳 |
@@ -26,8 +26,8 @@ Wyatt 의 모든 업무 화면(OS, BM, 사업계획, SCM, 글로벌 비즈니스
 | 대표 숫자 | `metric-lg` | 30/36 | 화면에 하나 |
 
 - 굵기는 셋: 400, 500, 653(`weight-*`). 600, 700 을 쓰지 않는다. 자간은 0.
-- 어두운 바탕(전경색 채움: 툴팁, 검정 원) 위 흰 글자는 400 대신 **500** 이상(2026-12-09). 얇은 흰 글자는 번져 흐려 보인다.
-- **기본 글자 16, 작은 글 14**(2026-12-09 결정: 14 → 15 로 키운 뒤, Pretendard 로 바꾸며 한글이 한 단계 작아 보여 작은 글자 쪽만 1씩 더 키움. 제목, KPI 숫자는 그대로). 14px 아래로 줄이지 않는다(휴대폰도). 공간이 모자라면 줄바꿈, 가로 스크롤.
+- 어두운 바탕(툴팁, 채운 원) 위 흰 글자는 **500** 이상.
+- **기본 글자 16, 작은 글 14.** 14px 아래로 줄이지 않는다(휴대폰도). 공간이 모자라면 줄바꿈, 가로 스크롤.
 - 화면 폭에 따라 제목 크기를 바꾸지 않는다.
 - **페이지, 섹션 제목 아래에 설명 글(부가 텍스트)을 두지 않는다.** 기준, 주의는 `Notice`, 단위, 기준일은 카드 제목 옆 흐린 글자나 ⓘ 툴팁으로.
 
@@ -36,7 +36,7 @@ Wyatt 의 모든 업무 화면(OS, BM, 사업계획, SCM, 글로벌 비즈니스
 ### 바탕, 글자
 
 - 글자 `foreground`, 흐린 글자 `muted-foreground`, 선 `border`. 바탕은 `background`(흰색).
-- 대시보드, 보고서 본문 뒤는 `surface-page`(#f5f5f5), 그 위 카드는 흰 바탕 + 1px `border`.
+- 대시보드, 보고서 본문 뒤는 `surface-page`(흰색 #ffffff), 그 위 카드도 흰 바탕이라 1px `border` 로 구분한다.
 - **사이드바는 두 종류다.** OS 셸의 큰 사이드바는 흰색(`sidebar`), 각 앱 안의 사이드바는 본문 뒤 페이지 바탕과 같은 옅은 회색(`app-sidebar` = `surface-page`). 둘 다 본문과 1px 선으로 나누고, 앱 안에서 흰색은 카드에만.
 - 고른 줄 `nav-selected`(전경색 7%), hover `nav-hover`(4%), 고른 행, 칸 `muted`.
 
