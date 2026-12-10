@@ -71,13 +71,14 @@ const tick = { fontSize: 14, fill: 'var(--muted-foreground)' }
 export const rechartsTheme = {
   grid: { vertical: false, stroke: 'var(--chart-grid)' },
   xAxis: { axisLine: { stroke: 'var(--border)' }, tickLine: false, tick, tickMargin: 8 },
-  yAxis: { axisLine: false, tickLine: false, tick, tickMargin: 4, width: 48, tickCount: 5, tickFormatter: (v) => Number(v).toLocaleString('en-US') },
+  lineXAxis: { padding: { left: 28, right: 28 } },
+  yAxis: { axisLine: false, tickLine: false, tick, tickMargin: 4, width: 48, tickCount: 6, tickFormatter: (v) => Number(v).toLocaleString('en-US') },
   tooltip: {
     isAnimationActive: false,
     cursor: { fill: 'var(--muted)' },
-    contentStyle: { background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 8, boxShadow: 'var(--shadow-md)', padding: '8px 10px', fontSize: 14 },
-    labelStyle: { fontWeight: 653, color: 'var(--foreground)', marginBottom: 4 },
-    itemStyle: { padding: 0, color: 'var(--secondary-foreground)' },
+    contentStyle: { background: 'var(--primary-strong)', border: 0, borderRadius: 8, padding: '8px 10px', fontSize: 14, fontWeight: 500, color: 'var(--primary-foreground)' },
+    labelStyle: { fontWeight: 653, color: 'var(--primary-foreground)', marginBottom: 4 },
+    itemStyle: { padding: 0, color: 'var(--primary-foreground)' },
     formatter: (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : v),
   },
   lineCursor: { stroke: 'var(--border)', strokeWidth: 1 },
