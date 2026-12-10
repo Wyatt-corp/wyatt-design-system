@@ -1,6 +1,6 @@
 # Badge
 
-한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 14px. tone 은 넷: neutral, primary, warning, danger. 파랑은 증감(늘었다) 전용이라 상태에 쓰지 않는다.
+한두 단어의 상태 표시. 옅은 바탕 + 진한 글자 + 같은 색 옅은 테두리, 14px. tone 은 넷: neutral, primary, warning, danger. primary(초록) 배지는 포인트 초록: 옅은 `success-soft` 바탕 + 진한 `success-strong` 글자 + `success` 45% 테두리(2026-12-10). 파랑은 증감(늘었다) 전용이라 상태에 쓰지 않는다.
 
 | tone | 뜻 |
 |---|---|

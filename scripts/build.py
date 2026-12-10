@@ -74,6 +74,7 @@ def pick(pred): return ''.join(sw(x) for x in cols if pred(x['name']))
 colorsec=f'''
 <h3 class="sc-h3">바탕, 글자, 선</h3><div class="sc-sws">{pick(lambda n:n in('background','surface-page','sidebar','foreground','secondary-foreground','muted','muted-foreground','accent','border','input','ring','nav-selected','nav-hover','app-sidebar'))}</div>
 <h3 class="sc-h3">초록(세이지 하나)</h3><div class="sc-sws">{pick(lambda n:n.startswith('primary'))}</div>
+<h3 class="sc-h3">포인트 초록(배지, 체크박스, 라디오, 스위치, 정상 상태)</h3><div class="sc-sws">{pick(lambda n:n.startswith('success'))}</div>
 <h3 class="sc-h3">상태</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('warning','destructive'))}</div>
 <h3 class="sc-h3">증감, 늘면 파랑, 줄면 빨강</h3><div class="sc-sws">{pick(lambda n:n.split('-')[0] in('up','down','flat'))}</div>
 <h3 class="sc-h3">차트</h3><div class="sc-sws">{pick(lambda n:n.startswith('chart'))}</div>

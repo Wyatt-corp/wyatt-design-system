@@ -42,6 +42,12 @@
   
 --primary-foreground:#ffffff;
   
+--success:#2e9e6b;
+  
+--success-strong:#1f7a50;
+  
+--success-soft:#e8f5ee;
+  
 --warning:oklch(0.84 0.16 84);
   
 --warning-foreground:oklch(0.28 0.07 46);
