@@ -117,7 +117,7 @@ body{{margin:0;background:var(--surface-page);color:var(--foreground);font-famil
 .sc-top-in{{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}}
 .sc-top b{{font-size:var(--text-heading-sm);line-height:var(--leading-heading-sm);font-weight:var(--weight-bold)}}
 .sc-wrap{{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:32px;align-items:start}}
-.sc-toc{{position:sticky;top:72px}}
+.sc-toc{{position:sticky;top:72px;display:flex;flex-direction:column;gap:2px}}.sc-toc-title{{font-size:var(--text-body-sm);font-weight:var(--weight-bold);color:var(--muted-foreground);padding:0 0 6px 12px}}.sc-toc a{{display:block;padding:5px 8px 5px 12px;border-radius:var(--radius-md);font-size:var(--text-body-sm);line-height:var(--leading-body-sm);color:var(--muted-foreground);text-decoration:none}}.sc-toc a:hover{{color:var(--foreground);background:var(--nav-hover)}}.sc-toc a[aria-current=true]{{color:var(--foreground);font-weight:var(--weight-bold);background:var(--nav-selected)}}
 .sc-sec{{scroll-margin-top:72px;margin-bottom:40px}}
 .sc-h2{{font-size:var(--text-heading-md);line-height:var(--leading-heading-md);font-weight:var(--weight-bold);margin:0 0 16px;display:flex;align-items:center;gap:8px}}
 .sc-h3{{font-size:var(--text-body);line-height:var(--leading-body);font-weight:var(--weight-bold);color:var(--muted-foreground);margin:20px 0 8px}}
@@ -143,7 +143,7 @@ body{{margin:0;background:var(--surface-page);color:var(--foreground);font-famil
 <div class="sc-top"><div class="sc-top-in"><b>Wyatt 디자인 한눈에 보기</b><span class="w-badge tone-neutral">부품 {len(comps)}개</span><span class="w-badge tone-neutral">Pretendard</span><span style="margin-left:auto" class="w-label">원본: Wyatt 디자인 시스템</span></div></div>
 <div class="sc-wrap">
 <main>{''.join(sec)}</main>
-<nav class="w-toc sc-toc" aria-label="이 페이지 목차"><div class="w-toc-title">목차</div>{''.join(toc)}</nav>
+<nav class="sc-toc" aria-label="이 페이지 목차"><div class="sc-toc-title">목차</div>{''.join(toc)}</nav>
 </div>
 <script>{bjs}
 Array.prototype.forEach.call(document.querySelectorAll('.sc-demo > div'), function (el) {{ Wyatt.init(el); }});
